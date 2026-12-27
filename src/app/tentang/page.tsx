@@ -7,13 +7,13 @@ import {
   TEAM_DIVISIONS,
   VISION_MISSION,
 } from "@/data/team";
-import { SOCIAL_LINKS } from "@/lib/categories";
+import { CATEGORIES, SITE_TAGLINES, SOCIAL_LINKS } from "@/lib/categories";
 import { SocialIcon } from "@/components/SocialIcons";
 
 export const metadata: Metadata = {
   title: "Tentang Redaksi",
   description:
-    "Mengenal filosofi, visi & misi, struktur redaksi, serta kanal media sosial resmi KOMEDIA (Komunikasi Media).",
+    "Mengenal filosofi Stories Behind Headline & Fresh Perspectives, visi & misi, 4 rubrik utama, susunan lengkap redaksi Kelompok Media Konvergensi, serta Instagram & TikTok resmi KOMEDIA.",
 };
 
 export default function AboutPage() {
@@ -26,17 +26,21 @@ export default function AboutPage() {
     <div className="pb-12">
       {/* Editorial Hero Banner */}
       <section className="border-b-4 border-[#F7C325] bg-[#19113B] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="max-w-3xl">
             <span className="inline-block border-l-2 border-[#F7C325] pl-3 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F7C325]">
-              Profil Redaksi · KOMEDIA
+              Tentang KOMEDIA &middot; {EDITORIAL_PHILOSOPHY.eyebrow}
             </span>
 
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-              {EDITORIAL_PHILOSOPHY.tagline}
+            <h1 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl">
+              <span className="font-serif italic font-semibold text-[#F7C325]">
+                {SITE_TAGLINES.primary}
+              </span>
+              <span className="mx-2 text-white/35">&amp;</span>
+              <span>{SITE_TAGLINES.secondary}.</span>
             </h1>
 
-            <p className="mt-5 text-base leading-relaxed text-white/80 sm:text-lg">
+            <p className="mt-5 font-serif text-base leading-relaxed text-white/85 sm:text-lg">
               {EDITORIAL_PHILOSOPHY.summary}
             </p>
 
@@ -46,25 +50,25 @@ export default function AboutPage() {
                 className="inline-flex items-center gap-2 rounded-sm bg-[#F7C325] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#19113B] transition hover:bg-white"
               >
                 <Users className="h-4 w-4" />
-                Struktur Redaksi ({totalMembers})
+                Susunan Redaksi ({totalMembers})
               </a>
               <Link
                 href="/"
                 className="inline-flex items-center gap-2 rounded-sm border border-white/30 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-white hover:text-[#19113B]"
               >
-                Jelajahi Berita
+                Baca Cerita Terbaru
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Filosofi Pillars */}
+      {/* Filosofi & Dua Nilai Utama */}
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center gap-2.5 border-b-2 border-[#19113B] pb-3 dark:border-[#F7C325]">
           <Compass className="h-5 w-5 text-[#5338F5] dark:text-[#F7C325]" />
           <h2 className="text-xl font-extrabold tracking-tight text-[#19113B] dark:text-white sm:text-2xl">
-            Filosofi KOMEDIA
+            Gaya Editorial &amp; Nilai Utama
           </h2>
         </div>
 
@@ -82,6 +86,40 @@ export default function AboutPage() {
                 {pillar.description}
               </p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4 Rubrik Utama */}
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="mb-6 flex flex-col gap-1 border-b-2 border-[#19113B] pb-3 dark:border-white/20 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-xl font-extrabold tracking-tight text-[#19113B] dark:text-white sm:text-2xl">
+            Empat Rubrik Utama
+          </h2>
+          <p className="font-serif text-sm italic text-slate-500 dark:text-white/60">
+            Fokus liputan: {SITE_TAGLINES.niche}
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CATEGORIES.map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/?kategori=${cat.slug}#berita-terbaru`}
+              className="group rounded-sm border border-slate-200 bg-[#FDFBF7] p-5 transition hover:border-[#19113B] dark:border-white/10 dark:bg-[#150E32] dark:hover:border-[#F7C325]"
+            >
+              <span
+                className={`inline-block rounded-sm px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${cat.badgeClass}`}
+              >
+                {cat.name}
+              </span>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-white/75">
+                {cat.description}
+              </p>
+              <span className="mt-3 inline-block text-xs font-bold text-[#19113B] transition group-hover:translate-x-1 dark:text-[#F7C325]">
+                Jelajahi rubrik →
+              </span>
+            </Link>
           ))}
         </div>
       </section>
@@ -112,8 +150,8 @@ export default function AboutPage() {
                 alt="KOMEDIA"
                 className="h-6 w-auto object-contain"
               />
-              <span className="border-l border-white/20 pl-3 text-[11px] font-medium text-white/65">
-                Independen · Edukatif · Kritis
+              <span className="border-l border-white/20 pl-3 font-serif text-xs italic text-white/75">
+                Hangat &middot; Menghibur &middot; Tajam
               </span>
             </div>
           </div>
@@ -126,7 +164,7 @@ export default function AboutPage() {
               </span>
               <div>
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0D9488] dark:text-[#3ee0d0]">
-                  Langkah Strategis
+                  Langkah Redaksi
                 </p>
                 <h2 className="text-2xl font-extrabold text-[#19113B] dark:text-white">
                   Misi KOMEDIA
@@ -158,14 +196,14 @@ export default function AboutPage() {
         <div className="mb-8 flex flex-col gap-2 border-b-2 border-[#19113B] pb-3 dark:border-[#F7C325] sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E53E3E]">
-              Susunan Tim
+              Kelompok Media Konvergensi
             </p>
             <h2 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#19113B] dark:text-white sm:text-3xl">
-              Struktur Redaksi KOMEDIA
+              Susunan Redaksi KOMEDIA
             </h2>
           </div>
           <p className="text-sm font-medium text-slate-500 dark:text-white/60">
-            {totalMembers} insan kreatif penggerak redaksi
+            {totalMembers} anggota redaksi lintas divisi
           </p>
         </div>
 
@@ -195,13 +233,13 @@ export default function AboutPage() {
                 className={`grid gap-3.5 sm:grid-cols-2 ${
                   division.id === "pimpinan" || division.id === "webmaster"
                     ? "lg:grid-cols-2"
-                    : "lg:grid-cols-4"
+                    : "lg:grid-cols-3 xl:grid-cols-4"
                 }`}
               >
                 {division.members.map((member) => (
                   <div
                     key={`${division.id}-${member.name}`}
-                    className="flex items-center gap-3.5 rounded-sm border border-slate-200 bg-slate-50 p-4 transition hover:border-[#19113B] dark:border-white/10 dark:bg-[#1F1647] dark:hover:border-[#F7C325]"
+                    className="flex items-start gap-3.5 rounded-sm border border-slate-200 bg-slate-50 p-4 transition hover:border-[#19113B] dark:border-white/10 dark:bg-[#1F1647] dark:hover:border-[#F7C325]"
                   >
                     <div
                       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-sm font-extrabold text-white"
@@ -210,10 +248,10 @@ export default function AboutPage() {
                       {member.initials}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-base font-extrabold text-[#19113B] dark:text-white">
+                      <h3 className="text-[15px] font-extrabold leading-snug text-[#19113B] dark:text-white">
                         {member.name}
                       </h3>
-                      <p className="text-xs font-medium leading-snug text-slate-600 dark:text-white/65">
+                      <p className="mt-0.5 text-xs font-medium leading-snug text-slate-600 dark:text-white/65">
                         {member.role}
                       </p>
                     </div>
@@ -225,7 +263,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Social Media Hub */}
+      {/* Social Media Hub (Instagram & TikTok saja) */}
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div className="border-t-2 border-[#19113B] pt-8 dark:border-[#F7C325]">
           <div className="text-center">
@@ -233,25 +271,34 @@ export default function AboutPage() {
               Kanal Resmi
             </p>
             <h2 className="mt-1 text-2xl font-extrabold text-[#19113B] dark:text-white">
-              Ikuti KOMEDIA di Media Sosial
+              Ikuti KOMEDIA di Instagram &amp; TikTok
             </h2>
+            <p className="mx-auto mt-2 max-w-lg font-serif text-sm italic text-slate-500 dark:text-white/65">
+              {SITE_TAGLINES.combined} — hadir juga dalam format karusel dan
+              video pendek.
+            </p>
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mx-auto mt-7 grid max-w-2xl gap-4 sm:grid-cols-2">
             {SOCIAL_LINKS.map((soc) => (
               <a
                 key={soc.id}
                 href={soc.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col items-center rounded-sm border border-slate-200 bg-slate-50 px-3 py-5 text-center transition hover:border-[#19113B] hover:bg-[#19113B] hover:text-white dark:border-white/10 dark:bg-[#150E32] dark:hover:border-[#F7C325] dark:hover:bg-[#F7C325] dark:hover:text-[#19113B]"
+                className="group flex items-center gap-4 rounded-sm border border-slate-200 bg-slate-50 px-6 py-5 transition hover:border-[#19113B] hover:bg-[#19113B] hover:text-white dark:border-white/10 dark:bg-[#150E32] dark:hover:border-[#F7C325] dark:hover:bg-[#F7C325] dark:hover:text-[#19113B]"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-[#19113B] text-[#F7C325] transition group-hover:bg-[#F7C325] group-hover:text-[#19113B] dark:bg-white/10 dark:group-hover:bg-[#19113B] dark:group-hover:text-[#F7C325]">
-                  <SocialIcon id={soc.id} className="h-5 w-5" />
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-[#19113B] text-[#F7C325] transition group-hover:bg-[#F7C325] group-hover:text-[#19113B] dark:bg-white/10 dark:group-hover:bg-[#19113B] dark:group-hover:text-[#F7C325]">
+                  <SocialIcon id={soc.id} className="h-6 w-6" />
                 </span>
-                <span className="mt-3 text-sm font-extrabold">{soc.label}</span>
-                <span className="mt-0.5 text-[11px] opacity-65">
-                  {soc.handle}
+                <div className="min-w-0 text-left">
+                  <span className="block text-base font-extrabold">
+                    {soc.label}
+                  </span>
+                  <span className="block text-xs opacity-70">{soc.handle}</span>
+                </div>
+                <span className="ml-auto text-sm font-bold opacity-60 transition group-hover:translate-x-1 group-hover:opacity-100">
+                  →
                 </span>
               </a>
             ))}

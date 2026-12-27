@@ -4,7 +4,12 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
-import { CATEGORIES, SOCIAL_LINKS, getCategoryMeta } from "@/lib/categories";
+import {
+  CATEGORIES,
+  SITE_TAGLINES,
+  SOCIAL_LINKS,
+  getCategoryMeta,
+} from "@/lib/categories";
 import { ARTICLES } from "@/data/articles";
 import { useTheme } from "./ThemeProvider";
 import { SocialIcon } from "./SocialIcons";
@@ -69,18 +74,19 @@ export function Navbar() {
               KOMEDIA
             </span>
             <span className="text-white/30">|</span>
-            <span className="hidden sm:inline font-medium text-white/80">
-              Komunikasi Media · Portal Berita &amp; Edukasi Generasi 17–25
+            <span className="hidden sm:inline font-serif italic text-[11.5px] tracking-wide text-white/85">
+              {SITE_TAGLINES.combined}
             </span>
-            <span className="sm:hidden font-medium text-white/80">
-              Komunikasi Media
+            <span className="sm:hidden font-serif italic text-[11px] text-white/85">
+              {SITE_TAGLINES.primary}
             </span>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <span className="hidden md:inline text-[11px] text-white/55 mr-1">
-              Kanal Resmi:
+            <span className="hidden md:inline text-[10.5px] uppercase tracking-wider text-white/50 mr-1">
+              {SITE_TAGLINES.niche}
             </span>
+            <span className="hidden md:inline text-white/25">|</span>
             {SOCIAL_LINKS.map((soc) => (
               <a
                 key={soc.id}
@@ -89,7 +95,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 aria-label={soc.label}
                 title={`${soc.label} (${soc.handle})`}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-sm text-white/80 transition hover:bg-white/15 hover:text-[#F7C325]"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-sm text-white/85 transition hover:bg-white/15 hover:text-[#F7C325]"
               >
                 <SocialIcon id={soc.id} className="h-3.5 w-3.5" />
               </a>
@@ -128,29 +134,29 @@ export function Navbar() {
               <Link
                 key={cat.slug}
                 href={`/?kategori=${cat.slug}#berita-terbaru`}
-                className="group relative flex h-16 shrink-0 items-center px-2.5 text-[13px] font-bold text-[#19113B] whitespace-nowrap transition hover:text-[#5338F5] dark:text-white/90 dark:hover:text-[#F7C325] xl:px-3"
+                className="group relative flex h-16 shrink-0 items-center px-2 text-[12.5px] font-bold text-[#19113B] whitespace-nowrap transition hover:text-[#5338F5] dark:text-white/90 dark:hover:text-[#F7C325] xl:px-3 xl:text-[13px]"
               >
                 <span>{cat.name}</span>
                 <span
-                  className="absolute bottom-0 left-2.5 right-2.5 h-[3px] origin-left scale-x-0 transition-transform duration-200 group-hover:scale-x-100 xl:left-3 xl:right-3"
+                  className="absolute bottom-0 left-2 right-2 h-[3px] origin-left scale-x-0 transition-transform duration-200 group-hover:scale-x-100 xl:left-3 xl:right-3"
                   style={{ backgroundColor: cat.hex }}
                 />
               </Link>
             ))}
 
-            <span className="mx-1.5 h-4 w-px shrink-0 bg-slate-300 dark:bg-white/20" />
+            <span className="mx-1 h-4 w-px shrink-0 bg-slate-300 dark:bg-white/20 xl:mx-1.5" />
 
             <Link
               href="/tentang"
-              className={`relative flex h-16 shrink-0 items-center px-2.5 text-[13px] font-bold whitespace-nowrap transition xl:px-3 ${
+              className={`relative flex h-16 shrink-0 items-center px-2 text-[12.5px] font-bold whitespace-nowrap transition xl:px-3 xl:text-[13px] ${
                 pathname === "/tentang"
                   ? "text-[#5338F5] dark:text-[#F7C325]"
                   : "text-[#19113B]/80 hover:text-[#19113B] dark:text-white/80 dark:hover:text-white"
               }`}
             >
-              <span>Tentang Redaksi</span>
+              <span>Tentang</span>
               <span
-                className={`absolute bottom-0 left-2.5 right-2.5 h-[3px] bg-[#19113B] transition-transform duration-200 dark:bg-[#F7C325] xl:left-3 xl:right-3 ${
+                className={`absolute bottom-0 left-2 right-2 h-[3px] bg-[#19113B] transition-transform duration-200 dark:bg-[#F7C325] xl:left-3 xl:right-3 ${
                   pathname === "/tentang" ? "scale-x-100" : "scale-x-0"
                 }`}
               />
@@ -308,7 +314,7 @@ export function Navbar() {
               </Link>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
               {SOCIAL_LINKS.map((soc) => (
                 <a
                   key={soc.id}
@@ -316,9 +322,10 @@ export function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={soc.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-slate-200 text-[#19113B] transition hover:bg-[#19113B] hover:text-[#F7C325] dark:border-white/15 dark:text-white"
+                  className="inline-flex items-center gap-2 rounded-sm border border-slate-200 px-3.5 py-2 text-xs font-bold text-[#19113B] transition hover:bg-[#19113B] hover:text-[#F7C325] dark:border-white/15 dark:text-white"
                 >
                   <SocialIcon id={soc.id} className="h-4 w-4" />
+                  <span>{soc.label}</span>
                 </a>
               ))}
             </div>

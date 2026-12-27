@@ -48,621 +48,673 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
-    slug: "jebakan-algoritma-fyp-ruang-gema-digital-gen-z",
-    title: "Jebakan Algoritma FYP: Saat Linimasa Merasa Lebih Mengenal Kita dari Diri Sendiri",
+    slug: "nongkrong-di-kafe-estetik-atau-cuma-nyari-tempat-bernapas",
+    title:
+      "Kenapa Kita Rela Bayar Kopi Rp45 Ribu Demi Numpang Duduk, Colokan, dan Merasa Masih Waras",
     excerpt:
-      "Personalisasi ekstrem di media sosial memang bikin betah scrolling, tapi pelan-pelan menyempitkan cara generasi muda membaca isu publik yang kompleks.",
-    category: "fenomena-media",
+      "Di kota yang makin pelit ruang duduk gratis, kedai kopi berubah fungsi dari tempat ngobrol menjadi ruang pelarian sunyi para pekerja dan mahasiswa.",
+    category: "society",
     date: "27 Des 2026",
     publishedAt: "2026-12-27T09:00:00+08:00",
     readTime: "6 menit baca",
     isHero: true,
     isBreaking: true,
     imageUrl:
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Ilustrasi layar media sosial di ponsel pintar",
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Suasana meja kedai kopi hangat dengan cangkir kopi dan laptop",
     imageCaption:
-      "Personalisasi konten berbasis waktu tonton membentuk gelembung informasi unik di setiap perangkat pengguna.",
+      "Sebagian besar pengunjung kedai kopi modern sesungguhnya bukan sedang membeli kafein, melainkan membeli tiga jam ketenangan.",
     credits: {
-      reporter: "Radi",
-      editor: "Claudia",
-      visual: "Adzka",
+      reporter: "Muhammad Radi",
+      editor: "Claudia Cynthia Bella",
+      visual: "Adzka Ghaziyah",
     },
-    tags: ["Algoritma", "Echo Chamber", "Media Sosial", "Gen Z"],
+    tags: ["Society", "Ruang Ketiga", "Gaya Hidup Urban", "Generasi Muda"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Pernahkah kamu membuka aplikasi video pendek hanya untuk 'istirahat lima menit', lalu tiba-tiba satu jam berlalu dan seluruh berandamu dipenuhi satu jenis opini yang sama persis dengan yang baru saja kamu sukai? Fenomena ini bukan kebetulan—ia adalah hasil rancangan arsitektur atensi yang bekerja dalam hitungan milidetik.",
+          "Mari jujur sebentar: berapa kali dalam sebulan kita keluar rumah dengan niat 'nugas di luar biar fokus', lalu berujung menatap layar laptop sambil menyesap es kopi susu seharga satu setengah porsi nasi padang lengkap dengan rendang? Anehnya, saat ditanya kenapa tidak di rumah saja, jawabannya selalu serupa: di kamar terlalu sunyi, di ruang tamu terlalu berisik, dan entah kenapa otak seperti menolak bekerja kalau tidak melihat mesin espresso berdesis di latar belakang.",
       },
       {
         type: "paragraph",
         content:
-          "Bagi audiens usia 17 hingga 25 tahun, platform media sosial bukan lagi sekadar tempat hiburan. Ia sudah menjadi ruang utama untuk mencari berita, memahami isu sosial, hingga membentuk pandangan politik. Masalahnya, sistem rekomendasi dirancang untuk memaksimalkan durasi layar, bukan memperluas cakrawala berpikir.",
+          "Sosiolog Ray Oldenburg menyebut fenomena ini sebagai kebutuhan akan 'ruang ketiga'—tempat di luar rumah dan kantor atau kampus tempat manusia bisa hadir tanpa harus menjadi siapa-siapa. Masalahnya, di banyak kota Indonesia, ruang ketiga yang gratis makin hari makin terasa seperti spesies langka. Taman kota kadang kepanasan atau tutup sebelum malam, perpustakaan daerah sering keburu sepi sebelum jam pulang kerja, sementara bangku trotoar nyaris selalu kalah cepat dengan tiang rambu dan parkiran motor.",
       },
       {
         type: "heading",
-        content: "Ketika 'Relevan' Berubah Menjadi 'Homogen'",
+        content: "Ketika Es Kopi Menjadi Tiket Masuk Sementara",
       },
       {
         type: "paragraph",
         content:
-          "Dalam kajian komunikasi digital, situasi ini dikenal sebagai ruang gema atau echo chamber. Ketika pengguna hanya berinteraksi dengan pandangan yang selaras, algoritma menyimpulkan bahwa sudut pandang lain tidak menarik—sehingga perlahan disingkirkan dari layar.",
+          "Akhirnya, kafe mengambil alih peran yang seharusnya diisi kota. Kita membayar Rp45 ribu bukan semata karena biji kopi dari ketinggian 1.400 mdpl, melainkan demi akses listrik yang tidak rewel, pendingin ruangan yang stabil, dan jaminan tidak akan diusir selama empat jam asal gelas plastik belum sepenuhnya kosong.",
       },
       {
         type: "quote",
         content:
-          "Algoritma tidak berniat memecah belah secara sadar; ia hanya mempelajari bahwa emosi yang kuat dan rasa pembenaran diri membuat jari kita berhenti menggulir lebih lama.",
-        attribution: "Dosen Kajian Media Digital dalam diskusi KOMEDIA",
+          "Kafe modern tidak sedang menjual kopi mahal; ia sedang menyewakan sepetak ruang aman bagi warga kota yang bingung harus duduk di mana tanpa merasa mengganggu.",
+        attribution: "Catatan Lapangan KOMEDIA, Desember 2026",
       },
       {
         type: "paragraph",
         content:
-          "Akibatnya, dua mahasiswa yang duduk bersebelahan di ruang kelas bisa saja memiliki 'realitas informasi' yang sama sekali berbeda. Diskusi publik pun rentan bergeser dari tukar argumen menjadi saling menghakimi, karena masing-masing merasa apa yang tampil di linimasanya adalah kebenaran mayoritas.",
+          "Di balik candaan soal 'anak skena' atau 'budak kopi kekinian', tersimpan cerita sosial yang jauh lebih lembut. Ada mahasiswa rantau yang rindu keramaian rumah tapi enggan menelepon orang tua terlalu malam. Ada pekerja lepas yang butuh melihat manusia lain bernapas di ruangan yang sama supaya hari tidak terasa begitu datar. Ada pula dua sahabat yang sengaja memilih tempat agak ramai karena pembicaraan berat terasa lebih mudah dimulai saat ditemani suara cangkir beradu.",
       },
       {
         type: "heading",
-        content: "Meretas Balik Kebiasaan Konsumsi Informasi",
+        content: "Yang Sebenarnya Kita Rindukan dari Kota",
       },
       {
         type: "list",
         items: [
-          "Lakukan 'reset informasi' secara berkala dengan mencari topik dari sumber kredibel yang tidak biasa kamu ikuti.",
-          "Biasakan membaca lebih dari satu judul atau potongan klip 30 detik sebelum membentuk kesimpulan.",
-          "Gunakan fitur 'Tidak Tertarik' saat linimasa mulai dipenuhi konten provokatif tanpa konteks data.",
-          "Periksa ulang berita viral melalui media arus utama atau kanal cek fakta independen.",
+          "Tempat duduk teduh di ruang publik yang tidak menuntut struk belanja sebagai syarat bertahan lama.",
+          "Perpustakaan dan balai warga yang ramah jam malam, dengan fasilitas colokan dan penerangan layak.",
+          "Akses jalan kaki yang aman dari rumah menuju taman atau titik kumpul komunitas terdekat.",
+          "Kesadaran bahwa berkumpul dan bengong sebentar adalah kebutuhan manusia, bukan kemewahan konsumtif.",
         ],
       },
       {
         type: "takeaway",
         content:
-          "Kunci literasi di era algoritma bukan meninggalkan media sosial sepenuhnya, melainkan membangun kesadaran kritis atas apa yang sengaja disodorkan ke layar kita setiap hari.",
+          "Kalau suatu hari nanti taman kota kembali ramai bukan karena acara seremonial, barangkali harga kopi tak lagi jadi beban moral—kita bisa ngobrol panjang cukup bermodal termos dari rumah dan rasa lega.",
       },
     ],
     ruangTafsir: {
       question:
-        "Seberapa sering kamu merasa linimasa media sosialmu terlalu 'seragam', dan cara apa yang paling ampuh menurutmu untuk keluar dari ruang gema digital?",
+        "Di kotamu, ada nggak sih tempat nongkrong atau duduk gratis yang benar-benar nyaman buat bengong, baca buku, atau ngobrol tanpa harus bayar?",
       context:
-        "Bagikan pengalaman pribadimu saat berhadapan dengan rekomendasi konten yang terasa memicu emosi atau mempersempit sudut pandang.",
+        "Ceritakan sudut favoritmu—atau justru curhat tentang betapa susahnya mencari ruang publik yang ramah tanpa keluar uang.",
       starterComments: [
         {
           id: "c1",
           name: "Nabila P.",
-          role: "Mahasiswi Ilmu Komunikasi",
-          body: "Relate banget! Dulu FYP aku isinya cuma satu narasi soal isu kampus, sampai akhirnya sengaja follow beberapa jurnalis dan akun cek fakta biar perspektifnya lebih imbang.",
+          role: "Pekerja Kreatif",
+          body: "Relate sekali! Di daerahku taman yang ada bangku nyaman cuma satu, itu pun jam 6 sore udah mulai gelap. Akhirnya mau nggak mau ya larinya ke warkop atau kafe.",
           createdAt: "2 jam lalu",
         },
         {
           id: "c2",
           name: "Dimas Arya",
-          role: "Pembaca KOMEDIA",
-          body: "Menurutku yang paling sulit itu sadar kapan kita sedang divalidasi oleh algoritma. Fitur 'reset feed' lumayan membantu kalau mulai terasa terlalu bising.",
+          role: "Mahasiswa Rantau",
+          body: "Kadang cuma pengen kerja sambil dengar suara orang lewat biar nggak merasa sendirian di kosan. Kalau perpustakaan kota buka sampai jam 9 malam sih pasti penuh!",
           createdAt: "45 menit lalu",
         },
       ],
     },
   },
   {
-    slug: "cara-bedakan-framing-jurnalisme-dan-clickbait-viral",
-    title: "Bukan Sekadar Judul Heboh: Cara Membedakan Framing Jurnalistik dan Clickbait",
+    slug: "nasib-trotoar-kota-antara-pejalan-kaki-dan-motor-terburu-buru",
+    title:
+      "Cerita dari Pinggir Trotoar: Di Kota Ini, Pejalan Kaki Selalu Diminta Sabar",
     excerpt:
-      "Dua media bisa meliput peristiwa yang sama namun menghasilkan rasa yang berbeda. Memahami teknik framing membantu pembaca tidak mudah terpancing narasi.",
-    category: "edukasi-komunikasi",
+      "Mulai dari tiang listrik yang berdiri penuh percaya diri sampai motor yang numpang lewat saat macet—berjalan kaki di kota masih sering terasa seperti olahraga ekstrem.",
+    category: "environment-public-space",
     date: "26 Des 2026",
     publishedAt: "2026-12-26T16:30:00+08:00",
-    readTime: "5 menit baca",
+    readTime: "7 menit baca",
     isHero: true,
     isBreaking: true,
     imageUrl:
-      "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Koran dan gawai untuk membaca berita modern",
+      "https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Warga berjalan kaki melintasi ruang publik perkotaan",
     imageCaption:
-      "Memahami pilihan kata, sudut pandang, dan sumber kutipan menjadi keterampilan dasar membaca berita secara kritis.",
+      "Kualitas sebuah kota sering kali paling jujur terbaca dari seberapa nyaman seseorang berjalan kaki sejauh satu kilometer di dalamnya.",
     youtubeUrl: "https://www.youtube.com/embed/AD7N-1Mj-DU",
     youtubeTitle: "Pengantar Literasi Media: Crash Course Media Literacy #1",
     credits: {
-      reporter: "Rahma",
-      editor: "Raven",
-      visual: "Arya",
+      reporter: "Mohamad Ramdhan",
+      editor: "Raven Sashqia Salzabila",
+      visual: "Muhammad Arya Putra",
     },
-    tags: ["Framing", "Literasi Media", "Jurnalisme", "Clickbait"],
+    tags: ["Environment", "Ruang Publik", "Trotoar", "Kota Layak Huni"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Satu keputusan kebijakan bisa ditulis dengan dua kepala berita yang bertolak belakang: satu menekankan 'peluang efisiensi anggaran', sementara lainnya menyoroti 'ancaman pemangkasan fasilitas publik'. Keduanya belum tentu berbohong, tetapi keduanya sedang melakukan framing.",
+          "Ada satu ujian kesabaran paling jujur yang bisa kamu coba besok pagi: berjalan kaki sejauh satu kilometer dari halte menuju tempat tujuan. Dalam perjalanan singkat itu, kamu akan diajak zigzag menghindari tiang listrik di tengah ubin pemandu, melompati pot tanaman yang tak terawat, lalu sesekali minggir penuh sopan santun karena sebuah sepeda motor dengan klakson nyaring merasa trotoar adalah jalur ekspres darurat.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Lucunya, hampir semua pihak sebenarnya sepakat bahwa kota butuh lebih banyak pejalan kaki. Udara akan lebih bersih, kemacetan berkurang, dan interaksi antarwarga jadi lebih hidup. Namun di lapangan, niat mulia itu sering kandas oleh tata ruang yang diam-diam memperlakukan berjalan kaki sebagai pilihan terakhir orang yang belum mampu membeli kendaraan.",
       },
       {
         type: "heading",
-        content: "Apa Sebenarnya Framing Itu?",
+        content: "Ketika Pohon Rindang Dianggap Menghabiskan Lahan",
       },
       {
         type: "paragraph",
         content:
-          "Dalam teori komunikasi Robert Entman, framing adalah proses memilih aspek tertentu dari realitas yang dipersepsikan lalu membuatnya lebih menonjol dalam sebuah teks komunikasi. Wartawan selalu memiliki ruang terbatas, sehingga pemilihan sudut pandang menjadi bagian tak terpisahkan dari kerja redaksi.",
+          "Di luar soal hambatan fisik, panas terik juga ikut mengusir warga dari jalanan. Banyak proyek pelebaran aspal mengorbankan pohon peneduh yang sudah berdiri puluhan tahun, lalu menggantinya dengan tanaman hias mungil dalam pot semen. Hasilnya? Trotoar mungkin tampak rapi dalam foto peresmian, tetapi berubah jadi wajan teflon pukul dua belas siang.",
+      },
+      {
+        type: "quote",
+        content:
+          "Kota yang beradab bukan kota di mana orang miskin naik mobil, melainkan kota di mana orang kaya pun senang berjalan kaki dan naik angkutan umum.",
+        attribution: "Obrolan Komunitas Pejalan Kaki, Arsip Liputan KOMEDIA",
       },
       {
         type: "paragraph",
         content:
-          "Berbeda dengan framing yang tetap berpijak pada fakta dan verifikasi, clickbait sengaja memelintir rasa penasaran pembaca dengan judul berlebihan, tanda baca dramatis, atau potongan kalimat yang menutupi inti informasi sebenarnya demi klik iklan.",
+          "Padahal, warga tidak meminta trotoar marmer mewah atau lampu hias berwarna-warni. Mereka hanya butuh jalur yang rata, lebar yang masuk akal, kanopi pohon yang bikin keringat tidak langsung bercucuran, dan kepastian bahwa tubuh mereka dihargai setara dengan kendaraan bermotor.",
       },
       {
         type: "list",
         items: [
-          "Perhatikan siapa saja narasumber yang dikutip: apakah hanya satu pihak atau sudah mencakup suara yang terdampak?",
-          "Cermati pilihan kata sifat emosional seperti 'mengejutkan', 'tak terduga', atau 'bikin geram'.",
-          "Bandingkan judul dengan paragraf pertama dan data pendukung di dalam tubuh berita.",
-          "Lihat foto sampul dan takarirnya—apakah sesuai konteks peristiwa atau sekadar memancing kemarahan?",
+          "Jalur pemandu disabilitas (guiding block) yang benar-benar terbebas dari tiang dan papan reklame.",
+          "Pohon peneduh berdaun lebat untuk menurunkan suhu permukaan trotoar secara alami.",
+          "Pengawasan tegas tanpa kompromi bagi kendaraan yang merampas hak pejalan kaki.",
+          "Integrasi trotoar dengan titik halte transportasi publik dan parkir sepeda yang aman.",
         ],
       },
       {
         type: "takeaway",
         content:
-          "Pembaca yang cerdas tidak berhenti pada pertanyaan 'apakah berita ini benar?', tetapi melanjutkannya dengan pertanyaan 'sudut pandang apa yang sedang ditonjolkan, dan apa yang luput diceritakan?'",
+          "Setiap kali kita menuntut trotoar yang layak, kita sebenarnya sedang memperjuangkan hal paling mendasar: hak semua warga untuk sampai tujuan dengan utuh, tanpa harus bernegosiasi dengan knalpot.",
       },
     ],
     ruangTafsir: {
       question:
-        "Judul berita seperti apa yang paling sering membuatmu ragu atau langsung kesal sebelum sempat membaca isinya?",
+        "Rintangan paling 'ajaib' apa yang paling sering kamu temui waktu jalan kaki di trotoar sekitar tempat tinggalmu?",
       context:
-        "Apakah menurutmu media digital di Indonesia masih perlu menggunakan gaya judul agresif demi bertahan secara ekonomi?",
+        "Siapa tahu cerita absurd kita soal trotoar bisa ikut jadi pengingat bahwa ruang publik seharusnya dibuat untuk manusia, bukan cuma aspal.",
       starterComments: [
         {
           id: "c3",
           name: "Tania S.",
-          role: "Pengelola Pers Mahasiswa",
-          body: "Paling sering kesal sama judul model 'Warganet Geram!' padahal setelah dibuka cuma mengutip dua komentar di media sosial. Framing kayak gitu bikin isu penting jadi dangkal.",
+          role: "Pengguna Transportasi Umum",
+          body: "Paling ngenes kalau guiding block buat teman tunanetra ujungnya langsung nabrak tiang listrik atau bak sampah. Kelihatan banget dibikin asal ada aja.",
           createdAt: "5 jam lalu",
         },
       ],
     },
   },
   {
-    slug: "kebangkitan-pers-mahasiswa-di-era-reels-dan-podcast",
-    title: "Dari Majalah Cetak ke Reels & Siniar: Wajah Baru Pers Mahasiswa di Indonesia",
+    slug: "pak-hendrik-tukang-sol-sepatu-yang-menghafal-cerita-warga",
+    title:
+      "Di Sudut Pasar Lama, Pak Hendrik Menjahit Sepatu Robek dan Mendengar Rahasia yang Tak Jadi Dicuitkan",
     excerpt:
-      "Lembaga pers kampus tak lagi menunggu mading penuh debu. Mereka bertransformasi memproduksi liputan visual cepat tanpa mengorbankan kedalaman riset.",
-    category: "liputan-kampus",
+      "Selama dua puluh empat tahun duduk di bangku kayu pendek, ia tahu sepatu mana yang dipakai melamar kerja, mana yang habis kehujanan pulang lembur, dan siapa yang sedang patah hati.",
+    category: "human-interest",
     date: "25 Des 2026",
     publishedAt: "2026-12-25T14:00:00+08:00",
     readTime: "7 menit baca",
     isHero: true,
     isBreaking: true,
     imageUrl:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Mahasiswa berdiskusi dalam ruang redaksi kampus",
+      "https://images.unsplash.com/photo-1441986300917-64674bd6009f?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Potret sudut bengkel kerja sederhana yang hangat dan penuh cerita",
     imageCaption:
-      "Tim redaksi mahasiswa berkolaborasi mengemas liputan investigasi menjadi format lintas kanal.",
+      "Di antara gulungan benang nilon dan bau lem kuning, pekerjaan kecil sering kali menyimpan kisah manusia yang paling utuh.",
     credits: {
-      reporter: "Geges",
-      editor: "Claudia",
-      visual: "Nindy",
+      reporter: "Rahma Ranjani",
+      editor: "Claudia Cynthia Bella",
+      visual: "Nindy Charlote Fitria",
     },
-    tags: ["Pers Mahasiswa", "Liputan Kampus", "Multimedia", "Podcast"],
+    tags: ["Human Interest", "Potret Warga", "Kisah Keseharian", "Pasar Tradisional"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Ruang sekretariat pers mahasiswa pada malam hari kini terdengar berbeda. Selain suara ketukan papan ketik yang menyunting laporan utama, terdengar pula hitungan mundur perekaman suara siniar dan diskusi transisi video vertikal berdurasi 60 detik.",
+          "Kotak kayu berwarna cokelat gelap milik Pak Hendrik sudah miring sedikit di sudut kanannya, namun masih kokoh menampung enam gulung benang nilon, dua botol lem kuning, dan satu jarum lengkung yang ujungnya mulai mengilap karena terlalu sering bertemu kulit sepatu. Dari pukul tujuh pagi hingga menjelang magrib, bangku kecil di bawah pohon kersen dekat Pasar Lama itu jarang benar-benar sepi.",
       },
       {
         type: "paragraph",
         content:
-          "Perubahan pola konsumsi informasi mahasiswa memaksa banyak redaksi kampus beradaptasi. Laporan panjang tetap diproduksi sebagai arsip investigasi di situs web, namun pintu masuk utamanya kini berupa karusel infografik Instagram, utas Threads, dan video ringkas di TikTok.",
+          "Uniknya, tidak semua orang datang hanya untuk menambal sol yang menganga. Sebagian pelanggan tetap justru betah berjongkok lebih lama meski sepatunya sudah selesai dirapikan. Mereka bicara soal harga beras, atasan yang tiba-tiba berubah galak, sampai bingung memilih jurusan kuliah—percakapan yang mungkin tak pernah cukup panjang untuk diunggah di media sosial.",
       },
       {
         type: "heading",
-        content: "Menjaga Etika di Tengah Kecepatan Produksi",
+        content: "Sepatu Selalu Jujur Soal Perjalanan Pemiliknya",
       },
       {
         type: "paragraph",
         content:
-          "Tantangan terbesar bukan soal alat produksi, melainkan menjaga disiplin verifikasi. Format pendek sering kali menggoda redaksi muda untuk memangkas konteks krusial demi mengejar keterbacaan visual.",
+          "Sambil menarik benang putih dengan ritme stabil, Pak Hendrik tersenyum kecil. Ia bilang setiap pasang sepatu selalu membawa cerita sendiri. Bagian tumit yang habis miring tanda pemiliknya sering tergesa-gesa mengejar kereta; sepatu pantofel yang masih kaku biasanya baru dipakai sekali untuk wawancara pertama atau akad nikah.",
       },
       {
         type: "quote",
         content:
-          "Ringkas bukan berarti dangkal. Tugas kita adalah membuat isu kampus yang rumit terasa relevan sejak tiga detik pertama tanpa menghilangkan fakta pentingnya.",
-        attribution: "Koordinator Produksi Multimedia Pers Kampus",
+          "Zaman sekarang apa-apa gampang dibuang kalau sedikit rusak. Padahal kadang yang kita butuh cuma dijahit pelan-pelan, bukan langsung diganti yang baru.",
+        attribution: "Pak Hendrik, Penjahit Sepatu Pasar Lama",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Di tengah dunia yang serba cepat dan memuja barang sekali pakai, ketekunan tangan-tangan seperti Pak Hendrik terasa seperti pengingat yang menenangkan. Ketika ia mengembalikan sepasang sepatu kanvas kusam dengan jahitan rapi seharga dua puluh ribu rupiah, ada rasa lega kecil yang ikut pulang bersama pemiliknya.",
       },
       {
         type: "takeaway",
         content:
-          "Transformasi pers mahasiswa menunjukkan bahwa jurnalisme kritis tetap hidup selama redaksi mau berbicara dalam bahasa medium tempat pembacanya berkumpul.",
+          "Tidak semua kisah besar lahir di panggung konferensi pers. Banyak pelajaran paling hangat tentang merawat sesuatu justru duduk tenang di tepi pasar, di atas kotak kayu yang sudah sedikit miring.",
       },
     ],
     ruangTafsir: {
       question:
-        "Format berita kampus mana yang paling sering kamu baca sampai tuntas: artikel web panjang, karusel infografik, video pendek, atau siniar?",
+        "Ada nggak sosok pekerja kecil di sekitarmu—tukang jahit, penjaga warkop, abang gorengan—yang tanpa sadar sering bikin harimu terasa sedikit lebih ringan?",
       context:
-        "Beri alasan kenapa format tersebut paling cocok dengan ritme aktivitas kuliah atau kerjamu sehari-hari.",
+        "Tulis nama sapaan atau cerita singkat tentang mereka. Mari beri ruang hangat untuk kisah-kisah yang jarang masuk headline.",
       starterComments: [
         {
           id: "c4",
           name: "Fajar K.",
-          role: "Mahasiswa Semester 5",
-          body: "Biasanya tertarik dulu dari karusel Instagram karena enak dibaca di angkot/commuter. Kalau topiknya daging banget, baru klik link ke artikel panjang di web!",
+          role: "Pembaca KOMEDIA",
+          body: "Bapak tukang tambal ban depan gang rumahku selalu ngasih air minum gratis kalau lihat orang nuntun motor dari jauh pas siang bolong. Hal kecil tapi selalu bikin inget.",
           createdAt: "1 hari lalu",
         },
       ],
     },
   },
   {
-    slug: "budaya-slow-media-obat-lelah-doomscrolling",
-    title: "Opini: Kenapa 'Slow Media' Mulai Dibutuhkan di Tengah Kelelahan Doomscrolling",
+    slug: "budaya-meme-dan-humor-kering-bahasa-kritik-anak-muda",
+    title:
+      "Kenapa Anak Muda Lebih Suka Membahas Isu Berat Lewat Meme daripada Esai Seribu Kata?",
     excerpt:
-      "Semakin cepat arus kabar berganti, semakin banyak anak muda merasa kewalahan dan memilih berhenti membaca berita. Saatnya memberi ruang untuk jeda informasi.",
-    category: "opini-perspektif",
+      "Satu gambar kucing menatap kosong dengan dua baris teks kadang lebih cepat membuat publik paham persoalan ketimbang siaran pers setebal empat halaman.",
+    category: "culture",
     date: "24 Des 2026",
     publishedAt: "2026-12-24T11:15:00+08:00",
-    readTime: "4 menit baca",
+    readTime: "5 menit baca",
     isFeatured: true,
     isBreaking: true,
     imageUrl:
-      "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Meja baca tenang dengan buku dan catatan",
+      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Sekelompok anak muda berbincang dan tertawa akrab",
     imageCaption:
-      "Membaca secara utuh dan terukur membantu mengurangi kelelahan kognitif akibat paparan notifikasi konstan.",
+      "Humor bekerja seperti jembatan: ia menurunkan rasa canggung agar persoalan serius terasa lebih dekat untuk diperbincangkan.",
     credits: {
-      reporter: "Refin",
-      editor: "Raven",
-      visual: "Adel",
+      reporter: "Gestri Maharani Nurapiati",
+      editor: "Regita Nur Agustina",
+      visual: "Adela Sintia Rahmayanti",
     },
-    tags: ["Opini", "Slow Media", "Kesehatan Mental", "Doomscrolling"],
+    tags: ["Culture", "Meme", "Budaya Pop", "Kritik Sosial"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Ada paradoks unik yang dialami generasi kita: belum pernah informasi semudah ini diakses, namun belum pernah pula kita merasa sedemikian cemas dan bingung saat memprosesnya. Fenomena news fatigue—kelelahan akibat paparan berita buruk bertubi-tubi—perlahan membuat banyak pembaca memilih menutup mata.",
+          "Kalau orang tua dulu menyampaikan sindiran sosial lewat karikatur koran Minggu atau obrolan panjang di pos ronda, generasi hari ini punya senjata yang jauh lebih ringkas: gambar beresolusi seadanya dengan teks putih tebal di tengahnya. Entah soal biaya hidup, kebijakan yang terasa absurd, atau nasib gaji yang cuma numpang lewat, semuanya bisa dirangkum jadi satu meme yang bikin kita tertawa getir sebelum menekan tombol kirim ke grup WhatsApp.",
       },
       {
         type: "paragraph",
         content:
-          "Di titik inilah gerakan slow media menawarkan napas baru. Seperti halnya slow food yang mengajak kita menghargai proses, slow media menekankan kualitas, kedalaman, dan ketenangan ketimbang perlombaan 'paling cepat tayang'.",
+          "Sebagian pengamat lama kerap menganggap kebiasaan ini tanda anak muda tidak lagi serius. Padahal, justru karena terlalu sering capek menghadapi masalah yang terasa terlalu besar, humor menjadi cara paling manusiawi agar kewarasan tetap utuh. Menertawakan ironi bukan berarti pasrah—ia adalah cara halus untuk bilang: 'kami melihat apa yang salah, dan kami masih peduli'.",
       },
       {
         type: "heading",
-        content: "Menjadi Pembaca yang Berdaulat",
+        content: "Ketika Tawa Menjadi Pintu Masuk Diskusi",
+      },
+      {
+        type: "quote",
+        content:
+          "Meme mungkin tidak menyelesaikan persoalan struktural dalam semalam, tetapi ia memastikan isu tersebut tidak mati dalam bahasa birokrasi yang membosankan.",
+        attribution: "Redaksi KOMEDIA, Rubrik Culture",
       },
       {
         type: "paragraph",
         content:
-          "Berita tidak seharusnya menjadi sirene darurat yang berbunyi 24 jam di saku celana. Dengan menjadwalkan waktu khusus membaca satu atau dua ulasan mendalam setiap hari, kita justru memperoleh pemahaman jauh lebih utuh dibanding menelan lima puluh judul panik sekaligus.",
+          "Menariknya lagi, kekuatan meme terletak pada sifatnya yang lentur. Satu format yang sama bisa diterjemahkan ke bahasa daerah, disesuaikan dengan keresahan mahasiswa di Bandung, pekerja di Jakarta, maupun pedagang kecil di Surabaya. Ia inklusif, tanpa perlu gelar akademik untuk ikut paham dan ikut bicara.",
       },
       {
         type: "takeaway",
         content:
-          "Tidak mengetahui sebuah kabar di menit pertama tidak membuatmu ketinggalan zaman—memahaminya dengan jernih jauh lebih bernilai.",
+          "Di balik satu lelucon receh yang viral malam ini, hampir selalu ada keresahan bersama yang akhirnya menemukan bahasanya sendiri.",
       },
     ],
     ruangTafsir: {
       question:
-        "Apakah kamu pernah sengaja 'puasa berita' karena merasa kewalahan? Apa perubahan yang paling terasa setelah membatasi arus informasi?",
+        "Menurutmu, humor dan meme bikin isu sosial jadi lebih gampang dipahami, atau justru kadang membuat masalah serius terasa disepelekan?",
       context:
-        "Menurutmu, apa tanggung jawab media untuk ikut menjaga kesehatan mental pembacanya?",
+        "Nggak ada jawaban tunggal di sini—tulis aja pandanganmu santai seperti ngobrol di teras.",
       starterComments: [
         {
           id: "c5",
           name: "Keisha M.",
-          role: "Desainer Lepas",
-          body: "Pernah matiin semua notifikasi portal berita selama dua minggu. Tidur jauh lebih nyenyak, dan pas baca berita jadi lebih fokus milih sumber yang benar-benar mendalam.",
+          role: "Ilustrator Lepas",
+          body: "Menurutku justru membantu banget sebagai pintu masuk. Habis ketawa lihat memenya, biasanya orang jadi penasaran 'eh emang ada kejadian apa sih?' lalu cari bacaan lebih dalam.",
           createdAt: "2 hari lalu",
         },
       ],
     },
   },
   {
-    slug: "deepfake-suara-ai-tantangan-baru-verifikasi-fakta",
-    title: "Kloning Suara & Deepfake AI: Ketika 'Lihat dan Dengar Sendiri' Tak Lagi Cukup",
+    slug: "budaya-slow-living-dan-seni-menolak-buru-buru",
+    title:
+      "Slow Living Itu Mewah atau Cuma Cara Kita Berdamai Setelah Terlalu Lama Capek?",
     excerpt:
-      "Teknologi generatif mempermudah produksi kreatif sekaligus membuka celah manipulasi pesan. Inilah langkah verifikasi cepat sebelum menekan tombol bagikan.",
-    category: "fenomena-media",
+      "Media sosial penuh dengan video menyeduh teh pagi di teras berkabut. Tapi di dunia nyata, memperlambat langkah sering kali dimulai dari keberanian menutup ponsel jam sembilan malam.",
+    category: "society",
     date: "23 Des 2026",
     publishedAt: "2026-12-23T19:00:00+08:00",
     readTime: "6 menit baca",
     isFeatured: true,
     isBreaking: true,
     imageUrl:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Visualisasi kecerdasan buatan dan teknologi media digital",
+      "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Meja kayu tenang dengan buku terbuka dan cahaya hangat",
     imageCaption:
-      "Perkembangan teknologi sintesis audio dan visual menuntut metode verifikasi berlapis di ruang redaksi.",
+      "Beristirahat tanpa rasa bersalah ternyata menjadi keterampilan paling sulit di era yang mengukur nilai diri dari seberapa sibuk kalender kita.",
     credits: {
-      reporter: "Ramdhan",
-      editor: "Rere",
-      visual: "Karmila",
+      reporter: "Refin Saeful Hakim",
+      editor: "Raven Sashqia Salzabila",
+      visual: "Karmila Regina Mulyono",
     },
-    tags: ["AI", "Deepfake", "Cek Fakta", "Keamanan Digital"],
+    tags: ["Society", "Slow Living", "Kesehatan Mental", "Keseharian"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Dahulu, sebuah rekaman suara atau video dianggap bukti paling kuat untuk memastikan kebenaran suatu peristiwa. Kini, hanya dengan sampel audio beberapa detik, perangkat kecerdasan buatan mampu meniru intonasi, napas, hingga gaya bicara seseorang dengan kemiripan yang mengecoh.",
+          "Pernah tidak, kamu menonton video seseorang yang bangun pagi tanpa alarm, menyiram tanaman sambil tersenyum tenang, lalu membuat sarapan roti sourdough—sementara kamu menontonnya dari atas tempat tidur sambil panik menghitung berapa menit lagi absen kantor dibuka? Di titik itu, istilah slow living memang sering terasa seperti kemewahan yang hanya ramah bagi orang yang jadwalnya bisa diatur sendiri.",
       },
       {
         type: "heading",
-        content: "Tiga Detik Berhenti Sebelum Sebarkan",
+        content: "Pelan Tidak Selalu Harus Pindah ke Desa",
       },
       {
         type: "paragraph",
         content:
-          "Pelaku manipulasi biasanya mengandalkan kepanikan dan rasa urgensi. Rekaman palsu sering dikirimkan ke grup percakapan keluarga atau komunitas kampus disertai kalimat 'cepat sebarkan sebelum dihapus'.",
+          "Namun kalau kita kupas jauh dari estetika kamera sinematik, gagasan hidup lebih pelan sebenarnya sederhana sekali: berhenti memperlakukan setiap menit sebagai lomba produktivitas. Tidak semua pesan harus dibalas dalam tiga detik. Tidak semua berita harus dikomentari di hari yang sama.",
+      },
+      {
+        type: "quote",
+        content:
+          "Tidak mengetahui sebuah kabar di menit pertama tidak membuatmu ketinggalan zaman; menjaga kepalamu tetap jernih jauh lebih berharga.",
+        attribution: "Refin Saeful Hakim, Esai KOMEDIA",
       },
       {
         type: "list",
         items: [
-          "Periksa konsistensi gerak bibir, kedipan mata, serta bayangan pencahayaan pada video.",
-          "Dengarkan pola jeda napas dan artikulasi yang terasa terlalu mulus atau datar pada audio.",
-          "Lakukan pencarian balik kata kunci atau tangkapan layar (reverse image search).",
-          "Konfirmasi lewat kanal resmi institusi atau akun terverifikasi tokoh yang bersangkutan.",
+          "Matikan notifikasi grup yang tidak mendesak setelah jam makan malam.",
+          "Sisihkan lima belas menit sehari untuk makan tanpa menatap layar ponsel.",
+          "Beri izin pada diri sendiri untuk tidak punya pendapat atas setiap tren yang lewat.",
         ],
       },
       {
         type: "takeaway",
         content:
-          "Di era media sintetis, sikap skeptis yang sehat adalah bentuk kepedulian sosial untuk melindungi orang terdekat dari informasi palsu.",
+          "Hidup pelan tidak selalu butuh rumah kayu di kaki gunung. Kadang ia cuma butuh keberanian meletakkan gawai sebentar dan menyeduh teh panas tanpa difoto.",
       },
     ],
     ruangTafsir: {
       question:
-        "Menurutmu, apakah semua konten visual dan suara yang dibuat dengan AI wajib diberi label khusus secara tegas di setiap platform?",
+        "Versi 'istirahat pelan' paling realistis yang bisa kamu lakukan di tengah kesibukan minggu ini itu seperti apa?",
       context:
-        "Bagaimana keseimbangan antara kebebasan berkarya menggunakan AI dan hak publik untuk mengetahui keaslian informasi?",
+        "Barangkali kebiasaan sederhana kamu bisa menular jadi napas baru buat pembaca lainnya.",
       starterComments: [],
     },
   },
   {
-    slug: "public-speaking-bukan-bakat-ini-rumus-struktur-pesan",
-    title: "Public Speaking Bukan Soal Tidak Gugup: Rumus Menyusun Pesan yang Langsung Nyambung",
+    slug: "kebangkitan-klub-baca-sunyi-di-taman-dan-kedai-kecil",
+    title:
+      "Trend Silent Reading Club: Ketika Orang Asing Berkumpul Hanya untuk Diam Bersama",
     excerpt:
-      "Banyak mahasiswa mengira pembicara hebat terlahir percaya diri. Padahal, kuncinya terletak pada struktur argumen, empati audiens, dan latihan jeda.",
-    category: "edukasi-komunikasi",
+      "Tanpa kewajiban mengulas bab dengan teori berat, komunitas baca senyap ini justru ramai karena menawarkan keakraban yang ringan dan tanpa tekanan sosial.",
+    category: "culture",
     date: "22 Des 2026",
     publishedAt: "2026-12-22T08:45:00+08:00",
     readTime: "5 menit baca",
     isFeatured: true,
     imageUrl:
-      "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Pembicara menyampaikan presentasi di hadapan audiens",
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Komunitas pembaca berkumpul santai di ruang terbuka",
     imageCaption:
-      "Penguasaan materi dan empati terhadap audiens membantu meredam kecemasan saat berbicara di depan umum.",
+      "Tidak ada kewajiban tampil pintar—cukup bawa buku apa saja yang ingin dibaca dan nikmati sejam tanpa gangguan layar.",
     credits: {
-      reporter: "Rere",
-      editor: "Claudia",
-      visual: "Maharani",
+      reporter: "Regita Nur Agustina",
+      editor: "Claudia Cynthia Bella",
+      visual: "Maharani Gavrila Rahdi",
     },
-    tags: ["Public Speaking", "Komunikasi Interpersonal", "Edukasi", "Mahasiswa"],
+    tags: ["Culture", "Literasi", "Komunitas", "Silent Reading"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Rasa gugup menjelang presentasi adalah respons biologis yang wajar. Bahkan penyiar berita dan pembicara berpengalaman tetap merasakannya. Perbedaannya hanya satu: mereka tidak mencoba menghilangkan gugup, melainkan mengarahkan energinya pada pesan yang ingin disampaikan.",
+          "Bagi banyak introvert, ikut klub buku tradisional kadang terasa seperti ujian dadakan: takut buku belum selesai dibaca, khawatir analisisnya terdengar dangkal, atau canggung saat tiba giliran bicara. Klub baca senyap mematahkan semua kegugupan itu dengan satu aturan ajaib—tidak ada buku wajib, dan selama satu jam pertama, semua orang cukup membaca dalam diam.",
       },
       {
         type: "heading",
-        content: "Kerangka Sederhana: Poin – Bukti – Relevansi",
+        content: "Hangatnya Kebersamaan Tanpa Basa-Basi Panjang",
       },
       {
         type: "paragraph",
         content:
-          "Daripada menghafal seluruh naskah kata demi kata—yang justru rentan membuat pikiran kosong saat satu kata terlupa—biasakan memegang kerangka tiga bagian: apa gagasan utamamu, cerita atau data apa yang mendukungnya, dan mengapa audiens harus peduli.",
+          "Pesertanya beragam. Ada yang membawa novel tebal klasik, ada yang membaca komik tipis, bahkan ada yang cuma ingin menuntaskan bab terakhir buku yang sudah enam bulan tergeletak di nakas. Ketika waktu diam berakhir, siapa pun bebas pulang begitu saja atau ikut ngobrol santai soal buku masing-masing.",
       },
       {
-        type: "list",
-        items: [
-          "Buka dengan pertanyaan atau fakta mengejutkan dalam 15 detik pertama.",
-          "Gunakan jeda 2 detik setelah kalimat penting agar pesan mengendap.",
-          "Arahkan kontak mata secara bergantian ke beberapa zona ruangan.",
-          "Tutup dengan satu ajakan tindakan atau simpulan yang mudah diingat.",
-        ],
+        type: "quote",
+        content:
+          "Ternyata yang membuat kita kangen berkumpul bukan selalu obrolan yang ramai, melainkan rasa ditemani tanpa harus sibuk memikirkan topik pembicaraan.",
+        attribution: "Penggagas Komunitas Baca Taman Kota",
       },
       {
         type: "takeaway",
         content:
-          "Audiens tidak sedang mencari pembicara yang sempurna tanpa celah; mereka mencari manusia yang jujur, jelas, dan tulus berbagi gagasan.",
+          "Di tengah dunia yang selalu menuntut kita tampil dan bersuara, duduk tenang bersama orang asing sambil membalik halaman kertas ternyata terasa sangat memulihkan.",
       },
     ],
     ruangTafsir: {
       question:
-        "Bagian mana dari berbicara di depan umum yang paling bikin kamu gugup: membuka presentasi, menjaga alur di tengah, atau sesi tanya jawab?",
+        "Kalau akhir pekan ini ada acara baca bareng tanpa wajib ngobrol di taman dekat rumahmu, buku apa yang bakal kamu bawa?",
       context:
-        "Bagikan juga trik sederhana yang biasa kamu lakukan untuk menenangkan diri sebelum tampil!",
+        "Boleh novel, komik, majalah lama, atau buku yang sudah lama banget cuma jadi hiasan rak!",
       starterComments: [
         {
           id: "c6",
           name: "Bima Pratama",
-          role: "Mahasiswa Teknik",
-          body: "Paling deg-degan pas sesi tanya jawab sih! Tapi tips pakai jeda 2 detik sebelum jawab benar-benar bikin kelihatan lebih tenang dan terstruktur.",
+          role: "Pembaca KOMEDIA",
+          body: "Pengen banget bawa buku kumpulan cerpen lama yang belum tamat sejak tahun lalu. Kalau ramai-ramai gitu rasanya lebih niat nggak nyentuh HP.",
           createdAt: "3 hari lalu",
         },
       ],
     },
   },
   {
-    slug: "festival-komunikasi-kreatif-kampus-2026-sorot-etika-digital",
-    title: "Festival Komunikasi Kreatif Kampus 2026 Soroti Etika Konten & Kesehatan Ruang Digital",
+    slug: "taman-kota-dan-pohon-besar-yang-diam-diam-menjaga-emosi-kita",
+    title:
+      "Kenapa Duduk Dua Puluh Menit di Bawah Pohon Bisa Mengubah Suasana Hati yang Semula Kusut?",
     excerpt:
-      "Ratusan kreator muda, dosen komunikasi, dan pegiat literasi berkumpul membahas bagaimana membuat konten berdampak tanpa mengejar sensasi.",
-    category: "liputan-kampus",
+      "Ruang hijau kota bukan sekadar penghias peta atau lokasi foto pagi hari. Ia adalah penyejuk suhu sekaligus peredam letih emosional yang paling murah bagi warga.",
+    category: "environment-public-space",
     date: "20 Des 2026",
     publishedAt: "2026-12-20T17:20:00+08:00",
     readTime: "4 menit baca",
     imageUrl:
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Suasana seminar dan festival kreatif mahasiswa",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Cahaya matahari menembus pepohonan rindang di ruang hijau",
     imageCaption:
-      "Sesi talkshow utama membahas peran kreator muda dalam menjaga kualitas ruang percakapan daring.",
+      "Kehadiran pepohonan tua dan taman sederhana di tengah permukiman terbukti membantu menurunkan suhu sekaligus tekanan psikologis harian.",
     youtubeUrl: "https://www.youtube.com/embed/VXhLmkrN0-I",
     youtubeTitle: "Pengaruh & Persuasi Media: Crash Course Media Literacy #6",
     credits: {
-      reporter: "Radi",
-      editor: "Raven",
-      visual: "Adzka",
+      reporter: "Muhammad Radi",
+      editor: "Raven Sashqia Salzabila",
+      visual: "Adzka Ghaziyah",
     },
-    tags: ["Festival Kampus", "Kreator Muda", "Etika Digital"],
+    tags: ["Environment", "Taman Kota", "Ruang Hijau", "Psikologi Kota"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Aula utama gedung komunikasi dipenuhi ratusan peserta sejak pagi. Festival tahunan bertajuk 'Bersuara Tanpa Memecah' itu menghadirkan lokakarya penulisan naskah video pendek, klinik cek fakta, serta pameran foto jurnalistik karya mahasiswa.",
-      },
-      {
-        type: "paragraph",
-        content:
-          "Salah satu topik yang paling memantik diskusi adalah dilema monetisasi konten. Banyak kreator muda mengaku tertekan oleh metrik tayangan sehingga terkadang tergoda memakai sudut pandang ekstrem demi viralitas cepat.",
-      },
-      {
-        type: "takeaway",
-        content:
-          "Kreativitas yang dibangun di atas empati dan kredibilitas mungkin tumbuh lebih perlahan, namun membangun komunitas pembaca yang jauh lebih setia.",
-      },
-    ],
-    ruangTafsir: {
-      question:
-        "Menurutmu, siapa yang paling bertanggung jawab menjaga kualitas konten digital: kreator, algoritma platform, atau audiens yang menonton?",
-      context:
-        "Tulis argumenmu dengan santai dan sertakan contoh fenomena yang pernah kamu temui.",
-      starterComments: [],
-    },
-  },
-  {
-    slug: "etika-jurnalisme-warga-di-tengah-bencana-dan-krisis",
-    title: "Opini: Jurnalisme Warga di Situasi Krisis, Antara Menolong dan Melanggar Privasi",
-    excerpt:
-      "Ponsel di genggaman membuat siapa saja bisa menjadi pelapor peristiwa pertama. Namun empati harus selalu mendahului keinginan merekam dan mengunggah.",
-    category: "opini-perspektif",
-    date: "19 Des 2026",
-    publishedAt: "2026-12-19T13:10:00+08:00",
-    readTime: "5 menit baca",
-    imageUrl:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Seseorang merekam dan mengetik berita melalui perangkat digital",
-    imageCaption:
-      "Etika kemanusiaan menjadi kompas penting saat warga melaporkan peristiwa darurat melalui media sosial.",
-    credits: {
-      reporter: "Ramdhan",
-      editor: "Claudia",
-      visual: "Herdita",
-    },
-    tags: ["Jurnalisme Warga", "Etika", "Opini", "Privasi"],
-    blocks: [
-      {
-        type: "paragraph",
-        content:
-          "Ketika sebuah kecelakaan atau bencana terjadi, video pertama hampir selalu muncul dari kamera warga sebelum tim media profesional tiba di lokasi. Informasi ini sangat berharga untuk mempercepat bantuan dan memetakan situasi darurat.",
-      },
-      {
-        type: "paragraph",
-        content:
-          "Namun, tanpa pemahaman etika dasar, unggahan cepat bisa melukai martabat korban dan keluarganya. Wajah korban dalam kondisi rentan, plat nomor kendaraan, hingga lokasi detail yang belum terverifikasi sering beredar luas tanpa sensor.",
+          "Ada sensasi aneh yang nyaris selalu berhasil setiap kali kepala mulai penuh: keluar sebentar dari ruangan ber-AC dan duduk di bawah pohon rindang. Bahkan tanpa musik di telinga, suara daun yang bergesekan dan semilir angin sore seperti memencet tombol reset kecil di dalam dada.",
       },
       {
         type: "quote",
         content:
-          "Kecepatan unggahan tidak pernah lebih berharga daripada keselamatan dan rasa aman manusia yang terekam di dalam frame.",
-        attribution: "Redaksi KOMEDIA",
+          "Setiap kali sepetak ruang hijau diganti hamparan beton, kota tidak cuma kehilangan penyerap air hujan—ia juga kehilangan salah satu obat tenang paling murahnya.",
+        attribution: "Redaksi KOMEDIA, Environment & Public Space",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Sayangnya, dalam hitungan anggaran jangka pendek, manfaat emosional ruang hijau hampir tidak pernah masuk kolom keuntungan. Akibatnya, taman lingkungan sering menjadi pihak pertama yang mengalah ketika ada proyek jalan atau bangunan baru.",
       },
       {
         type: "takeaway",
         content:
-          "Sebelum membagikan video peristiwa krisis, tanyakan dua hal: apakah ini membantu publik mengambil tindakan aman, dan apakah aku akan merasa tenang jika korban itu adalah keluargaku sendiri?",
+          "Merawat ruang hijau bukan romantisme belaka; ia adalah cara paling masuk akal memastikan warga kota tetap punya tempat berteduh—baik dari teriknya matahari maupun hiruk pikuk pikiran sendiri.",
       },
     ],
     ruangTafsir: {
       question:
-        "Di mana batas wajar antara kebebasan melaporkan kejadian darurat secara langsung dengan perlindungan privasi korban di ruang publik?",
+        "Sudut hijau atau taman kecil mana yang paling sering jadi penyelamat suasana hatimu waktu kepala mulai terasa penat?",
       context:
-        "Diskusi ini mengajak kita merumuskan standar etika bersama sebagai pengguna aktif media sosial.",
+        "Bagikan cerita singkat tentang ruang terbuka yang ingin kamu lihat tetap terjaga sampai bertahun-tahun nanti.",
       starterComments: [],
     },
   },
   {
-    slug: "membedah-strategi-pr-krisis-kampus-di-era-viral",
-    title: "Membedah Komunikasi Krisis: Mengapa Klarifikasi Kaku Justru Memperburuk Situasi",
+    slug: "surat-terbuka-untuk-bangku-belakang-angkot-dan-krl-pagi",
+    title:
+      "Dari Bangku KRL Jam Enam Pagi: Pelajaran Empati yang Tak Diajarkan di Ruang Kuliah",
     excerpt:
-      "Surat edaran bernada defensif sering kali memicu gelombang kritik baru di media sosial. Pelajaran komunikasi krisis dari kasus-kasus yang viral sepanjang tahun.",
-    category: "edukasi-komunikasi",
+      "Di gerbong yang padat dan wajah-wajah yang masih mengantuk, selalu ada tangan yang rela menggeser tas, menyerahkan kursi, dan berbagi senyum tipis tanpa pamrih.",
+    category: "human-interest",
+    date: "19 Des 2026",
+    publishedAt: "2026-12-19T13:10:00+08:00",
+    readTime: "5 menit baca",
+    imageUrl:
+      "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Kereta komuter melintasi suasana pagi kota",
+    imageCaption:
+      "Perjalanan komuter kerap melelahkan, namun di sanalah wajah gotong royong kecil warga kota masih paling mudah ditemui.",
+    credits: {
+      reporter: "Mohamad Ramdhan",
+      editor: "Claudia Cynthia Bella",
+      visual: "Herdita Aulia Nurhalimah",
+    },
+    tags: ["Human Interest", "Komuter", "Empati", "Kehidupan Kota"],
+    blocks: [
+      {
+        type: "paragraph",
+        content:
+          "Siapa pun yang pernah mengejar kereta komuter pukul enam pagi pasti hafal betul koreografinya: langkah setengah berlari melewati gerbang kartu, menghela napas lega saat pintu belum berbunyi, lalu mencari pegangan terdekat di antara ransel yang menempel di dada. Di atas kertas, perjalanan ini terdengar melelahkan dan penuh ketegangan.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Tetapi jika kita mau sedikit menurunkan layar ponsel dan memperhatikan sekeliling, selalu ada kehangatan kecil yang lewat begitu saja. Seorang ibu yang dengan cekatan menyimpan kantong belanja di pangkuan agar penumpang lain mendapat ruang berdiri; anak muda yang buru-buru bangkit memberi kursi meski matanya masih setengah terpejam; atau seseorang yang langsung memungut botol jatuh tanpa menunggu diminta.",
+      },
+      {
+        type: "quote",
+        content:
+          "Di gerbong yang sama-sama berjuang sampai tujuan, kita belajar satu hal sederhana: lelahmu memang nyata, tetapi memberi sedikit ruang bagi orang lain tidak pernah benar-benar membuatmu merugi.",
+        attribution: "Catatan Perjalanan Redaksi KOMEDIA",
+      },
+      {
+        type: "takeaway",
+        content:
+          "Kehidupan kota mungkin membuat kita tergesa-gesa, tetapi empati kecil di jam sibuk membuktikan bahwa kehangatan antarwarga tidak pernah benar-benar hilang.",
+      },
+    ],
+    ruangTafsir: {
+      question:
+        "Momen baik apa yang pernah kamu lihat atau alami sendiri di kendaraan umum dan masih kamu ingat sampai sekarang?",
+      context:
+        "Cerita kecil tentang kebaikan orang asing selalu menyenangkan untuk dibaca sebelum kembali beraktivitas.",
+      starterComments: [],
+    },
+  },
+  {
+    slug: "warung-makan-langganan-dan-memori-rasa-yang-tak-bisa-di-review",
+    title:
+      "Kenapa Kita Tetap Balik ke Warung Langganan Padahal Ada Tempat Baru yang Lebih Viral?",
+    excerpt:
+      "Karena ada rasa pulang yang tidak bisa diukur bintang lima: ketika penjual sudah hafal takaran sambal dan langsung menyapa 'biasanya, ya?' sebelum kita sempat memesan.",
+    category: "culture",
     date: "17 Des 2026",
     publishedAt: "2026-12-17T10:00:00+08:00",
     readTime: "6 menit baca",
     imageUrl:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Tim komunikasi sedang berdiskusi menyusun strategi krisis",
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Hidangan hangat sederhana di atas meja makan",
     imageCaption:
-      "Kecepatan, kejujuran, dan empati menjadi tiga fondasi utama komunikasi krisis modern.",
+      "Sebagian tempat makan bertahan puluhan tahun bukan karena strategi viral, melainkan karena konsistensi rasa dan ingatan yang menempel bersama pembelinya.",
     credits: {
-      reporter: "Rahma",
-      editor: "Rere",
-      visual: "Abil",
+      reporter: "Rahma Ranjani",
+      editor: "Regita Nur Agustina",
+      visual: "Nabila Rahayu",
     },
-    tags: ["Public Relations", "Komunikasi Krisis", "Edukasi"],
+    tags: ["Culture", "Kuliner", "Nostalgia", "Keseharian"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Dalam pelajaran Hubungan Masyarakat modern, ada satu prinsip klasik yang tak pernah lekang: krisis jarang membesar karena kesalahannya semata, melainkan karena cara institusi merespons kesalahan itu kepada publik.",
+          "Setiap minggu selalu muncul restoran baru lengkap dengan antrean mengular, interior serba netral, dan ulasan singkat yang seragam berbunyi 'hidden gem wajib coba'. Kita mungkin datang sekali, mengambil dua foto, lalu pelan-pelan lupa rasanya dua bulan kemudian. Anehnya, saat perut benar-benar lapar atau hari sedang terasa berat, kaki justru otomatis belok ke warung tenda langganan di tikungan jalan.",
+      },
+      {
+        type: "quote",
+        content:
+          "Makanan viral mengajak kita datang demi penasaran; warung langganan mengajak kita pulang demi merasa dikenali.",
+        attribution: "Rahma Ranjani, Rubrik Culture KOMEDIA",
       },
       {
         type: "paragraph",
         content:
-          "Rilis klarifikasi yang ditulis terlalu birokratis, menyalahkan 'kesalahpahaman warganet', atau menuntut penghapusan kritik justru memperbesar kecurigaan dan memicu fenomena Streisand Effect—saat upaya menyembunyikan isu membuatnya semakin viral.",
+          "Di warung itu, tidak ada lampu sorot khusus untuk memotret piring. Yang ada hanya kipas angin dinding yang berputar setia, ibu penjual yang ingat kita tidak suka terlalu manis, dan percakapan pendek yang membuat makan malam sendirian tidak terasa terlalu sunyi.",
       },
       {
         type: "takeaway",
         content:
-          "Publik masa kini menghargai kejujuran yang cepat, pengakuan tanggung jawab yang jelas, dan langkah perbaikan konkret yang bisa dipantau.",
+          "Dalam budaya serba instan, kesetiaan pada warung lama mungkin adalah bentuk penghargaan paling sederhana atas konsistensi dan kehangatan manusia.",
       },
     ],
     ruangTafsir: {
       question:
-        "Menurutmu, contoh permintaan maaf atau klarifikasi publik seperti apa yang terasa benar-benar tulus dan bukan sekadar template humas?",
+        "Warung atau makanan langganan apa yang langsung muncul di kepalamu setiap kali dengar kalimat 'makan yang pasti-pasti aja deh'?",
       context:
-        "Sebutkan unsur penting yang wajib ada dalam sebuah pernyataan klarifikasi yang bertanggung jawab.",
+        "Boleh banget tulis ceritanya—tanpa menyebut rating bintang lima pun kita sudah percaya rasanya bikin kangen.",
       starterComments: [],
     },
   },
   {
-    slug: "budaya-meme-sebagai-bahasa-kritik-sosial-generasi-muda",
-    title: "Lebih dari Sekadar Lelucon: Cara Meme Menjadi Bahasa Kritik Sosial Baru",
+    slug: "ritual-bersih-sungai-akhir-pekan-oleh-anak-muda-setempat",
+    title:
+      "Bukan Cuma Foto Kampanye: Anak Muda yang Bangun Pagi Demi Membersihkan Parit dan Sungai Kampung",
     excerpt:
-      "Dari isu biaya hidup hingga kebijakan publik, generasi muda kerap merangkum kegelisahan serius lewat satu gambar humor yang tajam dan cepat menyebar.",
-    category: "fenomena-media",
+      "Bermodal sarung tangan karet, karung bekas, dan sarapan bubur ayam bareng, gerakan kecil akhir pekan ini pelan-pelan mengubah cara warga memandang aliran air di belakang rumah.",
+    category: "environment-public-space",
     date: "15 Des 2026",
     publishedAt: "2026-12-15T15:40:00+08:00",
     readTime: "5 menit baca",
     imageUrl:
-      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Sekelompok anak muda berdiskusi dan tertawa bersama",
+      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Relawan muda bergotong royong merawat lingkungan sekitar",
     imageCaption:
-      "Humor visual mempermudah percakapan isu berat agar terasa lebih cair dan inklusif di kalangan pembaca muda.",
+      "Perubahan budaya membuang sampah kerap dimulai bukan dari baliho raksasa, melainkan dari rasa malu ketika melihat orang lain ikut memungutnya.",
     credits: {
-      reporter: "Geges",
-      editor: "Raven",
-      visual: "Adel",
+      reporter: "Gestri Maharani Nurapiati",
+      editor: "Raven Sashqia Salzabila",
+      visual: "Adela Sintia Rahmayanti",
     },
-    tags: ["Budaya Pop", "Meme", "Kritik Sosial", "Komunikasi Visual"],
+    tags: ["Environment", "Gerakan Warga", "Sungai", "Gotong Royong"],
     blocks: [
       {
         type: "paragraph",
         content:
-          "Jika generasi sebelumnya menyalurkan kritik lewat kartun editorial di halaman koran pagi, generasi muda hari ini memiliki meme. Dalam satu kanvas gambar sederhana dan dua baris takarir, persoalan struktural bisa diterjemahkan menjadi satire yang mudah dipahami lintas latar belakang.",
+          "Awalnya hanya empat orang yang kesal melihat selokan belakang rumah selalu mampet setiap hujan turun deras. Tanpa panggung seremonial dan tanpa spanduk panjang, mereka sepakat berkumpul tiap Minggu pukul setengah tujuh pagi untuk mengangkat plastik yang tersangkut, lalu menutupnya dengan makan bubur ayam bersama di tepi jembatan.",
+      },
+      {
+        type: "quote",
+        content:
+          "Kami nggak pernah menceramahi warga soal sampah. Anehnya, setelah melihat kami turun ke parit tiga minggu berturut-turut, orang-orang ikut keluar rumah bawa sapu sendiri.",
+        attribution: "Koordinator Relawan Akhir Pekan",
       },
       {
         type: "paragraph",
         content:
-          "Keunggulan meme terletak pada sifatnya yang partisipatif. Setiap pembaca bisa memodifikasi format yang sama sesuai konteks lokal mereka, menciptakan resonansi emosional yang cepat dan hangat.",
+          "Kini, dua bulan berselang, air parit memang belum langsung sebening mata air pegunungan. Tetapi satu hal sudah berubah nyata: bantaran yang dulu penuh kantong plastik kini mulai ditanami cabai dan serai oleh warga sekitar, dan anak-anak kembali punya sudut kecil untuk bermain tanpa takut tersandung sampah tajam.",
       },
       {
         type: "takeaway",
         content:
-          "Meski jenaka, meme tetap berfungsi sebagai cermin sosial—ia menunjukkan isu apa yang paling dirasakan dan dipedulikan oleh anak muda saat ini.",
+          "Kepedulian lingkungan tidak selalu harus menunggu kebijakan besar turun dari atas. Kadang ia cukup dimulai dari empat pasang sarung tangan karet dan sarapan hangat di Minggu pagi.",
       },
     ],
     ruangTafsir: {
       question:
-        "Apakah humor dan meme membuat diskusi isu sosial jadi lebih inklusif, atau justru kadang membuat persoalan serius terkesan disepelekan?",
+        "Menurutmu, apa yang paling bikin gerakan bersih-bersih lingkungan gampang bertahan lama di kampung atau lingkungan tempat tinggal kita?",
       context:
-        "Tidak ada jawaban tunggal—mari baca sudut pandang satu sama lain di Ruang Tafsir!",
+        "Bagikan pengalaman komunitas atau ide kecil yang menurutmu realistis dimulai bersama tetangga.",
       starterComments: [],
     },
   },

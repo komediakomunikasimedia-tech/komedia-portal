@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { CATEGORIES, SOCIAL_LINKS } from "@/lib/categories";
+import { CATEGORIES, SITE_TAGLINES, SOCIAL_LINKS } from "@/lib/categories";
 import { SocialIcon } from "./SocialIcons";
 
 export function Footer() {
@@ -13,34 +13,46 @@ export function Footer() {
             <Link href="/" className="inline-block">
               <img
                 src="/logo-komedia-dark.png"
-                alt="KOMEDIA - Komunikasi Media"
+                alt="KOMEDIA - Kelompok Media Konvergensi"
                 className="h-9 w-auto object-contain sm:h-10"
               />
             </Link>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75">
-              Portal berita dan edukasi komunikasi media independen untuk
-              generasi muda usia 17–25 tahun. Mengurai fenomena digital secara
-              jernih, kritis, dan membuka ruang dialog terbuka lewat{" "}
+
+            <p className="mt-4 font-serif text-base italic tracking-wide text-[#F7C325]">
+              {SITE_TAGLINES.primary} &middot; {SITE_TAGLINES.secondary}
+            </p>
+
+            <p className="mt-2.5 max-w-md text-sm leading-relaxed text-white/75">
+              Jurnalisme feature seputar{" "}
+              <strong className="font-semibold text-white">
+                {SITE_TAGLINES.niche}
+              </strong>{" "}
+              yang hangat, menghibur, dan tajam. Menyusuri cerita di balik
+              headline dan mengajak pembaca ngobrol santai lewat{" "}
               <span className="font-semibold text-[#F7C325]">Ruang Tafsir</span>
               .
             </p>
 
-            {/* Social Links (Instagram, Threads, X, Facebook, TikTok, YouTube) */}
+            {/* Social Links (Instagram & TikTok) */}
             <div className="mt-6">
               <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white/55">
-                Terhubung di Media Sosial
+                Ikuti Kami di Media Sosial
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {SOCIAL_LINKS.map((soc) => (
                   <a
                     key={soc.id}
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/90 transition ${soc.hoverClass}`}
+                    aria-label={`${soc.label} ${soc.handle}`}
+                    className={`inline-flex items-center gap-2.5 rounded-sm border border-white/25 bg-white/8 px-4 py-2 text-xs font-bold text-white transition ${soc.hoverClass}`}
                   >
-                    <SocialIcon id={soc.id} className="h-3.5 w-3.5" />
+                    <SocialIcon id={soc.id} className="h-4 w-4 shrink-0" />
                     <span>{soc.label}</span>
+                    <span className="text-[11px] font-medium opacity-75">
+                      {soc.handle}
+                    </span>
                   </a>
                 ))}
               </div>
@@ -50,7 +62,7 @@ export function Footer() {
           {/* Categories */}
           <div className="lg:col-span-3">
             <h3 className="border-b border-white/15 pb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#F7C325]">
-              Kanal Berita
+              Rubrik Utama
             </h3>
             <ul className="mt-4 space-y-2.5">
               {CATEGORIES.map((cat) => (
@@ -94,7 +106,7 @@ export function Footer() {
                   href="/tentang#struktur-redaksi"
                   className="transition hover:text-white"
                 >
-                  Struktur Redaksi
+                  Susunan Redaksi
                 </Link>
               </li>
               <li>
@@ -102,7 +114,7 @@ export function Footer() {
                   href="/#berita-terbaru"
                   className="transition hover:text-white"
                 >
-                  Indeks Berita
+                  Indeks Tulisan
                 </Link>
               </li>
             </ul>
@@ -130,10 +142,12 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-white/55 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} KOMEDIA (Komunikasi Media). Hak
-            cipta dilindungi.
+            &copy; {new Date().getFullYear()} KOMEDIA (Kelompok Media
+            Konvergensi). Hak cipta dilindungi.
           </p>
-          <p>Dikelola oleh Tim Redaksi &amp; Webmaster KOMEDIA</p>
+          <p className="font-serif italic text-white/70">
+            {SITE_TAGLINES.combined}
+          </p>
         </div>
       </div>
     </footer>

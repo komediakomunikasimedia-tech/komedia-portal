@@ -73,10 +73,10 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
       <div className="mb-2 flex flex-col gap-4 border-b-2 border-[#19113B] pb-3 dark:border-white/25 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E53E3E]">
-            Arus Berita
+            Stories Behind Headline
           </p>
           <h2 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#19113B] dark:text-white sm:text-[26px]">
-            Daftar Berita Terbaru
+            Cerita &amp; Liputan Terbaru
           </h2>
         </div>
 
@@ -285,7 +285,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
           {/* Kanal Berita Index */}
           <div className="border-t-2 border-[#19113B] pt-3 dark:border-[#0D9488]">
             <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:text-white">
-              Indeks Kanal
+              Empat Rubrik
             </h3>
             <div className="mt-3 divide-y divide-slate-200 dark:divide-white/10">
               {CATEGORIES.map((cat) => {

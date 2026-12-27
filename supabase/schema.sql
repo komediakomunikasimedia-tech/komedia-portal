@@ -13,10 +13,10 @@ create table if not exists public.articles (
   slug text not null unique,
   category text not null check (
     category in (
-      'fenomena-media',
-      'edukasi-komunikasi',
-      'opini-perspektif',
-      'liputan-kampus'
+      'society',
+      'culture',
+      'environment-public-space',
+      'human-interest'
     )
   ),
   summary text not null,

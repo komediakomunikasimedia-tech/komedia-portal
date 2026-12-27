@@ -58,7 +58,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
     mode === "edit"
   );
   const [category, setCategory] = useState<CategorySlug>(
-    initialData?.category ?? "fenomena-media"
+    initialData?.category ?? "society"
   );
   const [summary, setSummary] = useState(initialData?.summary ?? "");
   const [imageUrl, setImageUrl] = useState(initialData?.image_url ?? "");
@@ -591,7 +591,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 required
                 value={reporter}
                 onChange={(e) => setReporter(e.target.value)}
-                placeholder="Contoh: Radi"
+                placeholder="Contoh: Muhammad Radi"
                 className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
               />
             </div>
@@ -609,7 +609,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 required
                 value={editor}
                 onChange={(e) => setEditor(e.target.value)}
-                placeholder="Contoh: Claudia"
+                placeholder="Contoh: Claudia Cynthia Bella"
                 className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
               />
             </div>
@@ -627,7 +627,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 required
                 value={visualCredit}
                 onChange={(e) => setVisualCredit(e.target.value)}
-                placeholder="Contoh: Adzka"
+                placeholder="Contoh: Adzka Ghaziyah"
                 className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
               />
             </div>

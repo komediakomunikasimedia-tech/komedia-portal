@@ -83,7 +83,7 @@ export function HeroSection({
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-sm bg-black/70 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white backdrop-blur-sm">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F7C325]" />
-                  Headline Utama
+                  Cerita Utama
                 </span>
                 {active.youtubeUrl && (
                   <span className="inline-flex items-center gap-1 rounded-sm bg-[#E53E3E] px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
@@ -136,7 +136,7 @@ export function HeroSection({
                 </h1>
               </Link>
 
-              <p className="mt-2.5 hidden max-w-2xl text-sm leading-relaxed text-white/85 sm:line-clamp-2">
+              <p className="mt-2.5 hidden max-w-2xl font-serif text-[14.5px] italic leading-relaxed text-white/85 sm:line-clamp-2">
                 {active.excerpt}
               </p>
 
@@ -194,10 +194,10 @@ export function HeroSection({
           <div className="flex items-center justify-between border-b-2 border-[#19113B] pb-2 dark:border-[#F7C325]">
             <h2 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:text-white">
               <span className="h-3.5 w-1 bg-[#E53E3E]" />
-              Artikel Pilihan
+              Tulisan Pilihan
             </h2>
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-white/55">
-              Kurasi Redaksi
+            <span className="font-serif text-[11px] italic text-slate-500 dark:text-white/55">
+              Fresh Perspectives
             </span>
           </div>
 

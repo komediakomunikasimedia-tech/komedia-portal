@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Lora, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
@@ -18,13 +18,21 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "KOMEDIA — Portal Berita & Edukasi Komunikasi Media",
+    default: "KOMEDIA — Stories Behind Headline & Fresh Perspectives",
     template: "%s | KOMEDIA",
   },
   description:
-    "Portal berita dan edukasi komunikasi media modern untuk generasi muda usia 17–25 tahun. Membahas fenomena media, edukasi komunikasi, opini, dan liputan kampus.",
+    "Portal feature journalism seputar Sociocultural Issues: hangat, menghibur, dan tajam. Mengusung Stories Behind Headline & Fresh Perspectives lewat kanal Society, Culture, Environment & Public Space, dan Human Interest.",
   icons: {
     icon: [
       { url: "/icon-komedia.png", type: "image/png" },
@@ -55,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${plusJakartaSans.variable}`}
+      className={`${inter.variable} ${plusJakartaSans.variable} ${lora.variable}`}
       suppressHydrationWarning
     >
       <head>

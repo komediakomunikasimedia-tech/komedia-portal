@@ -3,6 +3,7 @@ import {
   type Article,
   type ArticleBlock,
 } from "@/data/articles";
+import { getCategoryMeta } from "@/lib/categories";
 import { createServerSupabaseClient } from "./supabase/server";
 import type { DbArticleRow } from "./supabase/types";
 
@@ -35,7 +36,13 @@ function parseContentToBlocks(content: string): ArticleBlock[] {
       return { type: "heading", content: chunk.replace(/^##\s+/, "") };
     }
     if (chunk.startsWith("> ")) {
-      return { type: "quote", content: chunk.replace(/^>\s+/, "") };
+      const raw = chunk.replace(/^>\s+/, "");
+      const [quoteBody, attribution] = raw.split(/\s+[—–]\s+/);
+      return {
+        type: "quote",
+        content: quoteBody.trim(),
+        attribution: attribution?.trim(),
+      };
     }
     return { type: "paragraph", content: chunk };
   });
@@ -81,7 +88,7 @@ function mapDbArticle(row: DbArticleRow): Article {
       editor: row.editor,
       visual: row.visual_credit,
     },
-    tags: [row.category.replace("-", " ")],
+    tags: [getCategoryMeta(row.category).name],
     blocks: parseContentToBlocks(row.content),
     ruangTafsir: {
       question:

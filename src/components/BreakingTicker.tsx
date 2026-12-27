@@ -21,7 +21,7 @@ export function BreakingTicker({ articles }: { articles: Article[] }) {
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#E53E3E]" />
           </span>
           <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#E53E3E] sm:text-xs">
-            Terkini
+            Sorotan
           </span>
         </div>
 
