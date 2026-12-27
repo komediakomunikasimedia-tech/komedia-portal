@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-brand-dark: #19113B;
+  --color-brand-darker: #110B2B;
+  --color-brand-night: #0C0720;
+  --color-brand-surface: #1F1647;
+  --color-accent-yellow: #F7C325;
+  --color-accent-coral: #E53E3E;
+  --color-accent-purple: #5338F5;
+  --color-accent-teal: #0D9488;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #19113b;
+    overflow-x: clip;
+  }
+
+  .dark body {
+    background-color: #0c0720;
+    color: #f1effa;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Breaking News Ticker Marquee */
+@keyframes komedia-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: komedia-marquee 44s linear infinite;
+}
+
+.ticker-container:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Hero Slider Progress Bar */
+@keyframes slider-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: slider-progress 6s linear infinite;
+}
+
+/* Subtle dot pattern for brand sections */
+.bg-komedia-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-komedia-grid-light {
+  background-image: radial-gradient(rgba(25, 17, 59, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Editorial article typography */
+.article-prose p {
+  margin-bottom: 1.25rem;
+  line-height: 1.85;
+  font-size: 1.05rem;
+}
+
+.article-prose h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.article-prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1.15rem 1.5rem;
+  border-left: 4px solid #5338f5;
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.article-prose ul {
+  margin: 1rem 0 1.5rem 1.25rem;
+  list-style-type: disc;
+}
+
+.article-prose li {
+  margin-bottom: 0.55rem;
+  line-height: 1.7;
+}
+
+/* Custom scrollbar for horizontal pill filters */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

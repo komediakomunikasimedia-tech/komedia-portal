@@ -1,0 +1,639 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ImagePlus,
+  Loader2,
+  Play,
+  Save,
+  Trash2,
+} from "lucide-react";
+import { CATEGORIES, type CategorySlug } from "@/lib/categories";
+import { getSupabaseClient } from "@/lib/supabase/client";
+import type { ArticleStatus, DbArticleRow } from "@/lib/supabase/types";
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .slice(0, 90);
+}
+
+function getYoutubeEmbedPreview(url: string): string | null {
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  if (trimmed.includes("/embed/")) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    const id =
+      parsed.hostname === "youtu.be"
+        ? parsed.pathname.slice(1)
+        : parsed.searchParams.get("v");
+    return id ? `https://www.youtube.com/embed/${id}` : null;
+  } catch {
+    return null;
+  }
+}
+
+interface ArticleFormProps {
+  mode: "create" | "edit";
+  initialData?: DbArticleRow;
+}
+
+export function ArticleForm({ mode, initialData }: ArticleFormProps) {
+  const router = useRouter();
+
+  const [title, setTitle] = useState(initialData?.title ?? "");
+  const [slug, setSlug] = useState(initialData?.slug ?? "");
+  const [slugEditedManually, setSlugEditedManually] = useState(
+    mode === "edit"
+  );
+  const [category, setCategory] = useState<CategorySlug>(
+    initialData?.category ?? "fenomena-media"
+  );
+  const [summary, setSummary] = useState(initialData?.summary ?? "");
+  const [imageUrl, setImageUrl] = useState(initialData?.image_url ?? "");
+  const [videoUrl, setVideoUrl] = useState(initialData?.video_url ?? "");
+  const [content, setContent] = useState(initialData?.content ?? "");
+  const [reporter, setReporter] = useState(initialData?.reporter ?? "");
+  const [editor, setEditor] = useState(initialData?.editor ?? "");
+  const [visualCredit, setVisualCredit] = useState(
+    initialData?.visual_credit ?? ""
+  );
+  const [discussionPrompt, setDiscussionPrompt] = useState(
+    initialData?.discussion_prompt ?? ""
+  );
+  const [status, setStatus] = useState<ArticleStatus>(
+    initialData?.status === "published" ? "published" : "draft"
+  );
+  const [isHeadline, setIsHeadline] = useState(
+    initialData?.is_headline ?? false
+  );
+
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [uploadSuccess, setUploadSuccess] = useState("");
+
+  const handleTitleChange = (val: string) => {
+    setTitle(val);
+    if (!slugEditedManually) {
+      setSlug(slugify(val));
+    }
+  };
+
+  const handleUploadThumbnail = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setError("");
+    setUploadSuccess("");
+
+    if (!file.type.startsWith("image/")) {
+      setError("File harus berupa gambar (JPG, PNG, WebP, dll).");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Ukuran foto maksimal 5 MB.");
+      return;
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setError("Koneksi Supabase belum aktif.");
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
+      const safeSlug = slugify(slug || title || "berita") || "berita";
+      const filePath = `thumbnails/${Date.now()}-${safeSlug}.${ext}`;
+
+      const { error: uploadErr } = await supabase.storage
+        .from("media-portal")
+        .upload(filePath, file, {
+          cacheControl: "3600",
+          upsert: false,
+        });
+
+      if (uploadErr) {
+        setError(
+          `Gagal mengupload foto ke bucket media-portal: ${uploadErr.message}`
+        );
+        return;
+      }
+
+      const { data: publicData } = supabase.storage
+        .from("media-portal")
+        .getPublicUrl(filePath);
+
+      setImageUrl(publicData.publicUrl);
+      setUploadSuccess("Foto berhasil diupload ke bucket media-portal.");
+    } catch {
+      setError("Terjadi kesalahan saat mengupload foto.");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    const cleanSlug = slugify(slug || title);
+    if (
+      !title.trim() ||
+      !cleanSlug ||
+      !summary.trim() ||
+      !content.trim() ||
+      !reporter.trim() ||
+      !editor.trim() ||
+      !visualCredit.trim()
+    ) {
+      setError(
+        "Mohon lengkapi seluruh kolom wajib (Judul, Slug, Ringkasan, Isi Berita, dan Kredit Redaksi)."
+      );
+      return;
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setError("Koneksi Supabase belum aktif.");
+      return;
+    }
+
+    setSaving(true);
+
+    const payload = {
+      title: title.trim(),
+      slug: cleanSlug,
+      category,
+      summary: summary.trim(),
+      content: content.trim(),
+      image_url: imageUrl.trim() || null,
+      video_url: videoUrl.trim() || null,
+      reporter: reporter.trim(),
+      editor: editor.trim(),
+      visual_credit: visualCredit.trim(),
+      discussion_prompt: discussionPrompt.trim() || null,
+      status,
+      is_headline: isHeadline,
+    };
+
+    try {
+      if (mode === "create") {
+        const { error: insertErr } = await supabase
+          .from("articles")
+          .insert(payload);
+
+        if (insertErr) {
+          setError(
+            insertErr.code === "23505"
+              ? "Slug sudah digunakan artikel lain. Silakan ubah slug agar unik."
+              : `Gagal menyimpan berita: ${insertErr.message}`
+          );
+          setSaving(false);
+          return;
+        }
+      } else if (initialData) {
+        const { error: updateErr } = await supabase
+          .from("articles")
+          .update(payload)
+          .eq("id", initialData.id);
+
+        if (updateErr) {
+          setError(
+            updateErr.code === "23505"
+              ? "Slug sudah digunakan artikel lain. Silakan ubah slug agar unik."
+              : `Gagal memperbarui berita: ${updateErr.message}`
+          );
+          setSaving(false);
+          return;
+        }
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setError("Terjadi kesalahan jaringan saat menyimpan berita.");
+      setSaving(false);
+    }
+  };
+
+  const embedPreview = getYoutubeEmbedPreview(videoUrl);
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      {/* Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#19113B] pb-4 dark:border-[#F7C325]">
+        <div>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-[#19113B] dark:text-white/60 dark:hover:text-[#F7C325]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Kembali ke Daftar Berita
+          </Link>
+          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#19113B] dark:text-white">
+            {mode === "create" ? "Tambah Berita Baru" : "Edit Berita"}
+          </h1>
+        </div>
+
+        <button
+          type="submit"
+          disabled={saving || uploading}
+          className="inline-flex items-center gap-2 rounded-sm bg-[#19113B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#5338F5] disabled:opacity-60 dark:bg-[#F7C325] dark:text-[#19113B] dark:hover:bg-white"
+        >
+          {saving ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Save className="h-4 w-4" />
+          )}
+          {saving
+            ? "Menyimpan..."
+            : mode === "create"
+              ? "Simpan Berita"
+              : "Simpan Perubahan"}
+        </button>
+      </div>
+
+      {error && (
+        <div className="rounded-sm border-l-4 border-[#E53E3E] bg-[#E53E3E]/10 px-4 py-3 text-sm font-semibold text-[#c53030] dark:text-[#ff9c9c]">
+          {error}
+        </div>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Main Editorial Column (8 cols) */}
+        <div className="space-y-5 lg:col-span-8">
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] sm:p-6 space-y-4">
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
+              Konten Utama
+            </h2>
+
+            {/* Judul */}
+            <div>
+              <label
+                htmlFor="field-title"
+                className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
+              >
+                Judul Berita *
+              </label>
+              <input
+                id="field-title"
+                type="text"
+                required
+                value={title}
+                onChange={(e) => handleTitleChange(e.target.value)}
+                placeholder="Contoh: Jebakan Algoritma FYP di Kalangan Mahasiswa"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#19113B] placeholder:font-normal placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+              />
+            </div>
+
+            {/* Slug */}
+            <div>
+              <label
+                htmlFor="field-slug"
+                className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
+              >
+                Slug URL *{" "}
+                <span className="font-normal normal-case text-slate-400">
+                  (otomatis terisi dari judul)
+                </span>
+              </label>
+              <div className="flex items-center rounded-sm border border-slate-300 bg-slate-50 dark:border-white/20 dark:bg-[#1F1647]">
+                <span className="border-r border-slate-300 px-3 py-2.5 text-xs font-mono text-slate-500 dark:border-white/15 dark:text-white/50">
+                  /berita/
+                </span>
+                <input
+                  id="field-slug"
+                  type="text"
+                  required
+                  value={slug}
+                  onChange={(e) => {
+                    setSlugEditedManually(true);
+                    setSlug(e.target.value);
+                  }}
+                  onBlur={() => setSlug(slugify(slug))}
+                  placeholder="judul-berita-anda"
+                  className="w-full bg-transparent px-3 py-2.5 text-xs font-mono text-[#19113B] focus:outline-none dark:text-white"
+                />
+              </div>
+            </div>
+
+            {/* Summary */}
+            <div>
+              <label
+                htmlFor="field-summary"
+                className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
+              >
+                Ringkasan Singkat *
+              </label>
+              <textarea
+                id="field-summary"
+                required
+                rows={2}
+                value={summary}
+                onChange={(e) => setSummary(e.target.value)}
+                placeholder="1–2 kalimat inti berita yang tampil di kartu beranda dan preview..."
+                className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+              />
+            </div>
+
+            {/* Content */}
+            <div>
+              <label
+                htmlFor="field-content"
+                className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
+              >
+                Isi Berita *
+              </label>
+              <p className="mb-2 text-[11px] text-slate-500 dark:text-white/55">
+                Pisahkan paragraf dengan satu baris kosong. Awali baris dengan{" "}
+                <code className="rounded-sm bg-slate-200 px-1 dark:bg-white/10">
+                  ## 
+                </code>{" "}
+                untuk subjudul atau{" "}
+                <code className="rounded-sm bg-slate-200 px-1 dark:bg-white/10">
+                  &gt; 
+                </code>{" "}
+                untuk kutipan menonjol.
+              </p>
+              <textarea
+                id="field-content"
+                required
+                rows={12}
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                placeholder="Tulis isi artikel lengkap di sini..."
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+              />
+            </div>
+          </div>
+
+          {/* Pertanyaan Pemantik Ruang Tafsir */}
+          <div className="rounded-sm border border-slate-200 border-l-4 border-l-[#5338F5] bg-white p-5 dark:border-white/10 dark:border-l-[#F7C325] dark:bg-[#150E32] sm:p-6">
+            <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5338F5] dark:text-[#F7C325]">
+              Pertanyaan Pemantik Ruang Tafsir
+            </h2>
+            <p className="mt-1 text-xs text-slate-500 dark:text-white/60">
+              Pertanyaan diskusi terbuka yang akan tampil di kotak Ruang Tafsir
+              di bawah artikel.
+            </p>
+            <textarea
+              id="field-discussion"
+              rows={2}
+              value={discussionPrompt}
+              onChange={(e) => setDiscussionPrompt(e.target.value)}
+              placeholder="Contoh: Menurutmu, apakah algoritma media sosial membantu atau justru membatasi wawasan kita?"
+              className="mt-3 w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#19113B] placeholder:text-slate-400 focus:border-[#5338F5] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+            />
+          </div>
+        </div>
+
+        {/* Right Metadata & Media Column (4 cols) */}
+        <div className="space-y-5 lg:col-span-4">
+          {/* Publikasi */}
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] space-y-4">
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
+              Publikasi &amp; Kategori
+            </h2>
+
+            <div>
+              <label
+                htmlFor="field-category"
+                className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
+              >
+                Kategori *
+              </label>
+              <select
+                id="field-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value as CategorySlug)}
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+              >
+                {CATEGORIES.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="field-status"
+                className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
+              >
+                Status Berita *
+              </label>
+              <select
+                id="field-status"
+                value={status}
+                onChange={(e) => setStatus(e.target.value as ArticleStatus)}
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+              >
+                <option value="draft">Draft (Belum Tayang)</option>
+                <option value="published">Published (Tayang Publik)</option>
+              </select>
+            </div>
+
+            <label className="flex cursor-pointer items-center gap-2.5 rounded-sm border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-[#1F1647]">
+              <input
+                type="checkbox"
+                checked={isHeadline}
+                onChange={(e) => setIsHeadline(e.target.checked)}
+                className="h-4 w-4 accent-[#19113B] dark:accent-[#F7C325]"
+              />
+              <div>
+                <p className="text-xs font-extrabold text-[#19113B] dark:text-white">
+                  Jadikan Headline Utama
+                </p>
+                <p className="text-[11px] text-slate-500 dark:text-white/55">
+                  Tampil di slider besar halaman beranda
+                </p>
+              </div>
+            </label>
+          </div>
+
+          {/* Upload Foto Thumbnail */}
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] space-y-3">
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
+              Foto Thumbnail
+            </h2>
+
+            {imageUrl ? (
+              <div className="relative overflow-hidden rounded-sm border border-slate-200 dark:border-white/15">
+                <img
+                  src={imageUrl}
+                  alt="Preview thumbnail"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setImageUrl("");
+                    setUploadSuccess("");
+                  }}
+                  aria-label="Hapus foto thumbnail"
+                  className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-sm bg-[#E53E3E] px-2 py-1 text-[10px] font-bold text-white hover:bg-[#c53030]"
+                >
+                  <Trash2 className="h-3 w-3" />
+                  Ganti
+                </button>
+              </div>
+            ) : (
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-slate-300 bg-slate-50 px-4 py-7 text-center transition hover:border-[#5338F5] dark:border-white/20 dark:bg-[#1F1647]">
+                {uploading ? (
+                  <Loader2 className="h-6 w-6 animate-spin text-[#5338F5] dark:text-[#F7C325]" />
+                ) : (
+                  <ImagePlus className="h-6 w-6 text-[#5338F5] dark:text-[#F7C325]" />
+                )}
+                <span className="mt-2 text-xs font-bold text-[#19113B] dark:text-white">
+                  {uploading
+                    ? "Mengupload ke media-portal..."
+                    : "Pilih Foto Thumbnail"}
+                </span>
+                <span className="mt-0.5 text-[11px] text-slate-500 dark:text-white/55">
+                  JPG, PNG, WebP · Maks. 5 MB
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={uploading}
+                  onChange={handleUploadThumbnail}
+                  className="sr-only"
+                />
+              </label>
+            )}
+
+            {uploadSuccess && (
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0D9488] dark:text-[#3ee0d0]">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                {uploadSuccess}
+              </p>
+            )}
+
+            <div>
+              <label
+                htmlFor="field-image-url"
+                className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/55"
+              >
+                URL Foto (otomatis terisi setelah upload)
+              </label>
+              <input
+                id="field-image-url"
+                type="url"
+                value={imageUrl}
+                onChange={(e) => setImageUrl(e.target.value)}
+                placeholder="https://..."
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+              />
+            </div>
+          </div>
+
+          {/* Link Video YouTube */}
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] space-y-3">
+            <h2 className="flex items-center gap-1.5 border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
+              <Play className="h-3.5 w-3.5 fill-[#E53E3E] text-[#E53E3E]" />
+              Video YouTube (Opsional)
+            </h2>
+            <input
+              id="field-video-url"
+              type="url"
+              value={videoUrl}
+              onChange={(e) => setVideoUrl(e.target.value)}
+              placeholder="https://www.youtube.com/watch?v=..."
+              className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+            />
+            {embedPreview && (
+              <div className="aspect-video overflow-hidden rounded-sm bg-black">
+                <iframe
+                  src={embedPreview}
+                  title="Preview video YouTube"
+                  className="h-full w-full"
+                  allowFullScreen
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Kredit Redaksi */}
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] space-y-3">
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
+              Kredit Redaksi
+            </h2>
+
+            <div>
+              <label
+                htmlFor="field-reporter"
+                className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-white/75"
+              >
+                Nama Reporter *
+              </label>
+              <input
+                id="field-reporter"
+                type="text"
+                required
+                value={reporter}
+                onChange={(e) => setReporter(e.target.value)}
+                placeholder="Contoh: Radi"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="field-editor"
+                className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-white/75"
+              >
+                Nama Editor *
+              </label>
+              <input
+                id="field-editor"
+                type="text"
+                required
+                value={editor}
+                onChange={(e) => setEditor(e.target.value)}
+                placeholder="Contoh: Claudia"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="field-visual"
+                className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-white/75"
+              >
+                Kredit Foto / Video *
+              </label>
+              <input
+                id="field-visual"
+                type="text"
+                required
+                value={visualCredit}
+                onChange={(e) => setVisualCredit(e.target.value)}
+                placeholder="Contoh: Adzka"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  );
+}

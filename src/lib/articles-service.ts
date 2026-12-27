@@ -1,0 +1,145 @@
+import {
+  ARTICLES,
+  type Article,
+  type ArticleBlock,
+} from "@/data/articles";
+import { createServerSupabaseClient } from "./supabase/server";
+import type { DbArticleRow } from "./supabase/types";
+
+function formatDateID(isoDate: string): string {
+  try {
+    return new Intl.DateTimeFormat("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(new Date(isoDate));
+  } catch {
+    return isoDate;
+  }
+}
+
+function estimateReadTime(text: string): string {
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(2, Math.ceil(words / 180));
+  return `${minutes} menit baca`;
+}
+
+function parseContentToBlocks(content: string): ArticleBlock[] {
+  const lines = content
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  return lines.map((chunk): ArticleBlock => {
+    if (chunk.startsWith("## ")) {
+      return { type: "heading", content: chunk.replace(/^##\s+/, "") };
+    }
+    if (chunk.startsWith("> ")) {
+      return { type: "quote", content: chunk.replace(/^>\s+/, "") };
+    }
+    return { type: "paragraph", content: chunk };
+  });
+}
+
+function normalizeYoutubeEmbed(url: string | null): string | undefined {
+  if (!url) return undefined;
+  if (url.includes("/embed/")) return url;
+  try {
+    const parsed = new URL(url);
+    const id =
+      parsed.hostname === "youtu.be"
+        ? parsed.pathname.slice(1)
+        : parsed.searchParams.get("v");
+    return id ? `https://www.youtube.com/embed/${id}` : url;
+  } catch {
+    return url;
+  }
+}
+
+function mapDbArticle(row: DbArticleRow): Article {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    excerpt: row.summary,
+    category: row.category,
+    date: formatDateID(row.created_at),
+    publishedAt: row.created_at,
+    readTime: estimateReadTime(row.content),
+    isHero: row.is_headline,
+    isFeatured: !row.is_headline,
+    isBreaking: true,
+    imageUrl:
+      row.image_url ||
+      "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: row.title,
+    imageCaption: row.summary,
+    youtubeUrl: normalizeYoutubeEmbed(row.video_url),
+    youtubeTitle: row.title,
+    credits: {
+      reporter: row.reporter,
+      editor: row.editor,
+      visual: row.visual_credit,
+    },
+    tags: [row.category.replace("-", " ")],
+    blocks: parseContentToBlocks(row.content),
+    ruangTafsir: {
+      question:
+        row.discussion_prompt ||
+        "Bagaimana sudut pandangmu terhadap topik ini?",
+      context:
+        "Sampaikan tanggapan, pengalaman, atau sanggahanmu secara terbuka dan santun di Ruang Tafsir.",
+      starterComments: [],
+    },
+  };
+}
+
+/**
+ * Mengambil artikel berstatus 'published' dari Supabase.
+ * Jika Supabase belum dikonfigurasi dengan URL project asli atau tabel masih kosong,
+ * otomatis fallback ke data dummy lokal agar tampilan tetap aktif.
+ */
+export async function fetchPublishedArticles(): Promise<Article[]> {
+  const supabase = createServerSupabaseClient();
+  if (!supabase) return ARTICLES;
+
+  try {
+    const { data, error } = await supabase
+      .from("articles")
+      .select("*")
+      .eq("status", "published")
+      .order("created_at", { ascending: false });
+
+    if (error || !data || data.length === 0) {
+      return ARTICLES;
+    }
+
+    return data.map(mapDbArticle);
+  } catch {
+    return ARTICLES;
+  }
+}
+
+export async function fetchArticleBySlug(
+  slug: string
+): Promise<Article | undefined> {
+  const supabase = createServerSupabaseClient();
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from("articles")
+        .select("*")
+        .eq("slug", slug)
+        .eq("status", "published")
+        .maybeSingle();
+
+      if (!error && data) {
+        return mapDbArticle(data);
+      }
+    } catch {
+      // Fallback ke data dummy
+    }
+  }
+
+  return ARTICLES.find((a) => a.slug === slug);
+}
