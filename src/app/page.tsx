@@ -1,6 +1,5 @@
 import React, { Suspense } from "react";
 import { fetchPublishedArticles } from "@/lib/articles-service";
-import { BreakingTicker } from "@/components/BreakingTicker";
 import { HeroSection } from "@/components/HeroSection";
 import { LatestNewsFeed } from "@/components/LatestNewsFeed";
 
@@ -8,9 +7,6 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const allArticles = await fetchPublishedArticles();
-  const breakingArticles = allArticles.filter((a) => a.isBreaking).slice(0, 5);
-  const tickerList =
-    breakingArticles.length > 0 ? breakingArticles : allArticles.slice(0, 5);
 
   const heroCandidates = allArticles.filter((a) => a.isHero).slice(0, 3);
   const heroArticles =
@@ -27,15 +23,14 @@ export default async function HomePage() {
 
   return (
     <>
-      <BreakingTicker articles={tickerList} />
       <HeroSection
         heroArticles={heroArticles}
         featuredArticles={featuredArticles}
       />
       <Suspense
         fallback={
-          <div className="mx-auto max-w-7xl px-4 py-12 text-center text-sm text-slate-500 dark:text-white/60">
-            Memuat berita terbaru...
+          <div className="mx-auto max-w-7xl px-4 py-12 text-center font-serif italic text-sm text-[#19113B]/60 dark:text-white/60">
+            Memuat cerita terbaru...
           </div>
         }
       >

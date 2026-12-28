@@ -32,8 +32,8 @@ export default function AboutPage() {
               Tentang KOMEDIA &middot; {EDITORIAL_PHILOSOPHY.eyebrow}
             </span>
 
-            <h1 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl">
-              <span className="font-serif italic font-semibold text-[#F7C325]">
+            <h1 className="mt-4 font-serif text-3xl font-bold leading-[1.15] tracking-[-0.02em] sm:text-5xl">
+              <span className="italic font-semibold text-[#F7C325]">
                 {SITE_TAGLINES.primary}
               </span>
               <span className="mx-2 text-white/35">&amp;</span>
@@ -47,14 +47,14 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#struktur-redaksi"
-                className="inline-flex items-center gap-2 rounded-sm bg-[#F7C325] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#19113B] transition hover:bg-white"
+                className="tactile-btn inline-flex items-center gap-2 rounded-[2px] bg-[#F7C325] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#19113B] hover:bg-white"
               >
                 <Users className="h-4 w-4" />
                 Susunan Redaksi ({totalMembers})
               </a>
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/30 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-white hover:text-[#19113B]"
+                className="tactile-btn inline-flex items-center gap-2 rounded-[2px] border border-white/30 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-white hover:text-[#19113B]"
               >
                 Baca Cerita Terbaru
               </Link>
@@ -286,18 +286,18 @@ export default function AboutPage() {
                 href={soc.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-sm border border-slate-200 bg-slate-50 px-6 py-5 transition hover:border-[#19113B] hover:bg-[#19113B] hover:text-white dark:border-white/10 dark:bg-[#150E32] dark:hover:border-[#F7C325] dark:hover:bg-[#F7C325] dark:hover:text-[#19113B]"
+                className="tactile-btn group flex items-center gap-4 rounded-[2px] border border-[#19113B]/20 bg-white px-6 py-5 hover:border-[#19113B] hover:bg-[#19113B] hover:text-white dark:border-white/10 dark:bg-[#150E32] dark:hover:border-[#F7C325] dark:hover:bg-[#F7C325] dark:hover:text-[#19113B]"
               >
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-[#19113B] text-[#F7C325] transition group-hover:bg-[#F7C325] group-hover:text-[#19113B] dark:bg-white/10 dark:group-hover:bg-[#19113B] dark:group-hover:text-[#F7C325]">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[2px] bg-[#19113B] text-[#F7C325] transition-all duration-200 group-hover:scale-105 group-hover:bg-[#F7C325] group-hover:text-[#19113B] dark:bg-white/10 dark:group-hover:bg-[#19113B] dark:group-hover:text-[#F7C325]">
                   <SocialIcon id={soc.id} className="h-6 w-6" />
                 </span>
                 <div className="min-w-0 text-left">
-                  <span className="block text-base font-extrabold">
+                  <span className="block font-serif text-lg font-bold">
                     {soc.label}
                   </span>
                   <span className="block text-xs opacity-70">{soc.handle}</span>
                 </div>
-                <span className="ml-auto text-sm font-bold opacity-60 transition group-hover:translate-x-1 group-hover:opacity-100">
+                <span className="ml-auto text-sm font-bold opacity-60 transition-transform duration-200 group-hover:translate-x-1 group-hover:opacity-100">
                   →
                 </span>
               </a>

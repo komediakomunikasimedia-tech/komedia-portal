@@ -115,7 +115,7 @@ export default async function ArticlePage({
               </span>
             </div>
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-[1.18] tracking-tight text-[#19113B] dark:text-white sm:text-4xl lg:text-[44px]">
+            <h1 className="mt-5 font-serif text-3xl font-bold leading-[1.16] tracking-[-0.02em] text-[#19113B] dark:text-white sm:text-4xl lg:text-[46px]">
               {article.title}
             </h1>
 
@@ -187,7 +187,7 @@ export default async function ArticlePage({
               <ShareBar title={article.title} />
               <a
                 href="#ruang-tafsir"
-                className="inline-flex items-center gap-1.5 rounded-sm border border-[#19113B] bg-[#19113B] px-3.5 py-1.5 text-xs font-bold text-[#F7C325] transition hover:border-[#5338F5] hover:bg-[#5338F5] hover:text-white"
+                className="tactile-btn inline-flex items-center gap-1.5 rounded-[2px] border border-[#19113B] bg-[#19113B] px-3.5 py-1.5 text-xs font-bold text-[#F7C325] hover:border-[#5338F5] hover:bg-[#5338F5] hover:text-white"
               >
                 <MessageSquareText className="h-3.5 w-3.5" />
                 Ke Ruang Tafsir
@@ -197,7 +197,7 @@ export default async function ArticlePage({
 
           {/* Wide Editorial Hero Image */}
           <figure className="mx-auto mt-8 max-w-4xl">
-            <div className="overflow-hidden rounded-sm bg-slate-200 shadow-sm dark:bg-[#19113B]">
+            <div className="editorial-photo-frame">
               <img
                 src={article.imageUrl}
                 alt={article.imageAlt}
@@ -368,46 +368,48 @@ export default async function ArticlePage({
 
         {/* Related Articles */}
         <section className="mt-16">
-          <div className="mb-5 flex items-center justify-between border-b-2 border-[#19113B] pb-2 dark:border-[#F7C325]">
-            <h2 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:text-white">
-              <span className="h-3.5 w-1 bg-[#0D9488]" />
+          <div className="editorial-double-rule mb-6 flex items-center justify-between py-2.5">
+            <h2 className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#19113B] dark:text-[#F7C325]">
+              <span className="h-3 w-[3px] bg-[#0D9488]" />
               Cerita Lainnya
             </h2>
             <Link
               href="/#berita-terbaru"
-              className="text-xs font-bold text-[#5338F5] hover:underline dark:text-[#F7C325]"
+              className="tactile-btn text-xs font-bold text-[#5338F5] hover:underline dark:text-[#F7C325]"
             >
               Semua Tulisan →
             </Link>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid gap-7 sm:grid-cols-3">
             {related.map((item) => {
               const relCat = getCategoryMeta(item.category);
               return (
                 <Link
                   key={item.slug}
                   href={`/berita/${item.slug}`}
-                  className="group flex flex-col border-b border-[#19113B]/10 pb-4 transition dark:border-white/10"
+                  className="group flex flex-col border-b border-[#19113B]/15 pb-4 transition dark:border-white/10"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-slate-200 dark:bg-[#19113B]">
+                  <div className="editorial-photo-frame aspect-[16/10] w-full">
                     <img
                       src={item.imageUrl}
                       alt={item.imageAlt}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="mt-3">
+                  <div className="mt-3.5">
                     <span
-                      className="text-[10px] font-extrabold uppercase tracking-wider"
+                      className="text-[10px] font-extrabold uppercase tracking-[0.12em]"
                       style={{ color: relCat.hex }}
                     >
                       {relCat.name}
                     </span>
-                    <h3 className="mt-1 line-clamp-2 text-[15px] font-extrabold leading-snug text-[#19113B] group-hover:text-[#5338F5] dark:text-white dark:group-hover:text-[#F7C325]">
-                      {item.title}
+                    <h3 className="mt-1.5 line-clamp-2 font-serif text-[16.5px] font-bold leading-snug text-[#19113B] transition-colors group-hover:text-[#5338F5] dark:text-white dark:group-hover:text-[#F7C325]">
+                      <span className="editorial-headline-link editorial-headline-link-sm">
+                        {item.title}
+                      </span>
                     </h3>
-                    <p className="mt-1.5 text-[11px] font-medium text-slate-500 dark:text-white/55">
+                    <p className="mt-2 text-[11px] font-medium text-[#19113B]/55 dark:text-white/55">
                       {item.date} &middot; {item.credits.reporter}
                     </p>
                   </div>

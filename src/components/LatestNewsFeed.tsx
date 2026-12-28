@@ -5,12 +5,10 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
-  Calendar,
   Clock,
   MessageSquareText,
   Play,
   RotateCcw,
-  User,
 } from "lucide-react";
 import type { Article } from "@/data/articles";
 import {
@@ -67,28 +65,28 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
   return (
     <section
       id="berita-terbaru"
-      className="mx-auto max-w-7xl scroll-mt-28 px-4 pt-10 pb-8 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl scroll-mt-28 px-4 pt-10 pb-10 sm:px-6 lg:px-8"
     >
-      {/* Editorial Section Masthead */}
-      <div className="mb-2 flex flex-col gap-4 border-b-2 border-[#19113B] pb-3 dark:border-white/25 md:flex-row md:items-end md:justify-between">
+      {/* Broadsheet Section Masthead */}
+      <div className="editorial-double-rule flex flex-col gap-4 py-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E53E3E]">
+          <p className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-[#E53E3E] dark:text-[#F7C325]">
             Stories Behind Headline
           </p>
-          <h2 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#19113B] dark:text-white sm:text-[26px]">
+          <h2 className="mt-1 font-serif text-[26px] font-bold leading-tight tracking-[-0.02em] text-[#19113B] dark:text-white sm:text-[32px]">
             Cerita &amp; Liputan Terbaru
           </h2>
         </div>
 
-        {/* Sharp Editorial Filter Tabs */}
+        {/* Crisp Editorial Filter Tabs */}
         <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
           <button
             type="button"
             onClick={() => setCategoryFilter(null)}
-            className={`shrink-0 rounded-sm border px-3 py-1.5 text-xs font-bold transition ${
+            className={`tactile-btn shrink-0 rounded-[2px] border px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] ${
               !activeCategory
-                ? "border-[#19113B] bg-[#19113B] text-white dark:border-[#F7C325] dark:bg-[#F7C325] dark:text-[#19113B]"
-                : "border-slate-300 bg-white text-slate-700 hover:border-[#19113B] hover:text-[#19113B] dark:border-white/15 dark:bg-transparent dark:text-white/75 dark:hover:border-white/50"
+                ? "border-[#19113B] bg-[#19113B] text-[#F7C325] dark:border-[#F7C325] dark:bg-[#F7C325] dark:text-[#19113B]"
+                : "border-[#19113B]/20 bg-transparent text-[#19113B]/75 hover:border-[#19113B] hover:text-[#19113B] dark:border-white/20 dark:text-white/75 dark:hover:border-white/60 dark:hover:text-white"
             }`}
           >
             Semua
@@ -100,15 +98,15 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                 key={cat.slug}
                 type="button"
                 onClick={() => setCategoryFilter(cat.slug)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition ${
+                className={`tactile-btn inline-flex shrink-0 items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.06em] whitespace-nowrap ${
                   isSelected
                     ? `${cat.badgeClass} border-transparent`
-                    : "border-slate-300 bg-white text-slate-700 hover:border-[#19113B] hover:text-[#19113B] dark:border-white/15 dark:bg-transparent dark:text-white/75 dark:hover:border-white/50"
+                    : "border-[#19113B]/20 bg-transparent text-[#19113B]/75 hover:border-[#19113B] hover:text-[#19113B] dark:border-white/20 dark:text-white/75 dark:hover:border-white/60 dark:hover:text-white"
                 }`}
               >
                 {!isSelected && (
                   <span
-                    className="h-2 w-2 rounded-none"
+                    className="h-2 w-2 shrink-0"
                     style={{ backgroundColor: cat.hex }}
                   />
                 )}
@@ -121,13 +119,13 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
 
       {/* Active Search / Filter Notice */}
       {(activeCategory || searchQuery) && (
-        <div className="my-4 flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#5338F5] bg-slate-50 px-4 py-2.5 text-xs dark:border-[#F7C325] dark:bg-[#19113B]">
+        <div className="my-5 flex flex-wrap items-center justify-between gap-3 border-l-[3px] border-[#5338F5] bg-[#19113B]/[0.04] px-4 py-2.5 text-xs dark:border-[#F7C325] dark:bg-[#19113B]">
           <p className="font-medium text-[#19113B] dark:text-white/85">
             Menampilkan <strong>{filtered.length}</strong> artikel
             {activeCategory && (
               <>
                 {" "}
-                pada kanal{" "}
+                pada rubrik{" "}
                 <strong className="text-[#5338F5] dark:text-[#F7C325]">
                   {getCategoryMeta(activeCategory).name}
                 </strong>
@@ -146,7 +144,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1 font-bold text-[#5338F5] hover:underline dark:text-[#F7C325]"
+            className="tactile-btn inline-flex items-center gap-1.5 font-extrabold uppercase tracking-[0.06em] text-[#5338F5] hover:underline dark:text-[#F7C325]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset filter
@@ -154,90 +152,96 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
         </div>
       )}
 
-      {/* Main Column + Editorial Sidebar */}
-      <div className="mt-2 grid gap-10 lg:grid-cols-12">
-        {/* Digital Newspaper List with Hairline Dividers (8 cols) */}
-        <div className="divide-y divide-slate-200 dark:divide-white/10 lg:col-span-8">
+      {/* Main Article Stream + Editorial Sidebar */}
+      <div className="mt-2 grid gap-10 lg:grid-cols-12 lg:gap-8">
+        {/* Digital Magazine Feed (8 cols) */}
+        <div className="divide-y divide-[#19113B]/12 dark:divide-white/10 lg:col-span-8">
           {filtered.length === 0 ? (
-            <div className="my-8 border border-dashed border-slate-300 bg-slate-50 px-6 py-14 text-center dark:border-white/20 dark:bg-[#150E32]">
-              <p className="text-base font-bold text-[#19113B] dark:text-white">
+            <div className="my-8 border border-dashed border-[#19113B]/25 bg-white/60 px-6 py-14 text-center dark:border-white/20 dark:bg-[#150E32]">
+              <p className="font-serif text-lg font-bold text-[#19113B] dark:text-white">
                 Belum ada artikel yang cocok.
               </p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-white/60">
-                Coba kata kunci lain atau kembali ke semua kanal berita.
+              <p className="mt-1.5 text-sm text-[#19113B]/60 dark:text-white/60">
+                Coba kata kunci lain atau kembali ke semua rubrik berita.
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-4 inline-flex items-center gap-2 rounded-sm bg-[#19113B] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#5338F5] dark:bg-[#F7C325] dark:text-[#19113B]"
+                className="tactile-btn mt-5 inline-flex items-center gap-2 bg-[#19113B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.08em] text-[#F7C325] hover:bg-[#5338F5] hover:text-white dark:bg-[#F7C325] dark:text-[#19113B]"
               >
-                Tampilkan Semua Berita
+                Tampilkan Semua Cerita
               </button>
             </div>
           ) : (
             filtered.map((article) => {
               const cat = getCategoryMeta(article.category);
               return (
-                <article key={article.slug} className="group py-5 first:pt-4">
+                <article key={article.slug} className="py-6 first:pt-5">
                   <Link
                     href={`/berita/${article.slug}`}
-                    className="flex flex-col gap-4 sm:flex-row sm:items-start"
+                    className="group flex flex-col gap-5 sm:flex-row sm:items-start focus-visible:outline-none"
                   >
-                    {/* Sharp Thumbnail */}
-                    <div className="relative h-48 w-full shrink-0 overflow-hidden rounded-sm bg-slate-100 dark:bg-[#19113B] sm:h-40 sm:w-60">
+                    {/* Authentic Journalistic Photo Frame */}
+                    <div className="editorial-photo-frame aspect-[16/10] w-full shrink-0 sm:h-[168px] sm:w-[252px] sm:aspect-auto">
                       <img
                         src={article.imageUrl}
                         alt={article.imageAlt}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                       {article.youtubeUrl && (
-                        <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-sm bg-[#E53E3E] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 bg-[#E53E3E] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-white">
                           <Play className="h-2.5 w-2.5 fill-white" />
                           Video
                         </span>
                       )}
                     </div>
 
-                    {/* Text Content */}
-                    <div className="flex min-w-0 flex-1 flex-col justify-between">
+                    {/* Editorial Content */}
+                    <div className="flex min-w-0 flex-1 flex-col justify-between self-stretch">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2.5">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                           <span
-                            className={`inline-block rounded-sm px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${cat.badgeClass}`}
+                            className={`inline-block rounded-[2px] px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] ${cat.badgeClass}`}
                           >
                             {cat.name}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-white/55">
+                          <span className="text-[#19113B]/25 dark:text-white/25" aria-hidden="true">
+                            &middot;
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#19113B]/55 dark:text-white/55">
                             <Clock className="h-3 w-3" />
                             {article.readTime}
                           </span>
                         </div>
 
-                        <h3 className="mt-2 text-lg font-extrabold leading-snug tracking-tight text-[#19113B] transition group-hover:text-[#5338F5] dark:text-white dark:group-hover:text-[#F7C325] sm:text-[19px]">
-                          {article.title}
+                        <h3 className="mt-2.5 font-serif text-[20px] font-bold leading-[1.28] tracking-[-0.015em] text-[#19113B] transition-colors group-hover:text-[#5338F5] dark:text-white dark:group-hover:text-[#F7C325] sm:text-[22px]">
+                          <span className="editorial-headline-link">
+                            {article.title}
+                          </span>
                         </h3>
 
-                        <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-slate-600 dark:text-white/70">
+                        <p className="mt-2 line-clamp-2 text-[14px] leading-[1.65] text-[#19113B]/70 dark:text-white/70">
                           {article.excerpt}
                         </p>
                       </div>
 
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-white/55">
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                          <span className="inline-flex items-center gap-1.5 font-bold text-[#19113B] dark:text-white/85">
-                            <User className="h-3.5 w-3.5 text-[#5338F5] dark:text-[#F7C325]" />
-                            {article.credits.reporter}
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#19113B]/10 pt-2.5 text-[11.5px] text-[#19113B]/60 dark:border-white/10 dark:text-white/55">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                          <span>
+                            Oleh{" "}
+                            <strong className="font-bold text-[#19113B] dark:text-white/90">
+                              {article.credits.reporter}
+                            </strong>
                           </span>
-                          <span>·</span>
-                          <span className="inline-flex items-center gap-1">
-                            <Calendar className="h-3.5 w-3.5" />
-                            {article.date}
+                          <span className="text-[#19113B]/25 dark:text-white/25">
+                            /
                           </span>
+                          <span>{article.date}</span>
                         </div>
 
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#19113B] transition group-hover:translate-x-1 group-hover:text-[#5338F5] dark:text-[#F7C325]">
-                          Selengkapnya
-                          <ArrowRight className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#19113B] transition-colors group-hover:text-[#5338F5] dark:text-[#F7C325]">
+                          Baca
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                         </span>
                       </div>
                     </div>
@@ -248,68 +252,78 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
           )}
         </div>
 
-        {/* Sharp Editorial Sidebar (4 cols) */}
-        <aside className="space-y-8 pt-4 lg:col-span-4">
-          {/* Ruang Tafsir Highlight Box */}
-          <div className="rounded-sm border-t-4 border-[#F7C325] bg-[#19113B] p-5 text-white">
-            <div className="flex items-center gap-2.5 border-b border-white/15 pb-3">
+        {/* Hairline-Separated Editorial Sidebar (4 cols) */}
+        <aside className="space-y-9 pt-5 lg:col-span-4 lg:border-l lg:border-[#19113B]/15 lg:pl-8 dark:lg:border-white/12">
+          {/* Ruang Tafsir Signature Module */}
+          <div className="border-t-4 border-[#F7C325] bg-[#19113B] p-5 text-white sm:p-6">
+            <div className="flex items-center gap-2.5 border-b border-white/15 pb-3.5">
               <MessageSquareText className="h-4 w-4 text-[#F7C325]" />
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#F7C325]">
-                  Rubrik Interaktif
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#F7C325]">
+                  Rubrik Diskusi
                 </p>
-                <h3 className="text-sm font-extrabold uppercase tracking-wide">
+                <h3 className="font-serif text-lg font-bold leading-none text-white">
                   Ruang Tafsir
                 </h3>
               </div>
             </div>
 
-            <div className="mt-3 divide-y divide-white/10">
+            <div className="mt-2 divide-y divide-white/12">
               {ruangTafsirPicks.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/berita/${item.slug}#ruang-tafsir`}
-                  className="group block py-3 first:pt-1 last:pb-0"
+                  className="group block py-3.5 last:pb-0 focus-visible:outline-none active:opacity-80"
                 >
-                  <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-white/95 transition group-hover:text-[#F7C325]">
-                    &ldquo;{item.ruangTafsir.question}&rdquo;
+                  <p className="line-clamp-3 font-serif text-[14.5px] italic leading-[1.45] text-white/95 transition-colors group-hover:text-[#F7C325]">
+                    <span className="editorial-headline-link editorial-headline-link-gold editorial-headline-link-sm">
+                      &ldquo;{item.ruangTafsir.question}&rdquo;
+                    </span>
                   </p>
-                  <span className="mt-1 inline-block text-[11px] font-bold text-[#F7C325]">
-                    Ikut berdiskusi →
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-[#F7C325]">
+                    Ikut berdiskusi
+                    <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
                   </span>
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* Kanal Berita Index */}
-          <div className="border-t-2 border-[#19113B] pt-3 dark:border-[#0D9488]">
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:text-white">
-              Empat Rubrik
-            </h3>
-            <div className="mt-3 divide-y divide-slate-200 dark:divide-white/10">
+          {/* Empat Rubrik Directory */}
+          <div>
+            <div className="editorial-double-rule py-2">
+              <h3 className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#19113B] dark:text-[#F7C325]">
+                Indeks Empat Rubrik
+              </h3>
+            </div>
+            <div className="divide-y divide-[#19113B]/12 border-b border-[#19113B]/12 dark:divide-white/10 dark:border-white/10">
               {CATEGORIES.map((cat) => {
                 const count = articles.filter(
                   (a) => a.category === cat.slug
                 ).length;
+                const isSelected = activeCategory === cat.slug;
                 return (
                   <button
                     key={cat.slug}
                     type="button"
                     onClick={() => setCategoryFilter(cat.slug)}
-                    className="group flex w-full items-center justify-between py-2.5 text-left transition"
+                    className={`tactile-btn group flex w-full items-center justify-between py-3 text-left ${
+                      isSelected ? "opacity-100" : ""
+                    }`}
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-3">
                       <span
-                        className="h-3 w-1"
+                        className="h-3.5 w-1 transition-transform duration-200 group-hover:scale-y-125"
                         style={{ backgroundColor: cat.hex }}
                       />
-                      <span className="text-[13px] font-bold text-[#19113B] transition group-hover:text-[#5338F5] dark:text-white/90 dark:group-hover:text-[#F7C325]">
-                        {cat.name}
+                      <span className="font-serif text-[15px] font-bold text-[#19113B] transition-colors group-hover:text-[#5338F5] dark:text-white/90 dark:group-hover:text-[#F7C325]">
+                        <span className="editorial-headline-link editorial-headline-link-sm">
+                          {cat.name}
+                        </span>
                       </span>
                     </div>
-                    <span className="text-xs font-extrabold tabular-nums text-slate-400 dark:text-white/50">
-                      {count}
+                    <span className="font-serif text-xs font-bold italic tabular-nums text-[#19113B]/45 dark:text-white/50">
+                      {count} tulisan
                     </span>
                   </button>
                 );
@@ -317,37 +331,41 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
             </div>
           </div>
 
-          {/* Sajian Video YouTube */}
+          {/* Sajian Video */}
           {videoArticles.length > 0 && (
-            <div className="border-t-2 border-[#E53E3E] pt-3">
-              <h3 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:text-white">
-                <Play className="h-3.5 w-3.5 fill-[#E53E3E] text-[#E53E3E]" />
-                Sajian Video
-              </h3>
-              <div className="mt-3 divide-y divide-slate-200 dark:divide-white/10">
+            <div>
+              <div className="border-b border-[#19113B]/20 border-t-2 border-t-[#E53E3E] py-2 dark:border-b-white/15">
+                <h3 className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#19113B] dark:text-white">
+                  <Play className="h-3 w-3 fill-[#E53E3E] text-[#E53E3E]" />
+                  Sajian Video
+                </h3>
+              </div>
+              <div className="divide-y divide-[#19113B]/12 dark:divide-white/10">
                 {videoArticles.map((v) => (
                   <Link
                     key={v.slug}
                     href={`/berita/${v.slug}`}
-                    className="group flex items-start gap-3 py-3 first:pt-1"
+                    className="group flex items-start gap-3.5 py-3.5 focus-visible:outline-none"
                   >
-                    <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-sm bg-black">
+                    <div className="editorial-photo-frame h-16 w-24 shrink-0 bg-black">
                       <img
                         src={v.imageUrl}
                         alt={v.imageAlt}
-                        className="h-full w-full object-cover opacity-90 transition group-hover:opacity-100"
+                        className="h-full w-full object-cover opacity-90 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
                       />
-                      <span className="absolute inset-0 flex items-center justify-center bg-black/30">
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-[#E53E3E] text-white">
-                          <Play className="h-3 w-3 fill-white ml-0.5" />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/10">
+                        <span className="inline-flex h-6 w-6 items-center justify-center bg-[#E53E3E] text-white transition-transform duration-200 group-hover:scale-110">
+                          <Play className="ml-0.5 h-3 w-3 fill-white" />
                         </span>
                       </span>
                     </div>
                     <div className="min-w-0">
-                      <p className="line-clamp-2 text-xs font-bold leading-snug text-[#19113B] group-hover:text-[#E53E3E] dark:text-white dark:group-hover:text-[#F7C325]">
-                        {v.youtubeTitle ?? v.title}
+                      <p className="line-clamp-2 font-serif text-[13.5px] font-bold leading-snug text-[#19113B] transition-colors group-hover:text-[#E53E3E] dark:text-white dark:group-hover:text-[#F7C325]">
+                        <span className="editorial-headline-link editorial-headline-link-sm">
+                          {v.youtubeTitle ?? v.title}
+                        </span>
                       </p>
-                      <p className="mt-1 text-[11px] text-slate-500 dark:text-white/55">
+                      <p className="mt-1 text-[11px] font-medium text-[#19113B]/55 dark:text-white/55">
                         {v.date}
                       </p>
                     </div>

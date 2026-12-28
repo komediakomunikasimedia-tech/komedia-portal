@@ -1,22 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Link2, Share2 } from "lucide-react";
+import { Check, Link2, MessageCircle, Share2 } from "lucide-react";
 
 export function ShareBar({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
+  const [copyTapKey, setCopyTapKey] = useState(0);
+  const [waTapKey, setWaTapKey] = useState(0);
 
   const handleCopy = async () => {
+    setCopyTapKey((k) => k + 1);
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      setTimeout(() => setCopied(false), 2600);
     } catch {
       // Fallback ignored
     }
   };
 
   const handleShareWA = () => {
+    setWaTapKey((k) => k + 1);
     const text = `${title} — ${window.location.href}`;
     window.open(
       `https://wa.me/?text=${encodeURIComponent(text)}`,
@@ -27,33 +31,39 @@ export function ShareBar({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-white/60">
+      <span className="mr-1 inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#19113B]/55 dark:text-white/55">
         <Share2 className="h-3.5 w-3.5" />
         Bagikan:
       </span>
+
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 rounded-sm border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#19113B] transition hover:border-[#19113B] hover:bg-[#19113B] hover:text-white dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:border-[#F7C325] dark:hover:text-[#F7C325]"
+        className={`tactile-btn group inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-xs font-bold ${
+          copied
+            ? "border-[#0D9488] bg-[#0D9488] text-white"
+            : "border-[#19113B]/25 bg-white text-[#19113B] hover:border-[#19113B] hover:bg-[#19113B] hover:text-[#F7C325] dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:border-[#F7C325] dark:hover:bg-[#F7C325] dark:hover:text-[#19113B]"
+        }`}
       >
-        {copied ? (
-          <>
-            <Check className="h-3.5 w-3.5 text-[#0D9488]" />
-            Tautan Disalin
-          </>
-        ) : (
-          <>
-            <Link2 className="h-3.5 w-3.5" />
-            Salin Tautan
-          </>
-        )}
+        <span key={`${copied}-${copyTapKey}`} className="inline-flex animate-pop-in">
+          {copied ? (
+            <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
+          ) : (
+            <Link2 className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-rotate-12" />
+          )}
+        </span>
+        <span>{copied ? "Tautan Disalin" : "Salin Tautan"}</span>
       </button>
+
       <button
         type="button"
         onClick={handleShareWA}
-        className="inline-flex items-center gap-1.5 rounded-sm border border-[#0D9488] bg-[#0D9488] px-3 py-1.5 text-xs font-bold text-white transition hover:opacity-90"
+        className="tactile-btn group inline-flex items-center gap-1.5 rounded-[2px] border border-[#0D9488] bg-[#0D9488] px-3 py-1.5 text-xs font-bold text-white hover:border-[#0b7a70] hover:bg-[#0b7a70]"
       >
-        WhatsApp
+        <span key={waTapKey} className="inline-flex animate-pop-in">
+          <MessageCircle className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />
+        </span>
+        <span>WhatsApp</span>
       </button>
     </div>
   );

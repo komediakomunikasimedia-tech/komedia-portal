@@ -173,13 +173,13 @@ export function RuangTafsir({
     >
       {/* Editorial Prompt Header */}
       <div className="bg-[#19113B] px-6 py-6 text-white sm:px-8">
-        <div className="inline-flex items-center gap-2 border-l-2 border-[#F7C325] pl-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#F7C325]">
-          Ruang Tafsir · Diskusi Terbuka
+        <div className="inline-flex items-center gap-2 border-l-2 border-[#F7C325] pl-2.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#F7C325]">
+          Ruang Tafsir &middot; Diskusi Terbuka
         </div>
 
         <h2
           id="ruang-tafsir-heading"
-          className="mt-3 text-xl font-extrabold leading-snug tracking-tight sm:text-2xl"
+          className="mt-3 font-serif text-[22px] font-bold italic leading-snug tracking-[-0.01em] sm:text-[26px]"
         >
           &ldquo;{question}&rdquo;
         </h2>
@@ -259,9 +259,9 @@ export function RuangTafsir({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 rounded-sm bg-[#19113B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#5338F5] disabled:opacity-60 dark:bg-[#F7C325] dark:text-[#19113B] dark:hover:bg-white"
+              className="tactile-btn group inline-flex items-center gap-2 rounded-[2px] bg-[#19113B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#5338F5] disabled:opacity-60 dark:bg-[#F7C325] dark:text-[#19113B] dark:hover:bg-white"
             >
-              <Send className="h-3.5 w-3.5" />
+              <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               {isSubmitting ? "Mengirim..." : "Kirim Tanggapan"}
             </button>
           </div>

@@ -35,7 +35,7 @@ export function Footer() {
 
             {/* Social Links (Instagram & TikTok) */}
             <div className="mt-6">
-              <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white/55">
+              <p className="mb-3 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-white/55">
                 Ikuti Kami di Media Sosial
               </p>
               <div className="flex flex-wrap gap-2.5">
@@ -46,9 +46,12 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${soc.label} ${soc.handle}`}
-                    className={`inline-flex items-center gap-2.5 rounded-sm border border-white/25 bg-white/8 px-4 py-2 text-xs font-bold text-white transition ${soc.hoverClass}`}
+                    className={`tactile-btn group inline-flex items-center gap-2.5 rounded-[2px] border border-white/25 bg-white/8 px-4 py-2 text-xs font-bold text-white hover:-translate-y-0.5 ${soc.hoverClass}`}
                   >
-                    <SocialIcon id={soc.id} className="h-4 w-4 shrink-0" />
+                    <SocialIcon
+                      id={soc.id}
+                      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    />
                     <span>{soc.label}</span>
                     <span className="text-[11px] font-medium opacity-75">
                       {soc.handle}
