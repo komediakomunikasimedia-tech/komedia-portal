@@ -22,6 +22,11 @@ import { SITE_TAGLINES, getCategoryMeta } from "@/lib/categories";
 import { RuangTafsir } from "@/components/RuangTafsir";
 import { ShareBar } from "@/components/ShareBar";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import {
+  AnimatedWords,
+  QuoteReveal,
+  RevealOnScroll,
+} from "@/components/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -69,7 +74,7 @@ export default async function ArticlePage({
   );
 
   return (
-    <div className="bg-[#FDFBF7] transition-colors dark:bg-[#0E0C22]">
+    <div className="bg-[#FFFDF5] transition-colors dark:bg-[#0E0C22]">
       <ReadingProgress />
 
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
@@ -109,13 +114,13 @@ export default async function ArticlePage({
                 {cat.name}
               </Link>
               <span className="text-slate-300 dark:text-white/25">&middot;</span>
-              <span className="font-serif text-xs italic text-slate-500 dark:text-white/60">
-                {SITE_TAGLINES.secondary}
+              <span className="font-serif text-xs italic text-slate-600 dark:text-white/65">
+                {SITE_TAGLINES.primary}
               </span>
             </div>
 
             <h1 className="mt-5 font-serif text-3xl font-bold leading-[1.16] tracking-[-0.02em] text-[#1C193F] dark:text-white sm:text-4xl lg:text-[46px]">
-              {article.title}
+              <AnimatedWords text={article.title} baseDelay={60} step={26} />
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl font-serif text-lg italic leading-relaxed text-slate-600 dark:text-white/75 sm:text-xl">
@@ -243,26 +248,26 @@ export default async function ArticlePage({
 
                 if (block.type === "quote") {
                   return (
-                    <aside
+                    <QuoteReveal
                       key={index}
-                      aria-label="Kutipan Sorotan"
-                      className="article-pullquote bg-[#F9B825]/10 dark:bg-[#F9B825]/8"
+                      ariaLabel="Kutipan Sorotan"
+                      className="article-pullquote"
                     >
                       <span
-                        className="mx-auto mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1C193F] text-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+                        className="quote-mark-badge mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#1C193F] bg-[#FFFDF5] text-[#1C193F] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
                         aria-hidden="true"
                       >
-                        <Quote className="h-4 w-4 fill-current" />
+                        <Quote className="h-5 w-5 fill-current" />
                       </span>
                       <p className="text-[#1C193F] dark:text-white">
                         &ldquo;{block.content}&rdquo;
                       </p>
                       {block.attribution && (
-                        <footer className="font-sans text-[11px] font-extrabold uppercase not-italic tracking-[0.12em] text-[#9A6B00] dark:text-[#F9B825]">
+                        <footer className="font-sans text-[11px] font-extrabold uppercase not-italic tracking-[0.12em] text-[#1C193F]/80 dark:text-[#F9B825]">
                           — {block.attribution}
                         </footer>
                       )}
-                    </aside>
+                    </QuoteReveal>
                   );
                 }
 
@@ -278,17 +283,16 @@ export default async function ArticlePage({
 
                 if (block.type === "takeaway") {
                   return (
-                    <div
-                      key={index}
-                      className="my-10 rounded-sm border border-[#1C193F]/10 border-l-4 border-l-[#F9B825] bg-white p-6 shadow-xs dark:border-white/10 dark:border-l-[#F9B825] dark:bg-[#161333]"
-                    >
-                      <p className="!mb-1.5 font-sans text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
-                        Catatan Penutup Redaksi
-                      </p>
-                      <p className="!mb-0 font-serif text-[16px] font-medium italic leading-relaxed text-[#1C193F] dark:text-white">
-                        {block.content}
-                      </p>
-                    </div>
+                    <RevealOnScroll key={index}>
+                      <div className="my-10 rounded-sm border-2 border-[#1C193F] border-l-[6px] border-l-[#F9B825] bg-[#FAFAFA] p-6 shadow-[4px_4px_0px_#1C193F] dark:border-[#F9B825]/60 dark:border-l-[#F9B825] dark:bg-[#161333] dark:shadow-none">
+                        <p className="!mb-1.5 font-sans text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
+                          Catatan Penutup Redaksi
+                        </p>
+                        <p className="!mb-0 font-serif text-[16px] font-medium italic leading-relaxed text-[#1C193F] dark:text-white">
+                          {block.content}
+                        </p>
+                      </div>
+                    </RevealOnScroll>
                   );
                 }
 
@@ -367,7 +371,7 @@ export default async function ArticlePage({
 
         {/* Related Articles */}
         <section className="mt-16">
-          <div className="editorial-double-rule mb-6 flex items-center justify-between py-2.5">
+          <RevealOnScroll className="editorial-double-rule mb-6 flex items-center justify-between py-2.5">
             <h2 className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:text-[#F9B825]">
               <span className="h-3 w-[3px] bg-[#F9B825]" />
               Cerita Lainnya
@@ -378,40 +382,41 @@ export default async function ArticlePage({
             >
               Semua Tulisan →
             </Link>
-          </div>
+          </RevealOnScroll>
 
           <div className="grid gap-7 sm:grid-cols-3">
-            {related.map((item) => {
+            {related.map((item, idx) => {
               const relCat = getCategoryMeta(item.category);
               return (
-                <Link
-                  key={item.slug}
-                  href={`/berita/${item.slug}`}
-                  className="group flex flex-col border-b border-[#1C193F]/15 pb-4 transition dark:border-white/10"
-                >
-                  <div className="editorial-photo-frame aspect-[16/10] w-full">
-                    <img
-                      src={item.imageUrl}
-                      alt={item.imageAlt}
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <div className="mt-3.5">
-                    <span
-                      className={`text-[10px] font-extrabold uppercase tracking-[0.12em] ${relCat.textClass}`}
-                    >
-                      {relCat.name}
-                    </span>
-                    <h3 className="mt-1.5 line-clamp-2 font-serif text-[16.5px] font-bold leading-snug text-[#1C193F] transition-colors group-hover:text-[#B45309] dark:text-white dark:group-hover:text-[#F9B825]">
-                      <span className="editorial-headline-link editorial-headline-link-sm">
-                        {item.title}
+                <RevealOnScroll key={item.slug} delay={idx * 70}>
+                  <Link
+                    href={`/berita/${item.slug}`}
+                    className="group flex flex-col border-b-2 border-[#1C193F]/15 pb-4 transition dark:border-white/10"
+                  >
+                    <div className="editorial-photo-frame aspect-[16/10] w-full">
+                      <img
+                        src={item.imageUrl}
+                        alt={item.imageAlt}
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="mt-3.5">
+                      <span
+                        className={`text-[10px] font-extrabold uppercase tracking-[0.12em] ${relCat.textClass}`}
+                      >
+                        {relCat.name}
                       </span>
-                    </h3>
-                    <p className="mt-2 text-[11px] font-medium text-[#1C193F]/55 dark:text-white/55">
-                      {item.date} &middot; {item.credits.reporter}
-                    </p>
-                  </div>
-                </Link>
+                      <h3 className="mt-1.5 line-clamp-2 font-serif text-[16.5px] font-bold leading-snug text-[#1C193F] transition-colors group-hover:text-[#B45309] dark:text-white dark:group-hover:text-[#F9B825]">
+                        <span className="editorial-headline-link editorial-headline-link-sm">
+                          {item.title}
+                        </span>
+                      </h3>
+                      <p className="mt-2 text-[11px] font-medium text-[#1C193F]/55 dark:text-white/55">
+                        {item.date} &middot; {item.credits.reporter}
+                      </p>
+                    </div>
+                  </Link>
+                </RevealOnScroll>
               );
             })}
           </div>

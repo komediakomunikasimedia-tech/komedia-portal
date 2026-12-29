@@ -28,11 +28,11 @@ const lora = Lora({
 
 export const metadata: Metadata = {
   title: {
-    default: "KOMEDIA — Kita Menyajikan, Audiens Menafsirkan",
+    default: "KOMEDIA — Stories Beyond the Surface",
     template: "%s | KOMEDIA",
   },
   description:
-    "KOMEDIA (Komunikasi Media): portal feature journalism berfilosofi Stories Beyond the Surface dengan tagline Kita Menyajikan, Audiens Menafsirkan. Mengulas rubrik Society & Culture, Environment & Public Spaces, Lifestyle, dan Human Interest.",
+    "KOMEDIA (Komunikasi Media): portal feature journalism dengan tagline Stories Beyond the Surface. Mengulas rubrik Society & Culture, Environment & Public Spaces, Lifestyle, dan Human Interest.",
   icons: {
     icon: [
       { url: "/logo-komedia.jpg", type: "image/jpeg" },

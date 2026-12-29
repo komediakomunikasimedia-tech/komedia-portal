@@ -168,12 +168,12 @@ export function RuangTafsir({
   return (
     <section
       id="ruang-tafsir"
-      className="mt-12 scroll-mt-28 overflow-hidden rounded-sm border border-slate-200 border-t-4 border-t-[#F9B825] bg-white dark:border-white/10 dark:border-t-[#F9B825] dark:bg-[#161333]"
+      className="mt-12 scroll-mt-28 overflow-hidden rounded-[2px] border-[3px] border-[#1C193F] bg-[#FFFDF5] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#161333] dark:shadow-[6px_6px_0px_rgba(249,184,37,0.3)]"
       aria-labelledby="ruang-tafsir-heading"
     >
-      {/* Editorial Prompt Header */}
-      <div className="bg-[#1C193F] px-6 py-6 text-white sm:px-8">
-        <div className="inline-flex items-center gap-2 border-l-2 border-[#F9B825] pl-2.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#F9B825]">
+      {/* Editorial Prompt Header (Playful Yellow Base) */}
+      <div className="border-b-2 border-[#1C193F] bg-[#F9B825] px-6 py-6 text-[#1C193F] dark:border-[#F9B825]/40 dark:bg-[#1C193F] dark:text-white sm:px-8">
+        <div className="inline-flex items-center gap-2 border-l-[3px] border-[#1C193F] pl-2.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:border-[#F9B825] dark:text-[#F9B825]">
           Ruang Tafsir &middot; Diskusi Terbuka
         </div>
 
@@ -184,7 +184,7 @@ export function RuangTafsir({
           &ldquo;{question}&rdquo;
         </h2>
 
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">
+        <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#1C193F]/85 dark:text-white/75">
           {context}
         </p>
       </div>

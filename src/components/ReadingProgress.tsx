@@ -29,12 +29,16 @@ export function ReadingProgress() {
 
   return (
     <div
-      className="fixed left-0 right-0 top-0 z-[60] h-[3px] bg-transparent pointer-events-none"
-      aria-hidden="true"
+      className="pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[4px] bg-[#1C193F]/15 dark:bg-white/10"
+      role="progressbar"
+      aria-label="Progres membaca artikel"
+      aria-valuenow={Math.round(progress)}
+      aria-valuemin={0}
+      aria-valuemax={100}
     >
       <div
-        className="h-full bg-gradient-to-r from-[#1C193F] via-[#F9B825] to-[#F9B825] transition-[width] duration-75 ease-out"
-        style={{ width: `${progress}%` }}
+        className="h-full origin-left bg-[#1C193F] transition-transform duration-100 ease-out dark:bg-[#F9B825]"
+        style={{ transform: `scaleX(${progress / 100})` }}
       />
     </div>
   );

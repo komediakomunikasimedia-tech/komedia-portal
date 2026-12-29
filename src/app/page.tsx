@@ -5,6 +5,27 @@ import { LatestNewsFeed } from "@/components/LatestNewsFeed";
 
 export const dynamic = "force-dynamic";
 
+function FeedSkeleton() {
+  return (
+    <div
+      className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+      aria-hidden="true"
+    >
+      <div className="editorial-skeleton h-10 w-64 rounded-[2px] bg-[#1C193F]/10 dark:bg-white/10" />
+      <div className="mt-8 grid gap-8 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-8">
+          <div className="editorial-skeleton h-64 w-full border-2 border-[#1C193F]/10 bg-[#1C193F]/6 dark:bg-white/5" />
+          <div className="grid gap-6 md:grid-cols-12">
+            <div className="editorial-skeleton h-56 bg-[#1C193F]/6 dark:bg-white/5 md:col-span-7" />
+            <div className="editorial-skeleton h-56 bg-[#1C193F]/10 dark:bg-white/10 md:col-span-5" />
+          </div>
+        </div>
+        <div className="editorial-skeleton h-80 bg-[#F9B825]/35 dark:bg-white/5 lg:col-span-4" />
+      </div>
+    </div>
+  );
+}
+
 export default async function HomePage() {
   const allArticles = await fetchPublishedArticles();
 
@@ -27,13 +48,7 @@ export default async function HomePage() {
         heroArticles={heroArticles}
         featuredArticles={featuredArticles}
       />
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-7xl px-4 py-12 text-center font-serif italic text-sm text-[#1C193F]/60 dark:text-white/60">
-            Memuat cerita terbaru...
-          </div>
-        }
-      >
+      <Suspense fallback={<FeedSkeleton />}>
         <LatestNewsFeed articles={allArticles} />
       </Suspense>
     </>

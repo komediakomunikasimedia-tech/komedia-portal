@@ -52,11 +52,11 @@ export const CATEGORIES: CategoryMeta[] = [
     description:
       "Menyelami gaya hidup urban, ritual keseharian, kuliner, hobi, literasi, dan cara kita merawat keseimbangan hidup di tengah ritme yang cepat.",
     hex: "#F9B825",
-    badgeClass: "bg-[#F9B825] text-[#1C193F]",
-    dotClass: "bg-[#F9B825]",
+    badgeClass: "bg-[#F9B825] text-[#1C193F] ring-1 ring-inset ring-[#1C193F]/25",
+    dotClass: "bg-[#F9B825] ring-1 ring-[#1C193F]/40",
     borderClass: "border-[#F9B825]",
     textClass: "text-[#9A6B00] dark:text-[#F9B825]",
-    softBgClass: "bg-[#F9B825]/20 dark:bg-[#F9B825]/15",
+    softBgClass: "bg-[#F9B825]/25 dark:bg-[#F9B825]/15",
   },
   {
     slug: "human-interest",
@@ -74,9 +74,9 @@ export const CATEGORIES: CategoryMeta[] = [
 ];
 
 export const SITE_TAGLINES = {
-  primary: "Kita Menyajikan, Audiens Menafsirkan",
-  secondary: "Stories Beyond the Surface",
-  combined: "Kita Menyajikan, Audiens Menafsirkan · Stories Beyond the Surface",
+  primary: "Stories Beyond the Surface",
+  secondary: "Kita Menyajikan, Audiens Menafsirkan",
+  combined: "Stories Beyond the Surface",
   philosophy:
     "Tidak sekadar melihat apa yang tampak, tetapi menggali cerita dan perspektif yang ada di baliknya.",
   niche: "Komunikasi Media · Feature Journalism",
@@ -118,15 +118,15 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: "instagram",
     label: "Instagram",
-    handle: "@komedia.id",
-    url: "https://instagram.com",
-    hoverClass: "hover:bg-[#F9B825] hover:border-[#F9B825] hover:text-[#1C193F]",
+    handle: "Instagram KOMEDIA",
+    url: "https://www.instagram.com/invites/contact/?utm_content=zt7x67g&cnvx=h9724vqmcp45",
+    hoverClass: "hover:bg-[#1C193F] hover:border-[#1C193F] hover:text-[#F9B825]",
   },
   {
     id: "tiktok",
     label: "TikTok",
-    handle: "@komedia.media",
-    url: "https://tiktok.com",
-    hoverClass: "hover:bg-[#F9B825] hover:border-[#F9B825] hover:text-[#1C193F]",
+    handle: "@portalkomedia",
+    url: "https://www.tiktok.com/@portalkomedia?_r=1&_t=ZS-9CdXENtsQz7",
+    hoverClass: "hover:bg-[#1C193F] hover:border-[#1C193F] hover:text-[#F9B825]",
   },
 ];
