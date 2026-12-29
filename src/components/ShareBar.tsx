@@ -31,7 +31,7 @@ export function ShareBar({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#19113B]/55 dark:text-white/55">
+      <span className="mr-1 inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]/55 dark:text-white/55">
         <Share2 className="h-3.5 w-3.5" />
         Bagikan:
       </span>
@@ -41,8 +41,8 @@ export function ShareBar({ title }: { title: string }) {
         onClick={handleCopy}
         className={`tactile-btn group inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-xs font-bold ${
           copied
-            ? "border-[#0D9488] bg-[#0D9488] text-white"
-            : "border-[#19113B]/25 bg-white text-[#19113B] hover:border-[#19113B] hover:bg-[#19113B] hover:text-[#F7C325] dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:border-[#F7C325] dark:hover:bg-[#F7C325] dark:hover:text-[#19113B]"
+            ? "border-[#0F766E] bg-[#0F766E] text-white"
+            : "border-[#1C193F]/25 bg-white text-[#1C193F] hover:border-[#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:border-[#F9B825] dark:hover:bg-[#F9B825] dark:hover:text-[#1C193F]"
         }`}
       >
         <span key={`${copied}-${copyTapKey}`} className="inline-flex animate-pop-in">
@@ -58,7 +58,7 @@ export function ShareBar({ title }: { title: string }) {
       <button
         type="button"
         onClick={handleShareWA}
-        className="tactile-btn group inline-flex items-center gap-1.5 rounded-[2px] border border-[#0D9488] bg-[#0D9488] px-3 py-1.5 text-xs font-bold text-white hover:border-[#0b7a70] hover:bg-[#0b7a70]"
+        className="tactile-btn group inline-flex items-center gap-1.5 rounded-[2px] border border-[#0F766E] bg-[#0F766E] px-3 py-1.5 text-xs font-bold text-white hover:border-[#0d625b] hover:bg-[#0d625b]"
       >
         <span key={waTapKey} className="inline-flex animate-pop-in">
           <MessageCircle className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />

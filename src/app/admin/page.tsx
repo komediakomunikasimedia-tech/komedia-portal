@@ -115,12 +115,12 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Page Title & Primary CTA */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#19113B] pb-4 dark:border-[#F7C325]">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#1C193F] pb-4 dark:border-[#F9B825]">
         <div>
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5338F5] dark:text-[#F7C325]">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
             Manajemen Konten Supabase
           </p>
-          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#19113B] dark:text-white sm:text-3xl">
+          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#1C193F] dark:text-white sm:text-3xl">
             Daftar Berita KOMEDIA
           </h1>
         </div>
@@ -130,14 +130,14 @@ export default function AdminDashboardPage() {
             type="button"
             onClick={() => void loadArticles()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-[#19113B] transition hover:border-[#19113B] disabled:opacity-60 dark:border-white/20 dark:bg-[#150E32] dark:text-white"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-[#1C193F] transition hover:border-[#1C193F] disabled:opacity-60 dark:border-white/20 dark:bg-[#161333] dark:text-white"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Muat Ulang
           </button>
           <Link
             href="/admin/tambah"
-            className="inline-flex items-center gap-2 rounded-sm bg-[#19113B] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#5338F5] dark:bg-[#F7C325] dark:text-[#19113B] dark:hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-sm bg-[#1C193F] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#F9B825] transition hover:bg-[#F9B825] hover:text-[#1C193F] dark:bg-[#F9B825] dark:text-[#1C193F] dark:hover:bg-white"
           >
             <FilePlus2 className="h-4 w-4" />
             Tambah Berita
@@ -147,35 +147,35 @@ export default function AdminDashboardPage() {
 
       {/* KPI Summary Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#19113B] bg-white p-4 dark:border-white/10 dark:border-t-[#5338F5] dark:bg-[#150E32]">
+        <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#1C193F] bg-white p-4 dark:border-white/10 dark:border-t-[#F9B825] dark:bg-[#161333]">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/60">
             Total Berita
           </p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#19113B] dark:text-white">
+          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#1C193F] dark:text-white">
             {stats.total}
           </p>
         </div>
-        <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#0D9488] bg-white p-4 dark:border-white/10 dark:bg-[#150E32]">
+        <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#0F766E] bg-white p-4 dark:border-white/10 dark:bg-[#161333]">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/60">
             Published
           </p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#0D9488] dark:text-[#3ee0d0]">
+          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#0F766E] dark:text-[#5EEAD4]">
             {stats.published}
           </p>
         </div>
-        <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#F7C325] bg-white p-4 dark:border-white/10 dark:bg-[#150E32]">
+        <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#F9B825] bg-white p-4 dark:border-white/10 dark:bg-[#161333]">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/60">
             Draft
           </p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#9c7600] dark:text-[#F7C325]">
+          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#9A6B00] dark:text-[#F9B825]">
             {stats.draft}
           </p>
         </div>
-        <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#E53E3E] bg-white p-4 dark:border-white/10 dark:bg-[#150E32]">
+        <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#B45309] bg-white p-4 dark:border-white/10 dark:bg-[#161333]">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/60">
             Headline Utama
           </p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#E53E3E]">
+          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#B45309] dark:text-[#FBBF24]">
             {stats.headline}
           </p>
         </div>
@@ -191,8 +191,8 @@ export default function AdminDashboardPage() {
               onClick={() => setStatusFilter(st)}
               className={`rounded-sm border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition ${
                 statusFilter === st
-                  ? "border-[#19113B] bg-[#19113B] text-white dark:border-[#F7C325] dark:bg-[#F7C325] dark:text-[#19113B]"
-                  : "border-slate-300 bg-white text-slate-600 hover:border-[#19113B] dark:border-white/15 dark:bg-[#150E32] dark:text-white/75"
+                  ? "border-[#1C193F] bg-[#1C193F] text-[#F9B825] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+                  : "border-slate-300 bg-white text-slate-600 hover:border-[#1C193F] dark:border-white/15 dark:bg-[#161333] dark:text-white/75"
               }`}
             >
               {st === "all"
@@ -211,7 +211,7 @@ export default function AdminDashboardPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul, slug, reporter..."
-            className="h-9 w-full rounded-sm border border-slate-300 bg-white pl-9 pr-3 text-xs text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:outline-none dark:border-white/20 dark:bg-[#150E32] dark:text-white"
+            className="h-9 w-full rounded-sm border border-slate-300 bg-white pl-9 pr-3 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:outline-none dark:border-white/20 dark:bg-[#161333] dark:text-white"
           />
         </div>
       </div>
@@ -223,17 +223,17 @@ export default function AdminDashboardPage() {
       )}
 
       {/* Articles Table */}
-      <div className="overflow-hidden rounded-sm border border-slate-200 bg-white dark:border-white/10 dark:bg-[#150E32]">
+      <div className="overflow-hidden rounded-sm border border-slate-200 bg-white dark:border-white/10 dark:bg-[#161333]">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-16">
-            <Loader2 className="h-6 w-6 animate-spin text-[#5338F5] dark:text-[#F7C325]" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#1C193F] dark:text-[#F9B825]" />
             <p className="mt-2.5 text-xs font-semibold text-slate-500 dark:text-white/60">
               Mengambil data berita dari Supabase...
             </p>
           </div>
         ) : filtered.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <p className="text-base font-bold text-[#19113B] dark:text-white">
+            <p className="text-base font-bold text-[#1C193F] dark:text-white">
               {articles.length === 0
                 ? "Belum ada berita di tabel articles Supabase."
                 : "Tidak ada berita yang cocok dengan filter."}
@@ -246,7 +246,7 @@ export default function AdminDashboardPage() {
             {articles.length === 0 && (
               <Link
                 href="/admin/tambah"
-                className="mt-5 inline-flex items-center gap-2 rounded-sm bg-[#19113B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#5338F5] dark:bg-[#F7C325] dark:text-[#19113B]"
+                className="mt-5 inline-flex items-center gap-2 rounded-sm bg-[#1C193F] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#F9B825] transition hover:bg-[#F9B825] hover:text-[#1C193F] dark:bg-[#F9B825] dark:text-[#1C193F]"
               >
                 <FilePlus2 className="h-4 w-4" />
                 Tambah Berita Pertama
@@ -259,7 +259,7 @@ export default function AdminDashboardPage() {
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-white/60">
                 <tr>
                   <th className="px-4 py-3">Artikel</th>
-                  <th className="px-4 py-3">Kategori</th>
+                  <th className="px-4 py-3">Rubrik</th>
                   <th className="px-4 py-3">Kredit</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Tanggal</th>
@@ -289,7 +289,7 @@ export default function AdminDashboardPage() {
                             </div>
                           )}
                           <div className="min-w-0">
-                            <p className="line-clamp-2 font-extrabold leading-snug text-[#19113B] dark:text-white">
+                            <p className="line-clamp-2 font-extrabold leading-snug text-[#1C193F] dark:text-white">
                               {item.title}
                             </p>
                             <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -297,7 +297,7 @@ export default function AdminDashboardPage() {
                                 /{item.slug}
                               </span>
                               {item.is_headline && (
-                                <span className="inline-flex items-center gap-1 rounded-sm bg-[#F7C325]/25 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#8a6700] dark:text-[#F7C325]">
+                                <span className="inline-flex items-center gap-1 rounded-sm bg-[#F9B825]/25 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#9A6B00] dark:text-[#F9B825]">
                                   <Star className="h-2.5 w-2.5 fill-current" />
                                   Headline
                                 </span>
@@ -316,7 +316,7 @@ export default function AdminDashboardPage() {
                       </td>
 
                       <td className="px-4 py-3.5 text-xs whitespace-nowrap">
-                        <p className="font-bold text-[#19113B] dark:text-white">
+                        <p className="font-bold text-[#1C193F] dark:text-white">
                           {item.reporter}
                         </p>
                         <p className="text-[11px] text-slate-500 dark:text-white/55">
@@ -326,13 +326,13 @@ export default function AdminDashboardPage() {
 
                       <td className="px-4 py-3.5 whitespace-nowrap">
                         {item.status === "published" ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#0D9488]/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488] dark:text-[#3ee0d0]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" />
+                          <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#0F766E]/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0F766E] dark:text-[#5EEAD4]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
                             Published
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#F7C325]/20 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8a6700] dark:text-[#F7C325]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#F7C325]" />
+                          <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#F9B825]/20 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-[#F9B825]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#F9B825]" />
                             Draft
                           </span>
                         )}
@@ -368,7 +368,7 @@ export default function AdminDashboardPage() {
                                 href={`/berita/${item.slug}`}
                                 target="_blank"
                                 title="Lihat di portal"
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-slate-200 text-slate-600 transition hover:border-[#0D9488] hover:text-[#0D9488] dark:border-white/15 dark:text-white/70"
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-slate-200 text-slate-600 transition hover:border-[#0F766E] hover:text-[#0F766E] dark:border-white/15 dark:text-white/70"
                               >
                                 <ExternalLink className="h-3.5 w-3.5" />
                               </Link>
@@ -376,7 +376,7 @@ export default function AdminDashboardPage() {
                             <Link
                               href={`/admin/edit/${item.id}`}
                               title="Edit berita"
-                              className="inline-flex h-8 items-center gap-1 rounded-sm border border-slate-300 bg-white px-2.5 text-xs font-bold text-[#19113B] transition hover:border-[#5338F5] hover:text-[#5338F5] dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:border-[#F7C325] dark:hover:text-[#F7C325]"
+                              className="inline-flex h-8 items-center gap-1 rounded-sm border border-slate-300 bg-white px-2.5 text-xs font-bold text-[#1C193F] transition hover:border-[#F9B825] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:border-[#F9B825] dark:hover:text-[#F9B825]"
                             >
                               <Pencil className="h-3.5 w-3.5" />
                               Edit

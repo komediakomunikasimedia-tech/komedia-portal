@@ -28,17 +28,17 @@ const lora = Lora({
 
 export const metadata: Metadata = {
   title: {
-    default: "KOMEDIA — Stories Behind Headline & Fresh Perspectives",
+    default: "KOMEDIA — Kita Menyajikan, Audiens Menafsirkan",
     template: "%s | KOMEDIA",
   },
   description:
-    "Portal feature journalism seputar Sociocultural Issues: hangat, menghibur, dan tajam. Mengusung Stories Behind Headline & Fresh Perspectives lewat kanal Society, Culture, Environment & Public Space, dan Human Interest.",
+    "KOMEDIA (Komunikasi Media): portal feature journalism berfilosofi Stories Beyond the Surface dengan tagline Kita Menyajikan, Audiens Menafsirkan. Mengulas rubrik Society & Culture, Environment & Public Spaces, Lifestyle, dan Human Interest.",
   icons: {
     icon: [
-      { url: "/icon-komedia.png", type: "image/png" },
+      { url: "/logo-komedia.jpg", type: "image/jpeg" },
     ],
-    shortcut: "/icon-komedia.png",
-    apple: "/icon-komedia.png",
+    shortcut: "/logo-komedia.jpg",
+    apple: "/logo-komedia.jpg",
   },
 };
 
@@ -69,7 +69,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen antialiased transition-colors duration-200 selection:bg-[#F7C325] selection:text-[#19113B]">
+      <body className="min-h-screen antialiased transition-colors duration-200 selection:bg-[#F9B825] selection:text-[#1C193F]">
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
             <Navbar />

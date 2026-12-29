@@ -52,7 +52,7 @@ export default function EditArticlePage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
-        <Loader2 className="h-6 w-6 animate-spin text-[#5338F5] dark:text-[#F7C325]" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#1C193F] dark:text-[#F9B825]" />
         <p className="mt-3 text-xs font-semibold text-slate-500 dark:text-white/60">
           Memuat data berita...
         </p>
@@ -62,8 +62,8 @@ export default function EditArticlePage() {
 
   if (error || !article) {
     return (
-      <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#E53E3E] bg-white p-8 dark:border-white/10 dark:bg-[#150E32]">
-        <p className="text-base font-extrabold text-[#19113B] dark:text-white">
+      <div className="rounded-sm border border-slate-200 border-t-4 border-t-[#E53E3E] bg-white p-8 dark:border-white/10 dark:bg-[#161333]">
+        <p className="text-base font-extrabold text-[#1C193F] dark:text-white">
           Gagal memuat artikel
         </p>
         <p className="mt-1 text-sm text-slate-600 dark:text-white/70">
@@ -71,7 +71,7 @@ export default function EditArticlePage() {
         </p>
         <Link
           href="/admin"
-          className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[#19113B] px-4 py-2 text-xs font-bold text-white"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[#1C193F] px-4 py-2 text-xs font-bold text-[#F9B825]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Kembali ke Daftar Berita

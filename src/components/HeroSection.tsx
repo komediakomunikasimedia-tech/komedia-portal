@@ -79,19 +79,19 @@ export function HeroSection({
             ))}
 
             {active.youtubeUrl && (
-              <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 bg-[#E53E3E] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white">
-                <Play className="h-3 w-3 fill-white" />
+              <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 bg-[#F9B825] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]">
+                <Play className="h-3 w-3 fill-[#1C193F]" />
                 Video
               </span>
             )}
           </Link>
 
           {/* Journalistic Photo Caption Bar */}
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#19113B]/15 py-2 text-[11.5px] dark:border-white/12">
-            <p className="font-serif italic text-[#19113B]/65 dark:text-white/60">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#1C193F]/15 py-2 text-[11.5px] dark:border-white/12">
+            <p className="font-serif italic text-[#1C193F]/65 dark:text-white/60">
               {active.imageCaption}
             </p>
-            <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#19113B]/50 dark:text-white/45">
+            <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#1C193F]/50 dark:text-white/45">
               Foto: {active.credits.visual}
             </span>
           </div>
@@ -99,7 +99,7 @@ export function HeroSection({
           {/* Lead Story Typography (Lora Serif Dominant) */}
           <div key={active.slug} className="mt-5 flex flex-1 flex-col animate-dropdown-in">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="inline-flex items-center gap-1.5 border-l-[3px] border-[#19113B] pl-2 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#19113B] dark:border-[#F7C325] dark:text-[#F7C325]">
+              <span className="inline-flex items-center gap-1.5 border-l-[3px] border-[#F9B825] pl-2 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:text-[#F9B825]">
                 Cerita Utama
               </span>
               <Link
@@ -108,7 +108,7 @@ export function HeroSection({
               >
                 {activeCat.name}
               </Link>
-              <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#19113B]/60 dark:text-white/60">
+              <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#1C193F]/60 dark:text-white/60">
                 <Clock className="h-3.5 w-3.5" />
                 {active.date} &middot; {active.readTime}
               </span>
@@ -118,35 +118,35 @@ export function HeroSection({
               href={`/berita/${active.slug}`}
               className="group mt-3.5 block focus-visible:outline-none"
             >
-              <h1 className="font-serif text-[26px] font-bold leading-[1.18] tracking-[-0.02em] text-[#19113B] transition-colors group-hover:text-[#5338F5] dark:text-white dark:group-hover:text-[#F7C325] sm:text-[34px] lg:text-[40px]">
+              <h1 className="font-serif text-[26px] font-bold leading-[1.18] tracking-[-0.02em] text-[#1C193F] transition-colors group-hover:text-[#1C193F] dark:text-white dark:group-hover:text-[#F9B825] sm:text-[34px] lg:text-[40px]">
                 <span className="editorial-headline-link">
                   {active.title}
                 </span>
               </h1>
             </Link>
 
-            <p className="mt-3.5 max-w-[66ch] font-serif text-[15.5px] leading-[1.68] text-[#19113B]/75 dark:text-white/75 sm:text-[17px]">
+            <p className="mt-3.5 max-w-[66ch] font-serif text-[15.5px] leading-[1.68] text-[#1C193F]/75 dark:text-white/75 sm:text-[17px]">
               {active.excerpt}
             </p>
           </div>
 
           {/* Byline + Minimalist Broadsheet Slide Controls */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#19113B]/15 pt-3.5 dark:border-white/12">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#19113B]/75 dark:text-white/70">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#1C193F]/15 pt-3.5 dark:border-white/12">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#1C193F]/75 dark:text-white/70">
               <span>
                 Oleh{" "}
-                <strong className="font-bold text-[#19113B] dark:text-white">
+                <strong className="font-bold text-[#1C193F] dark:text-white">
                   {active.credits.reporter}
                 </strong>
               </span>
-              <span className="text-[#19113B]/25 dark:text-white/25" aria-hidden="true">
+              <span className="text-[#1C193F]/25 dark:text-white/25" aria-hidden="true">
                 /
               </span>
               <Link
                 href={`/berita/${active.slug}#ruang-tafsir`}
-                className="group inline-flex items-center gap-1.5 font-bold text-[#5338F5] transition-colors hover:text-[#19113B] active:scale-[0.97] dark:text-[#F7C325] dark:hover:text-white"
+                className="group inline-flex items-center gap-1.5 font-bold text-[#1C193F] transition-colors hover:text-[#B45309] active:scale-[0.97] dark:text-[#F9B825] dark:hover:text-white"
               >
-                <MessageSquareText className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />
+                <MessageSquareText className="h-3.5 w-3.5 text-[#F9B825] transition-transform duration-200 group-hover:scale-110" />
                 <span className="editorial-headline-link editorial-headline-link-sm">
                   Ruang Tafsir
                 </span>
@@ -165,14 +165,14 @@ export function HeroSection({
                       aria-label={`Tampilkan cerita utama ${idx + 1}`}
                       className={`tactile-btn h-[3px] transition-all duration-300 ${
                         idx === activeIndex
-                          ? "w-7 bg-[#19113B] dark:bg-[#F7C325]"
-                          : "w-3 bg-[#19113B]/20 hover:bg-[#19113B]/50 dark:bg-white/25 dark:hover:bg-white/60"
+                          ? "w-7 bg-[#F9B825]"
+                          : "w-3 bg-[#1C193F]/20 hover:bg-[#1C193F]/50 dark:bg-white/25 dark:hover:bg-white/60"
                       }`}
                     />
                   ))}
                 </div>
 
-                <span className="min-w-[42px] text-center font-serif text-xs font-bold tabular-nums text-[#19113B]/70 dark:text-white/70">
+                <span className="min-w-[42px] text-center font-serif text-xs font-bold tabular-nums text-[#1C193F]/70 dark:text-white/70">
                   0{activeIndex + 1} / 0{count}
                 </span>
 
@@ -180,7 +180,7 @@ export function HeroSection({
                   type="button"
                   onClick={goPrev}
                   aria-label="Cerita utama sebelumnya"
-                  className="tactile-icon inline-flex h-8 w-8 items-center justify-center border border-[#19113B]/25 text-[#19113B] hover:border-[#19113B] hover:bg-[#19113B] hover:text-[#F7C325] dark:border-white/25 dark:text-white dark:hover:border-[#F7C325] dark:hover:bg-[#F7C325] dark:hover:text-[#19113B]"
+                  className="tactile-icon inline-flex h-8 w-8 items-center justify-center border border-[#1C193F]/25 text-[#1C193F] hover:border-[#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-white/25 dark:text-white dark:hover:border-[#F9B825] dark:hover:bg-[#F9B825] dark:hover:text-[#1C193F]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -188,7 +188,7 @@ export function HeroSection({
                   type="button"
                   onClick={goNext}
                   aria-label="Cerita utama berikutnya"
-                  className="tactile-icon inline-flex h-8 w-8 items-center justify-center border border-[#19113B]/25 text-[#19113B] hover:border-[#19113B] hover:bg-[#19113B] hover:text-[#F7C325] dark:border-white/25 dark:text-white dark:hover:border-[#F7C325] dark:hover:bg-[#F7C325] dark:hover:text-[#19113B]"
+                  className="tactile-icon inline-flex h-8 w-8 items-center justify-center border border-[#1C193F]/25 text-[#1C193F] hover:border-[#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-white/25 dark:text-white dark:hover:border-[#F9B825] dark:hover:bg-[#F9B825] dark:hover:text-[#1C193F]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -198,35 +198,35 @@ export function HeroSection({
 
           {/* Subtle Reading Progress Line for Carousel */}
           {count > 1 && !isPaused && (
-            <div className="mt-2 h-[2px] w-full bg-[#19113B]/10 dark:bg-white/10">
+            <div className="mt-2 h-[2px] w-full bg-[#1C193F]/10 dark:bg-white/10">
               <div
                 key={activeIndex}
-                className="hero-progress-bar h-full bg-[#F7C325]"
+                className="hero-progress-bar h-full bg-[#F9B825]"
               />
             </div>
           )}
         </article>
 
-        {/* Right: Mojok-style Hairline-Separated "Tulisan Pilihan" (4 cols) */}
-        <aside className="flex flex-col lg:col-span-4 lg:border-l lg:border-[#19113B]/15 lg:pl-8 dark:lg:border-white/12">
+        {/* Right: Hairline-Separated "Tulisan Pilihan" (4 cols) */}
+        <aside className="flex flex-col lg:col-span-4 lg:border-l lg:border-[#1C193F]/15 lg:pl-8 dark:lg:border-white/12">
           <div className="editorial-double-rule flex items-baseline justify-between py-2.5">
-            <h2 className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#19113B] dark:text-[#F7C325]">
-              <span className="h-3 w-[3px] bg-[#E53E3E]" />
+            <h2 className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:text-[#F9B825]">
+              <span className="h-3 w-[3px] bg-[#F9B825]" />
               Tulisan Pilihan
             </h2>
-            <span className="font-serif text-[12px] italic text-[#19113B]/55 dark:text-white/55">
-              Fresh Perspectives
+            <span className="font-serif text-[12px] italic text-[#1C193F]/55 dark:text-white/55">
+              Stories Beyond the Surface
             </span>
           </div>
 
-          <div className="flex flex-1 flex-col divide-y divide-[#19113B]/12 dark:divide-white/10">
+          <div className="flex flex-1 flex-col divide-y divide-[#1C193F]/12 dark:divide-white/10">
             {featuredArticles.length === 0 ? (
               <div className="flex flex-1 flex-col justify-center py-8">
-                <p className="font-serif text-[16px] italic leading-relaxed text-[#19113B]/65 dark:text-white/60">
+                <p className="font-serif text-[16px] italic leading-relaxed text-[#1C193F]/65 dark:text-white/60">
                   Tulisan pilihan redaksi berikutnya sedang disiapkan. Simak cerita utama di samping dan kirimkan sudut pandangmu di{" "}
                   <Link
                     href={`/berita/${active.slug}#ruang-tafsir`}
-                    className="font-bold not-italic text-[#5338F5] underline underline-offset-4 hover:text-[#19113B] dark:text-[#F7C325] dark:hover:text-white"
+                    className="font-bold not-italic text-[#1C193F] underline underline-offset-4 hover:text-[#B45309] dark:text-[#F9B825] dark:hover:text-white"
                   >
                     Ruang Tafsir
                   </Link>
@@ -244,30 +244,29 @@ export function HeroSection({
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-serif text-sm font-bold italic tabular-nums text-[#E53E3E] dark:text-[#F7C325]">
+                          <span className="font-serif text-sm font-bold italic tabular-nums text-[#F9B825]">
                             0{idx + 1}
                           </span>
                           <span
-                            className="h-2.5 w-px bg-[#19113B]/20 dark:bg-white/20"
+                            className="h-2.5 w-px bg-[#1C193F]/20 dark:bg-white/20"
                             aria-hidden="true"
                           />
                           <span
-                            className="text-[10px] font-extrabold uppercase tracking-[0.12em]"
-                            style={{ color: cat.hex }}
+                            className={`text-[10px] font-extrabold uppercase tracking-[0.12em] ${cat.textClass}`}
                           >
                             {cat.shortName}
                           </span>
                         </div>
 
-                        <h3 className="mt-2 font-serif text-[17px] font-bold leading-[1.32] tracking-[-0.01em] text-[#19113B] transition-colors group-hover:text-[#5338F5] dark:text-white dark:group-hover:text-[#F7C325]">
+                        <h3 className="mt-2 font-serif text-[17px] font-bold leading-[1.32] tracking-[-0.01em] text-[#1C193F] transition-colors group-hover:text-[#B45309] dark:text-white dark:group-hover:text-[#F9B825]">
                           <span className="editorial-headline-link editorial-headline-link-sm">
                             {item.title}
                           </span>
                         </h3>
 
-                        <p className="mt-2 text-[11.5px] font-medium text-[#19113B]/55 dark:text-white/55">
+                        <p className="mt-2 text-[11.5px] font-medium text-[#1C193F]/55 dark:text-white/55">
                           {item.date} &middot;{" "}
-                          <span className="font-semibold text-[#19113B]/80 dark:text-white/80">
+                          <span className="font-semibold text-[#1C193F]/80 dark:text-white/80">
                             {item.credits.reporter}
                           </span>
                         </p>

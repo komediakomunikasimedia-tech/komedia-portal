@@ -53,7 +53,7 @@ export const ARTICLES: Article[] = [
       "Kenapa Kita Rela Bayar Kopi Rp45 Ribu Demi Numpang Duduk, Colokan, dan Merasa Masih Waras",
     excerpt:
       "Di kota yang makin pelit ruang duduk gratis, kedai kopi berubah fungsi dari tempat ngobrol menjadi ruang pelarian sunyi para pekerja dan mahasiswa.",
-    category: "society",
+    category: "lifestyle",
     date: "27 Des 2026",
     publishedAt: "2026-12-27T09:00:00+08:00",
     readTime: "6 menit baca",
@@ -66,10 +66,10 @@ export const ARTICLES: Article[] = [
       "Sebagian besar pengunjung kedai kopi modern sesungguhnya bukan sedang membeli kafein, melainkan membeli tiga jam ketenangan.",
     credits: {
       reporter: "Muhammad Radi",
-      editor: "Claudia Cynthia Bella",
-      visual: "Adzka Ghaziyah",
+      editor: "Adzka Ghaziyah",
+      visual: "Mohamad Ramdhan",
     },
-    tags: ["Society", "Ruang Ketiga", "Gaya Hidup Urban", "Generasi Muda"],
+    tags: ["Lifestyle", "Ruang Ketiga", "Gaya Hidup Urban", "Generasi Muda"],
     blocks: [
       {
         type: "paragraph",
@@ -149,7 +149,7 @@ export const ARTICLES: Article[] = [
       "Cerita dari Pinggir Trotoar: Di Kota Ini, Pejalan Kaki Selalu Diminta Sabar",
     excerpt:
       "Mulai dari tiang listrik yang berdiri penuh percaya diri sampai motor yang numpang lewat saat macet—berjalan kaki di kota masih sering terasa seperti olahraga ekstrem.",
-    category: "environment-public-space",
+    category: "environment-public-spaces",
     date: "26 Des 2026",
     publishedAt: "2026-12-26T16:30:00+08:00",
     readTime: "7 menit baca",
@@ -163,11 +163,11 @@ export const ARTICLES: Article[] = [
     youtubeUrl: "https://www.youtube.com/embed/AD7N-1Mj-DU",
     youtubeTitle: "Pengantar Literasi Media: Crash Course Media Literacy #1",
     credits: {
-      reporter: "Mohamad Ramdhan",
-      editor: "Raven Sashqia Salzabila",
-      visual: "Muhammad Arya Putra",
+      reporter: "Rahma Ranjani",
+      editor: "Adela Sintia Rahmayanti",
+      visual: "Gestri Maharani Nurapiati",
     },
-    tags: ["Environment", "Ruang Publik", "Trotoar", "Kota Layak Huni"],
+    tags: ["Environment & Public Spaces", "Ruang Publik", "Trotoar", "Kota Layak Huni"],
     blocks: [
       {
         type: "paragraph",
@@ -249,8 +249,8 @@ export const ARTICLES: Article[] = [
       "Di antara gulungan benang nilon dan bau lem kuning, pekerjaan kecil sering kali menyimpan kisah manusia yang paling utuh.",
     credits: {
       reporter: "Rahma Ranjani",
-      editor: "Claudia Cynthia Bella",
-      visual: "Nindy Charlote Fitria",
+      editor: "Nindy Charlote Fitria",
+      visual: "Refin Saeful Hakim",
     },
     tags: ["Human Interest", "Potret Warga", "Kisah Keseharian", "Pasar Tradisional"],
     blocks: [
@@ -312,7 +312,7 @@ export const ARTICLES: Article[] = [
       "Kenapa Anak Muda Lebih Suka Membahas Isu Berat Lewat Meme daripada Esai Seribu Kata?",
     excerpt:
       "Satu gambar kucing menatap kosong dengan dua baris teks kadang lebih cepat membuat publik paham persoalan ketimbang siaran pers setebal empat halaman.",
-    category: "culture",
+    category: "society-culture",
     date: "24 Des 2026",
     publishedAt: "2026-12-24T11:15:00+08:00",
     readTime: "5 menit baca",
@@ -324,11 +324,11 @@ export const ARTICLES: Article[] = [
     imageCaption:
       "Humor bekerja seperti jembatan: ia menurunkan rasa canggung agar persoalan serius terasa lebih dekat untuk diperbincangkan.",
     credits: {
-      reporter: "Gestri Maharani Nurapiati",
-      editor: "Regita Nur Agustina",
-      visual: "Adela Sintia Rahmayanti",
+      reporter: "Muhammad Radi",
+      editor: "Muhammad Arya Putra",
+      visual: "Mohamad Ramdhan",
     },
-    tags: ["Culture", "Meme", "Budaya Pop", "Kritik Sosial"],
+    tags: ["Society & Culture", "Meme", "Budaya Pop", "Kritik Sosial"],
     blocks: [
       {
         type: "paragraph",
@@ -348,7 +348,7 @@ export const ARTICLES: Article[] = [
         type: "quote",
         content:
           "Meme mungkin tidak menyelesaikan persoalan struktural dalam semalam, tetapi ia memastikan isu tersebut tidak mati dalam bahasa birokrasi yang membosankan.",
-        attribution: "Redaksi KOMEDIA, Rubrik Culture",
+        attribution: "Redaksi KOMEDIA, Rubrik Society & Culture",
       },
       {
         type: "paragraph",
@@ -383,7 +383,7 @@ export const ARTICLES: Article[] = [
       "Slow Living Itu Mewah atau Cuma Cara Kita Berdamai Setelah Terlalu Lama Capek?",
     excerpt:
       "Media sosial penuh dengan video menyeduh teh pagi di teras berkabut. Tapi di dunia nyata, memperlambat langkah sering kali dimulai dari keberanian menutup ponsel jam sembilan malam.",
-    category: "society",
+    category: "lifestyle",
     date: "23 Des 2026",
     publishedAt: "2026-12-23T19:00:00+08:00",
     readTime: "6 menit baca",
@@ -395,11 +395,11 @@ export const ARTICLES: Article[] = [
     imageCaption:
       "Beristirahat tanpa rasa bersalah ternyata menjadi keterampilan paling sulit di era yang mengukur nilai diri dari seberapa sibuk kalender kita.",
     credits: {
-      reporter: "Refin Saeful Hakim",
-      editor: "Raven Sashqia Salzabila",
-      visual: "Karmila Regina Mulyono",
+      reporter: "Rahma Ranjani",
+      editor: "Adzka Ghaziyah",
+      visual: "Refin Saeful Hakim",
     },
-    tags: ["Society", "Slow Living", "Kesehatan Mental", "Keseharian"],
+    tags: ["Lifestyle", "Slow Living", "Kesehatan Mental", "Keseharian"],
     blocks: [
       {
         type: "paragraph",
@@ -419,7 +419,7 @@ export const ARTICLES: Article[] = [
         type: "quote",
         content:
           "Tidak mengetahui sebuah kabar di menit pertama tidak membuatmu ketinggalan zaman; menjaga kepalamu tetap jernih jauh lebih berharga.",
-        attribution: "Refin Saeful Hakim, Esai KOMEDIA",
+        attribution: "Rahma Ranjani, Esai KOMEDIA",
       },
       {
         type: "list",
@@ -449,7 +449,7 @@ export const ARTICLES: Article[] = [
       "Trend Silent Reading Club: Ketika Orang Asing Berkumpul Hanya untuk Diam Bersama",
     excerpt:
       "Tanpa kewajiban mengulas bab dengan teori berat, komunitas baca senyap ini justru ramai karena menawarkan keakraban yang ringan dan tanpa tekanan sosial.",
-    category: "culture",
+    category: "society-culture",
     date: "22 Des 2026",
     publishedAt: "2026-12-22T08:45:00+08:00",
     readTime: "5 menit baca",
@@ -460,11 +460,11 @@ export const ARTICLES: Article[] = [
     imageCaption:
       "Tidak ada kewajiban tampil pintar—cukup bawa buku apa saja yang ingin dibaca dan nikmati sejam tanpa gangguan layar.",
     credits: {
-      reporter: "Regita Nur Agustina",
-      editor: "Claudia Cynthia Bella",
-      visual: "Maharani Gavrila Rahdi",
+      reporter: "Muhammad Radi",
+      editor: "Adela Sintia Rahmayanti",
+      visual: "Regita Nur Agustina",
     },
-    tags: ["Culture", "Literasi", "Komunitas", "Silent Reading"],
+    tags: ["Society & Culture", "Literasi", "Komunitas", "Silent Reading"],
     blocks: [
       {
         type: "paragraph",
@@ -514,7 +514,7 @@ export const ARTICLES: Article[] = [
       "Kenapa Duduk Dua Puluh Menit di Bawah Pohon Bisa Mengubah Suasana Hati yang Semula Kusut?",
     excerpt:
       "Ruang hijau kota bukan sekadar penghias peta atau lokasi foto pagi hari. Ia adalah penyejuk suhu sekaligus peredam letih emosional yang paling murah bagi warga.",
-    category: "environment-public-space",
+    category: "environment-public-spaces",
     date: "20 Des 2026",
     publishedAt: "2026-12-20T17:20:00+08:00",
     readTime: "4 menit baca",
@@ -527,10 +527,10 @@ export const ARTICLES: Article[] = [
     youtubeTitle: "Pengaruh & Persuasi Media: Crash Course Media Literacy #6",
     credits: {
       reporter: "Muhammad Radi",
-      editor: "Raven Sashqia Salzabila",
-      visual: "Adzka Ghaziyah",
+      editor: "Nindy Charlote Fitria",
+      visual: "Gestri Maharani Nurapiati",
     },
-    tags: ["Environment", "Taman Kota", "Ruang Hijau", "Psikologi Kota"],
+    tags: ["Environment & Public Spaces", "Taman Kota", "Ruang Hijau", "Psikologi Kota"],
     blocks: [
       {
         type: "paragraph",
@@ -541,7 +541,7 @@ export const ARTICLES: Article[] = [
         type: "quote",
         content:
           "Setiap kali sepetak ruang hijau diganti hamparan beton, kota tidak cuma kehilangan penyerap air hujan—ia juga kehilangan salah satu obat tenang paling murahnya.",
-        attribution: "Redaksi KOMEDIA, Environment & Public Space",
+        attribution: "Redaksi KOMEDIA, Environment & Public Spaces",
       },
       {
         type: "paragraph",
@@ -578,9 +578,9 @@ export const ARTICLES: Article[] = [
     imageCaption:
       "Perjalanan komuter kerap melelahkan, namun di sanalah wajah gotong royong kecil warga kota masih paling mudah ditemui.",
     credits: {
-      reporter: "Mohamad Ramdhan",
-      editor: "Claudia Cynthia Bella",
-      visual: "Herdita Aulia Nurhalimah",
+      reporter: "Rahma Ranjani",
+      editor: "Muhammad Arya Putra",
+      visual: "Mohamad Ramdhan",
     },
     tags: ["Human Interest", "Komuter", "Empati", "Kehidupan Kota"],
     blocks: [
@@ -620,7 +620,7 @@ export const ARTICLES: Article[] = [
       "Kenapa Kita Tetap Balik ke Warung Langganan Padahal Ada Tempat Baru yang Lebih Viral?",
     excerpt:
       "Karena ada rasa pulang yang tidak bisa diukur bintang lima: ketika penjual sudah hafal takaran sambal dan langsung menyapa 'biasanya, ya?' sebelum kita sempat memesan.",
-    category: "culture",
+    category: "lifestyle",
     date: "17 Des 2026",
     publishedAt: "2026-12-17T10:00:00+08:00",
     readTime: "6 menit baca",
@@ -631,10 +631,10 @@ export const ARTICLES: Article[] = [
       "Sebagian tempat makan bertahan puluhan tahun bukan karena strategi viral, melainkan karena konsistensi rasa dan ingatan yang menempel bersama pembelinya.",
     credits: {
       reporter: "Rahma Ranjani",
-      editor: "Regita Nur Agustina",
-      visual: "Nabila Rahayu",
+      editor: "Adzka Ghaziyah",
+      visual: "Refin Saeful Hakim",
     },
-    tags: ["Culture", "Kuliner", "Nostalgia", "Keseharian"],
+    tags: ["Lifestyle", "Kuliner", "Nostalgia", "Keseharian"],
     blocks: [
       {
         type: "paragraph",
@@ -645,7 +645,7 @@ export const ARTICLES: Article[] = [
         type: "quote",
         content:
           "Makanan viral mengajak kita datang demi penasaran; warung langganan mengajak kita pulang demi merasa dikenali.",
-        attribution: "Rahma Ranjani, Rubrik Culture KOMEDIA",
+        attribution: "Rahma Ranjani, Rubrik Lifestyle KOMEDIA",
       },
       {
         type: "paragraph",
@@ -672,7 +672,7 @@ export const ARTICLES: Article[] = [
       "Bukan Cuma Foto Kampanye: Anak Muda yang Bangun Pagi Demi Membersihkan Parit dan Sungai Kampung",
     excerpt:
       "Bermodal sarung tangan karet, karung bekas, dan sarapan bubur ayam bareng, gerakan kecil akhir pekan ini pelan-pelan mengubah cara warga memandang aliran air di belakang rumah.",
-    category: "environment-public-space",
+    category: "environment-public-spaces",
     date: "15 Des 2026",
     publishedAt: "2026-12-15T15:40:00+08:00",
     readTime: "5 menit baca",
@@ -682,11 +682,11 @@ export const ARTICLES: Article[] = [
     imageCaption:
       "Perubahan budaya membuang sampah kerap dimulai bukan dari baliho raksasa, melainkan dari rasa malu ketika melihat orang lain ikut memungutnya.",
     credits: {
-      reporter: "Gestri Maharani Nurapiati",
-      editor: "Raven Sashqia Salzabila",
-      visual: "Adela Sintia Rahmayanti",
+      reporter: "Muhammad Radi",
+      editor: "Adela Sintia Rahmayanti",
+      visual: "Regita Nur Agustina",
     },
-    tags: ["Environment", "Gerakan Warga", "Sungai", "Gotong Royong"],
+    tags: ["Environment & Public Spaces", "Gerakan Warga", "Sungai", "Gotong Royong"],
     blocks: [
       {
         type: "paragraph",

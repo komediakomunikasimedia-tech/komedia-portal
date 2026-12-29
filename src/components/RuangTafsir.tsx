@@ -168,12 +168,12 @@ export function RuangTafsir({
   return (
     <section
       id="ruang-tafsir"
-      className="mt-12 scroll-mt-28 overflow-hidden rounded-sm border border-slate-200 border-t-4 border-t-[#5338F5] bg-white dark:border-white/10 dark:border-t-[#F7C325] dark:bg-[#150E32]"
+      className="mt-12 scroll-mt-28 overflow-hidden rounded-sm border border-slate-200 border-t-4 border-t-[#F9B825] bg-white dark:border-white/10 dark:border-t-[#F9B825] dark:bg-[#161333]"
       aria-labelledby="ruang-tafsir-heading"
     >
       {/* Editorial Prompt Header */}
-      <div className="bg-[#19113B] px-6 py-6 text-white sm:px-8">
-        <div className="inline-flex items-center gap-2 border-l-2 border-[#F7C325] pl-2.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#F7C325]">
+      <div className="bg-[#1C193F] px-6 py-6 text-white sm:px-8">
+        <div className="inline-flex items-center gap-2 border-l-2 border-[#F9B825] pl-2.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#F9B825]">
           Ruang Tafsir &middot; Diskusi Terbuka
         </div>
 
@@ -206,7 +206,7 @@ export function RuangTafsir({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Contoh: Dita Putri"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#19113B] placeholder:text-slate-400 transition focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F7C325]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F9B825]"
               />
             </div>
 
@@ -223,7 +223,7 @@ export function RuangTafsir({
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 placeholder="Contoh: Mahasiswa Komunikasi"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#19113B] placeholder:text-slate-400 transition focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F7C325]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F9B825]"
               />
             </div>
           </div>
@@ -241,12 +241,12 @@ export function RuangTafsir({
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Tulis tafsir, pengalaman, atau sanggahanmu dengan santun dan argumentatif..."
-              className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm leading-relaxed text-[#19113B] placeholder:text-slate-400 transition focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F7C325]"
+              className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm leading-relaxed text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F9B825]"
             />
           </div>
 
           {error && (
-            <p className="text-xs font-semibold text-[#E53E3E]">{error}</p>
+            <p className="text-xs font-semibold text-[#B45309] dark:text-[#FBBF24]">{error}</p>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -259,7 +259,7 @@ export function RuangTafsir({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="tactile-btn group inline-flex items-center gap-2 rounded-[2px] bg-[#19113B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#5338F5] disabled:opacity-60 dark:bg-[#F7C325] dark:text-[#19113B] dark:hover:bg-white"
+              className="tactile-btn group inline-flex items-center gap-2 rounded-[2px] bg-[#1C193F] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#F9B825] hover:bg-[#F9B825] hover:text-[#1C193F] disabled:opacity-60 dark:bg-[#F9B825] dark:text-[#1C193F] dark:hover:bg-white"
             >
               <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               {isSubmitting ? "Mengirim..." : "Kirim Tanggapan"}
@@ -267,7 +267,7 @@ export function RuangTafsir({
           </div>
 
           {submitted && (
-            <div className="flex items-center gap-2 rounded-sm border border-[#0D9488]/30 bg-[#0D9488]/10 px-4 py-2.5 text-xs font-semibold text-[#0D9488] dark:text-[#3ee0d0]">
+            <div className="flex items-center gap-2 rounded-sm border border-[#0F766E]/30 bg-[#0F766E]/10 px-4 py-2.5 text-xs font-semibold text-[#0F766E] dark:text-[#5EEAD4]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               Terima kasih! Tanggapanmu sudah ditambahkan ke Ruang Tafsir.
             </div>
@@ -277,15 +277,15 @@ export function RuangTafsir({
         {/* Comments List with Hairline Dividers */}
         <div className="mt-8 border-t-2 border-slate-200 pt-5 dark:border-white/15">
           <div className="mb-2 flex items-center gap-2">
-            <MessageSquareText className="h-4 w-4 text-[#5338F5] dark:text-[#F7C325]" />
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:text-white">
+            <MessageSquareText className="h-4 w-4 text-[#F9B825]" />
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:text-white">
               Tanggapan Pembaca ({comments.length})
             </h3>
           </div>
 
           {comments.length === 0 ? (
             <div className="mt-3 border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center dark:border-white/15 dark:bg-white/5">
-              <p className="text-sm font-semibold text-[#19113B] dark:text-white/80">
+              <p className="text-sm font-semibold text-[#1C193F] dark:text-white/80">
                 Belum ada tanggapan di artikel ini.
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-white/55">
@@ -297,13 +297,13 @@ export function RuangTafsir({
               {comments.map((comment) => (
                 <div key={comment.id} className="py-4">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#19113B] text-xs font-extrabold text-[#F7C325] dark:bg-[#5338F5] dark:text-white">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#1C193F] text-xs font-extrabold text-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]">
                       {getInitials(comment.name)}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-extrabold text-[#19113B] dark:text-white">
+                          <span className="text-sm font-extrabold text-[#1C193F] dark:text-white">
                             {comment.name}
                           </span>
                           {comment.role && (

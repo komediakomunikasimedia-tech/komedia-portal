@@ -3,7 +3,7 @@ import {
   type Article,
   type ArticleBlock,
 } from "@/data/articles";
-import { getCategoryMeta } from "@/lib/categories";
+import { getCategoryMeta, normalizeCategorySlug } from "@/lib/categories";
 import { createServerSupabaseClient } from "./supabase/server";
 import type { DbArticleRow } from "./supabase/types";
 
@@ -64,12 +64,13 @@ function normalizeYoutubeEmbed(url: string | null): string | undefined {
 }
 
 function mapDbArticle(row: DbArticleRow): Article {
+  const category = normalizeCategorySlug(row.category);
   return {
     id: row.id,
     slug: row.slug,
     title: row.title,
     excerpt: row.summary,
-    category: row.category,
+    category,
     date: formatDateID(row.created_at),
     publishedAt: row.created_at,
     readTime: estimateReadTime(row.content),
@@ -88,7 +89,7 @@ function mapDbArticle(row: DbArticleRow): Article {
       editor: row.editor,
       visual: row.visual_credit,
     },
-    tags: [getCategoryMeta(row.category).name],
+    tags: [getCategoryMeta(category).name],
     blocks: parseContentToBlocks(row.content),
     ruangTafsir: {
       question:

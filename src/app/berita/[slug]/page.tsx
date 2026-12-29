@@ -69,15 +69,15 @@ export default async function ArticlePage({
   );
 
   return (
-    <div className="bg-[#FDFBF7] transition-colors dark:bg-[#0C0720]">
+    <div className="bg-[#FDFBF7] transition-colors dark:bg-[#0E0C22]">
       <ReadingProgress />
 
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         {/* Top Breadcrumb */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#19113B]/10 pb-3 dark:border-white/10">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#1C193F]/10 pb-3 dark:border-white/10">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#19113B] transition hover:text-[#5338F5] dark:text-white dark:hover:text-[#F7C325]"
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#1C193F] transition hover:text-[#B45309] dark:text-white dark:hover:text-[#F9B825]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Kembali ke Beranda
@@ -90,8 +90,7 @@ export default async function ArticlePage({
             <span>/</span>
             <Link
               href={`/?kategori=${cat.slug}#berita-terbaru`}
-              className="font-bold hover:underline"
-              style={{ color: cat.hex }}
+              className={`font-bold hover:underline ${cat.textClass}`}
             >
               {cat.name}
             </Link>
@@ -111,11 +110,11 @@ export default async function ArticlePage({
               </Link>
               <span className="text-slate-300 dark:text-white/25">&middot;</span>
               <span className="font-serif text-xs italic text-slate-500 dark:text-white/60">
-                {SITE_TAGLINES.primary}
+                {SITE_TAGLINES.secondary}
               </span>
             </div>
 
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-[1.16] tracking-[-0.02em] text-[#19113B] dark:text-white sm:text-4xl lg:text-[46px]">
+            <h1 className="mt-5 font-serif text-3xl font-bold leading-[1.16] tracking-[-0.02em] text-[#1C193F] dark:text-white sm:text-4xl lg:text-[46px]">
               {article.title}
             </h1>
 
@@ -126,12 +125,12 @@ export default async function ArticlePage({
             {/* Date & Read Time Meta */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-500 dark:text-white/60">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-[#5338F5] dark:text-[#F7C325]" />
+                <Calendar className="h-3.5 w-3.5 text-[#1C193F] dark:text-[#F9B825]" />
                 {article.date}
               </span>
               <span className="text-slate-300 dark:text-white/25">|</span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#E53E3E]" />
+                <Clock className="h-3.5 w-3.5 text-[#F9B825]" />
                 {article.readTime}
               </span>
             </div>
@@ -139,44 +138,44 @@ export default async function ArticlePage({
 
           {/* Credits Strip */}
           <div className="mx-auto mt-8 max-w-3xl">
-            <div className="grid gap-4 rounded-sm border border-[#19113B]/10 bg-white/90 p-4 shadow-xs dark:border-white/10 dark:bg-[#150E32] sm:grid-cols-3">
+            <div className="grid gap-4 rounded-sm border border-[#1C193F]/10 bg-white/90 p-4 shadow-xs dark:border-white/10 dark:bg-[#161333] sm:grid-cols-3">
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#E53E3E]/12 text-[#E53E3E]">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#1C193F]/10 text-[#1C193F] dark:bg-[#F9B825]/15 dark:text-[#F9B825]">
                   <PenTool className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">
                     Penulis / Reporter
                   </p>
-                  <p className="text-[13px] font-extrabold leading-snug text-[#19113B] dark:text-white">
+                  <p className="text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
                     {article.credits.reporter}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 sm:border-l sm:border-[#19113B]/10 sm:pl-4 dark:sm:border-white/10">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#5338F5]/12 text-[#5338F5] dark:text-[#9c8cff]">
+              <div className="flex items-center gap-3 sm:border-l sm:border-[#1C193F]/10 sm:pl-4 dark:sm:border-white/10">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#F9B825]/25 text-[#1C193F] dark:bg-[#F9B825]/20 dark:text-[#F9B825]">
                   <UserCheck className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">
                     Penyunting / Editor
                   </p>
-                  <p className="text-[13px] font-extrabold leading-snug text-[#19113B] dark:text-white">
+                  <p className="text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
                     {article.credits.editor}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 sm:border-l sm:border-[#19113B]/10 sm:pl-4 dark:sm:border-white/10">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#0D9488]/12 text-[#0D9488] dark:text-[#3ee0d0]">
+              <div className="flex items-center gap-3 sm:border-l sm:border-[#1C193F]/10 sm:pl-4 dark:sm:border-white/10">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#0F766E]/12 text-[#0F766E] dark:text-[#5EEAD4]">
                   <Camera className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">
                     Foto / Visual
                   </p>
-                  <p className="text-[13px] font-extrabold leading-snug text-[#19113B] dark:text-white">
+                  <p className="text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
                     {article.credits.visual}
                   </p>
                 </div>
@@ -187,7 +186,7 @@ export default async function ArticlePage({
               <ShareBar title={article.title} />
               <a
                 href="#ruang-tafsir"
-                className="tactile-btn inline-flex items-center gap-1.5 rounded-[2px] border border-[#19113B] bg-[#19113B] px-3.5 py-1.5 text-xs font-bold text-[#F7C325] hover:border-[#5338F5] hover:bg-[#5338F5] hover:text-white"
+                className="tactile-btn inline-flex items-center gap-1.5 rounded-[2px] border border-[#1C193F] bg-[#1C193F] px-3.5 py-1.5 text-xs font-bold text-[#F9B825] hover:border-[#F9B825] hover:bg-[#F9B825] hover:text-[#1C193F]"
               >
                 <MessageSquareText className="h-3.5 w-3.5" />
                 Ke Ruang Tafsir
@@ -204,7 +203,7 @@ export default async function ArticlePage({
                 className="aspect-[16/9] w-full object-cover"
               />
             </div>
-            <figcaption className="mt-3 border-b border-[#19113B]/10 pb-3 text-center font-serif text-[13px] italic leading-relaxed text-slate-600 dark:border-white/10 dark:text-white/60">
+            <figcaption className="mt-3 border-b border-[#1C193F]/10 pb-3 text-center font-serif text-[13px] italic leading-relaxed text-slate-600 dark:border-white/10 dark:text-white/60">
               {article.imageCaption}{" "}
               <span className="font-sans text-[11px] font-bold not-italic text-slate-500 dark:text-white/50">
                 — Visual: {article.credits.visual} / KOMEDIA
@@ -235,7 +234,7 @@ export default async function ArticlePage({
                   return (
                     <h2
                       key={index}
-                      className="text-[#19113B] dark:text-[#F7C325]"
+                      className="text-[#1C193F] dark:text-[#F9B825]"
                     >
                       {block.content}
                     </h2>
@@ -247,19 +246,19 @@ export default async function ArticlePage({
                     <aside
                       key={index}
                       aria-label="Kutipan Sorotan"
-                      className="article-pullquote bg-[#F7C325]/8 dark:bg-[#F7C325]/6"
+                      className="article-pullquote bg-[#F9B825]/10 dark:bg-[#F9B825]/8"
                     >
                       <span
-                        className="mx-auto mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#19113B] text-[#F7C325] dark:bg-[#F7C325] dark:text-[#19113B]"
+                        className="mx-auto mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1C193F] text-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
                         aria-hidden="true"
                       >
                         <Quote className="h-4 w-4 fill-current" />
                       </span>
-                      <p className="text-[#19113B] dark:text-white">
+                      <p className="text-[#1C193F] dark:text-white">
                         &ldquo;{block.content}&rdquo;
                       </p>
                       {block.attribution && (
-                        <footer className="font-sans text-[11px] font-extrabold uppercase not-italic tracking-[0.12em] text-[#5338F5] dark:text-[#F7C325]">
+                        <footer className="font-sans text-[11px] font-extrabold uppercase not-italic tracking-[0.12em] text-[#9A6B00] dark:text-[#F9B825]">
                           — {block.attribution}
                         </footer>
                       )}
@@ -281,12 +280,12 @@ export default async function ArticlePage({
                   return (
                     <div
                       key={index}
-                      className="my-10 rounded-sm border border-[#19113B]/10 border-l-4 border-l-[#F7C325] bg-white p-6 shadow-xs dark:border-white/10 dark:border-l-[#F7C325] dark:bg-[#150E32]"
+                      className="my-10 rounded-sm border border-[#1C193F]/10 border-l-4 border-l-[#F9B825] bg-white p-6 shadow-xs dark:border-white/10 dark:border-l-[#F9B825] dark:bg-[#161333]"
                     >
-                      <p className="!mb-1.5 font-sans text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9c7600] dark:text-[#F7C325]">
+                      <p className="!mb-1.5 font-sans text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
                         Catatan Penutup Redaksi
                       </p>
-                      <p className="!mb-0 font-serif text-[16px] font-medium italic leading-relaxed text-[#19113B] dark:text-white">
+                      <p className="!mb-0 font-serif text-[16px] font-medium italic leading-relaxed text-[#1C193F] dark:text-white">
                         {block.content}
                       </p>
                     </div>
@@ -298,7 +297,7 @@ export default async function ArticlePage({
 
               {/* End-of-Story Flourish */}
               <div
-                className="my-10 flex items-center justify-center gap-3 text-[#19113B]/40 dark:text-[#F7C325]/50"
+                className="my-10 flex items-center justify-center gap-3 text-[#1C193F]/40 dark:text-[#F9B825]/50"
                 aria-hidden="true"
               >
                 <span className="h-px w-12 bg-current" />
@@ -310,16 +309,16 @@ export default async function ArticlePage({
 
               {/* Optional YouTube Embed */}
               {article.youtubeUrl && (
-                <div className="my-10 rounded-sm border border-[#19113B]/10 bg-white p-4 font-sans dark:border-white/10 dark:bg-[#150E32]">
+                <div className="my-10 rounded-sm border border-[#1C193F]/10 bg-white p-4 font-sans dark:border-white/10 dark:bg-[#161333]">
                   <div className="mb-3 flex items-center gap-2.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-[#E53E3E] text-white">
-                      <Play className="ml-0.5 h-3.5 w-3.5 fill-white" />
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-[#F9B825] text-[#1C193F]">
+                      <Play className="ml-0.5 h-3.5 w-3.5 fill-[#1C193F]" />
                     </span>
                     <div>
-                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#E53E3E]">
+                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-[#F9B825]">
                         Liputan Video Pendukung
                       </p>
-                      <p className="text-sm font-bold text-[#19113B] dark:text-white">
+                      <p className="text-sm font-bold text-[#1C193F] dark:text-white">
                         {article.youtubeTitle ?? "Tonton Video Terkait"}
                       </p>
                     </div>
@@ -337,7 +336,7 @@ export default async function ArticlePage({
               )}
 
               {/* Tags */}
-              <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-[#19113B]/10 pt-5 font-sans dark:border-white/10">
+              <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-[#1C193F]/10 pt-5 font-sans dark:border-white/10">
                 <span className="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-white/55">
                   Topik:
                 </span>
@@ -345,7 +344,7 @@ export default async function ArticlePage({
                   <Link
                     key={tag}
                     href={`/?q=${encodeURIComponent(tag)}#berita-terbaru`}
-                    className="rounded-sm border border-[#19113B]/15 bg-white px-2.5 py-1 text-xs font-semibold text-[#19113B] transition hover:border-[#19113B] hover:bg-[#19113B] hover:text-white dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:hover:border-[#F7C325] dark:hover:text-[#F7C325]"
+                    className="rounded-sm border border-[#1C193F]/15 bg-white px-2.5 py-1 text-xs font-semibold text-[#1C193F] transition hover:border-[#F9B825] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:hover:border-[#F9B825] dark:hover:text-[#F9B825]"
                   >
                     #{tag}
                   </Link>
@@ -369,13 +368,13 @@ export default async function ArticlePage({
         {/* Related Articles */}
         <section className="mt-16">
           <div className="editorial-double-rule mb-6 flex items-center justify-between py-2.5">
-            <h2 className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#19113B] dark:text-[#F7C325]">
-              <span className="h-3 w-[3px] bg-[#0D9488]" />
+            <h2 className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:text-[#F9B825]">
+              <span className="h-3 w-[3px] bg-[#F9B825]" />
               Cerita Lainnya
             </h2>
             <Link
               href="/#berita-terbaru"
-              className="tactile-btn text-xs font-bold text-[#5338F5] hover:underline dark:text-[#F7C325]"
+              className="tactile-btn text-xs font-bold text-[#1C193F] hover:underline dark:text-[#F9B825]"
             >
               Semua Tulisan →
             </Link>
@@ -388,7 +387,7 @@ export default async function ArticlePage({
                 <Link
                   key={item.slug}
                   href={`/berita/${item.slug}`}
-                  className="group flex flex-col border-b border-[#19113B]/15 pb-4 transition dark:border-white/10"
+                  className="group flex flex-col border-b border-[#1C193F]/15 pb-4 transition dark:border-white/10"
                 >
                   <div className="editorial-photo-frame aspect-[16/10] w-full">
                     <img
@@ -399,17 +398,16 @@ export default async function ArticlePage({
                   </div>
                   <div className="mt-3.5">
                     <span
-                      className="text-[10px] font-extrabold uppercase tracking-[0.12em]"
-                      style={{ color: relCat.hex }}
+                      className={`text-[10px] font-extrabold uppercase tracking-[0.12em] ${relCat.textClass}`}
                     >
                       {relCat.name}
                     </span>
-                    <h3 className="mt-1.5 line-clamp-2 font-serif text-[16.5px] font-bold leading-snug text-[#19113B] transition-colors group-hover:text-[#5338F5] dark:text-white dark:group-hover:text-[#F7C325]">
+                    <h3 className="mt-1.5 line-clamp-2 font-serif text-[16.5px] font-bold leading-snug text-[#1C193F] transition-colors group-hover:text-[#B45309] dark:text-white dark:group-hover:text-[#F9B825]">
                       <span className="editorial-headline-link editorial-headline-link-sm">
                         {item.title}
                       </span>
                     </h3>
-                    <p className="mt-2 text-[11px] font-medium text-[#19113B]/55 dark:text-white/55">
+                    <p className="mt-2 text-[11px] font-medium text-[#1C193F]/55 dark:text-white/55">
                       {item.date} &middot; {item.credits.reporter}
                     </p>
                   </div>

@@ -1,7 +1,7 @@
 export type CategorySlug =
-  | "society"
-  | "culture"
-  | "environment-public-space"
+  | "society-culture"
+  | "environment-public-spaces"
+  | "lifestyle"
   | "human-interest";
 
 export interface CategoryMeta {
@@ -19,68 +19,91 @@ export interface CategoryMeta {
 
 export const CATEGORIES: CategoryMeta[] = [
   {
-    slug: "society",
-    name: "Society",
-    shortName: "Society",
+    slug: "society-culture",
+    name: "Society & Culture",
+    shortName: "Society & Culture",
     description:
-      "Cerita di balik dinamika sosial, kebiasaan urban, isu keseharian, dan keresahan generasi masa kini yang diceritakan secara hangat dan tajam.",
-    hex: "#E53E3E",
-    badgeClass: "bg-[#E53E3E] text-white",
-    dotClass: "bg-[#E53E3E]",
-    borderClass: "border-[#E53E3E]",
-    textClass: "text-[#E53E3E] dark:text-[#ff7878]",
-    softBgClass: "bg-[#E53E3E]/10 dark:bg-[#E53E3E]/20",
+      "Cerita di balik dinamika sosial, budaya pop, tradisi lokal, tren digital, dan keresahan generasi masa kini yang digali dari sudut pandang segar.",
+    hex: "#1C193F",
+    badgeClass:
+      "bg-[#1C193F] text-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]",
+    dotClass: "bg-[#1C193F] dark:bg-[#F9B825]",
+    borderClass: "border-[#1C193F] dark:border-[#F9B825]",
+    textClass: "text-[#1C193F] dark:text-[#F9B825]",
+    softBgClass: "bg-[#1C193F]/10 dark:bg-[#F9B825]/15",
   },
   {
-    slug: "culture",
-    name: "Culture",
-    shortName: "Culture",
-    description:
-      "Menyelami budaya pop, tradisi lokal, tren digital, musik, film, hingga gaya hidup dari sudut pandang yang segar dan menghibur.",
-    hex: "#5338F5",
-    badgeClass: "bg-[#5338F5] text-white",
-    dotClass: "bg-[#5338F5]",
-    borderClass: "border-[#5338F5]",
-    textClass: "text-[#5338F5] dark:text-[#9c8cff]",
-    softBgClass: "bg-[#5338F5]/10 dark:bg-[#5338F5]/20",
-  },
-  {
-    slug: "environment-public-space",
-    name: "Environment & Public Space",
+    slug: "environment-public-spaces",
+    name: "Environment & Public Spaces",
     shortName: "Environment",
     description:
       "Menyoroti ruang publik, transportasi kota, taman, iklim, dan cara warga merawat lingkungan tempat kita hidup bersama.",
-    hex: "#0D9488",
-    badgeClass: "bg-[#0D9488] text-white",
-    dotClass: "bg-[#0D9488]",
-    borderClass: "border-[#0D9488]",
-    textClass: "text-[#0D9488] dark:text-[#3ee0d0]",
-    softBgClass: "bg-[#0D9488]/10 dark:bg-[#0D9488]/20",
+    hex: "#0F766E",
+    badgeClass: "bg-[#0F766E] text-white",
+    dotClass: "bg-[#0F766E]",
+    borderClass: "border-[#0F766E]",
+    textClass: "text-[#0F766E] dark:text-[#5EEAD4]",
+    softBgClass: "bg-[#0F766E]/10 dark:bg-[#0F766E]/20",
+  },
+  {
+    slug: "lifestyle",
+    name: "Lifestyle",
+    shortName: "Lifestyle",
+    description:
+      "Menyelami gaya hidup urban, ritual keseharian, kuliner, hobi, literasi, dan cara kita merawat keseimbangan hidup di tengah ritme yang cepat.",
+    hex: "#F9B825",
+    badgeClass: "bg-[#F9B825] text-[#1C193F]",
+    dotClass: "bg-[#F9B825]",
+    borderClass: "border-[#F9B825]",
+    textClass: "text-[#9A6B00] dark:text-[#F9B825]",
+    softBgClass: "bg-[#F9B825]/20 dark:bg-[#F9B825]/15",
   },
   {
     slug: "human-interest",
     name: "Human Interest",
     shortName: "Human Interest",
     description:
-      "Potret manusia, kisah personal, dan sudut-sudut kehidupan yang luput dari headline utama namun dekat dengan hati kita.",
-    hex: "#F7C325",
-    badgeClass: "bg-[#F7C325] text-[#19113B]",
-    dotClass: "bg-[#F7C325]",
-    borderClass: "border-[#F7C325]",
-    textClass: "text-[#9c7600] dark:text-[#F7C325]",
-    softBgClass: "bg-[#F7C325]/20 dark:bg-[#F7C325]/15",
+      "Potret manusia, kisah personal, dan sudut-sudut kehidupan yang luput dari permukaan namun dekat dengan hati dan realitas kita.",
+    hex: "#B45309",
+    badgeClass: "bg-[#B45309] text-white",
+    dotClass: "bg-[#B45309]",
+    borderClass: "border-[#B45309]",
+    textClass: "text-[#B45309] dark:text-[#FBBF24]",
+    softBgClass: "bg-[#B45309]/10 dark:bg-[#B45309]/20",
   },
 ];
 
 export const SITE_TAGLINES = {
-  primary: "Stories Behind Headline",
-  secondary: "Fresh Perspectives",
-  combined: "Stories Behind Headline · Fresh Perspectives",
-  niche: "Sociocultural Issues",
+  primary: "Kita Menyajikan, Audiens Menafsirkan",
+  secondary: "Stories Beyond the Surface",
+  combined: "Kita Menyajikan, Audiens Menafsirkan · Stories Beyond the Surface",
+  philosophy:
+    "Tidak sekadar melihat apa yang tampak, tetapi menggali cerita dan perspektif yang ada di baliknya.",
+  niche: "Komunikasi Media · Feature Journalism",
+  brandFull: "KOMEDIA (Komunikasi Media)",
 };
 
-export function getCategoryMeta(slug: CategorySlug): CategoryMeta {
-  return CATEGORIES.find((c) => c.slug === slug) ?? CATEGORIES[0];
+export function normalizeCategorySlug(slug: string): CategorySlug {
+  switch (slug) {
+    case "society-culture":
+    case "society":
+    case "culture":
+      return "society-culture";
+    case "environment-public-spaces":
+    case "environment-public-space":
+      return "environment-public-spaces";
+    case "lifestyle":
+      return "lifestyle";
+    case "human-interest":
+      return "human-interest";
+    default:
+      return "society-culture";
+  }
+}
+
+export function getCategoryMeta(slug: CategorySlug | string): CategoryMeta {
+  const normalized = normalizeCategorySlug(slug);
+  return CATEGORIES.find((c) => c.slug === normalized) ?? CATEGORIES[0];
 }
 
 export interface SocialLink {
@@ -97,13 +120,13 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: "Instagram",
     handle: "@komedia.id",
     url: "https://instagram.com",
-    hoverClass: "hover:bg-[#E1306C] hover:border-[#E1306C] hover:text-white",
+    hoverClass: "hover:bg-[#F9B825] hover:border-[#F9B825] hover:text-[#1C193F]",
   },
   {
     id: "tiktok",
     label: "TikTok",
     handle: "@komedia.media",
     url: "https://tiktok.com",
-    hoverClass: "hover:bg-[#0D9488] hover:border-[#0D9488] hover:text-white",
+    hoverClass: "hover:bg-[#F9B825] hover:border-[#F9B825] hover:text-[#1C193F]",
   },
 ];

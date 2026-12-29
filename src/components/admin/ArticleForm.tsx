@@ -12,7 +12,11 @@ import {
   Save,
   Trash2,
 } from "lucide-react";
-import { CATEGORIES, type CategorySlug } from "@/lib/categories";
+import {
+  CATEGORIES,
+  normalizeCategorySlug,
+  type CategorySlug,
+} from "@/lib/categories";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type { ArticleStatus, DbArticleRow } from "@/lib/supabase/types";
 
@@ -58,7 +62,9 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
     mode === "edit"
   );
   const [category, setCategory] = useState<CategorySlug>(
-    initialData?.category ?? "society"
+    initialData?.category
+      ? normalizeCategorySlug(initialData.category)
+      : "society-culture"
   );
   const [summary, setSummary] = useState(initialData?.summary ?? "");
   const [imageUrl, setImageUrl] = useState(initialData?.image_url ?? "");
@@ -239,16 +245,16 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Header Row */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#19113B] pb-4 dark:border-[#F7C325]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#1C193F] pb-4 dark:border-[#F9B825]">
         <div>
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-[#19113B] dark:text-white/60 dark:hover:text-[#F7C325]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-[#1C193F] dark:text-white/60 dark:hover:text-[#F9B825]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Kembali ke Daftar Berita
           </Link>
-          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#19113B] dark:text-white">
+          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#1C193F] dark:text-white">
             {mode === "create" ? "Tambah Berita Baru" : "Edit Berita"}
           </h1>
         </div>
@@ -256,7 +262,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
         <button
           type="submit"
           disabled={saving || uploading}
-          className="inline-flex items-center gap-2 rounded-sm bg-[#19113B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#5338F5] disabled:opacity-60 dark:bg-[#F7C325] dark:text-[#19113B] dark:hover:bg-white"
+          className="inline-flex items-center gap-2 rounded-sm bg-[#1C193F] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#F9B825] transition hover:bg-[#F9B825] hover:text-[#1C193F] disabled:opacity-60 dark:bg-[#F9B825] dark:text-[#1C193F] dark:hover:bg-white"
         >
           {saving ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -280,8 +286,8 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Main Editorial Column (8 cols) */}
         <div className="space-y-5 lg:col-span-8">
-          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] sm:p-6 space-y-4">
-            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#161333] sm:p-6 space-y-4">
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-white/10 dark:text-[#F9B825]">
               Konten Utama
             </h2>
 
@@ -300,7 +306,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="Contoh: Jebakan Algoritma FYP di Kalangan Mahasiswa"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#19113B] placeholder:font-normal placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#1C193F] placeholder:font-normal placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
               />
             </div>
 
@@ -315,7 +321,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                   (otomatis terisi dari judul)
                 </span>
               </label>
-              <div className="flex items-center rounded-sm border border-slate-300 bg-slate-50 dark:border-white/20 dark:bg-[#1F1647]">
+              <div className="flex items-center rounded-sm border border-slate-300 bg-slate-50 dark:border-white/20 dark:bg-[#24204F]">
                 <span className="border-r border-slate-300 px-3 py-2.5 text-xs font-mono text-slate-500 dark:border-white/15 dark:text-white/50">
                   /berita/
                 </span>
@@ -330,7 +336,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                   }}
                   onBlur={() => setSlug(slugify(slug))}
                   placeholder="judul-berita-anda"
-                  className="w-full bg-transparent px-3 py-2.5 text-xs font-mono text-[#19113B] focus:outline-none dark:text-white"
+                  className="w-full bg-transparent px-3 py-2.5 text-xs font-mono text-[#1C193F] focus:outline-none dark:text-white"
                 />
               </div>
             </div>
@@ -350,7 +356,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
                 placeholder="1–2 kalimat inti berita yang tampil di kartu beranda dan preview..."
-                className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+                className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
               />
             </div>
 
@@ -380,14 +386,14 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Tulis isi artikel lengkap di sini..."
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
               />
             </div>
           </div>
 
           {/* Pertanyaan Pemantik Ruang Tafsir */}
-          <div className="rounded-sm border border-slate-200 border-l-4 border-l-[#5338F5] bg-white p-5 dark:border-white/10 dark:border-l-[#F7C325] dark:bg-[#150E32] sm:p-6">
-            <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5338F5] dark:text-[#F7C325]">
+          <div className="rounded-sm border border-slate-200 border-l-4 border-l-[#F9B825] bg-white p-5 dark:border-white/10 dark:border-l-[#F9B825] dark:bg-[#161333] sm:p-6">
+            <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
               Pertanyaan Pemantik Ruang Tafsir
             </h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-white/60">
@@ -400,7 +406,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
               value={discussionPrompt}
               onChange={(e) => setDiscussionPrompt(e.target.value)}
               placeholder="Contoh: Menurutmu, apakah algoritma media sosial membantu atau justru membatasi wawasan kita?"
-              className="mt-3 w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#19113B] placeholder:text-slate-400 focus:border-[#5338F5] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+              className="mt-3 w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
             />
           </div>
         </div>
@@ -408,9 +414,9 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
         {/* Right Metadata & Media Column (4 cols) */}
         <div className="space-y-5 lg:col-span-4">
           {/* Publikasi */}
-          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] space-y-4">
-            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
-              Publikasi &amp; Kategori
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#161333] space-y-4">
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-white/10 dark:text-[#F9B825]">
+              Publikasi &amp; Rubrik
             </h2>
 
             <div>
@@ -418,13 +424,13 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 htmlFor="field-category"
                 className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
               >
-                Kategori *
+                Rubrik *
               </label>
               <select
                 id="field-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as CategorySlug)}
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat.slug} value={cat.slug}>
@@ -445,22 +451,22 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 id="field-status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ArticleStatus)}
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white dark:focus:border-[#F7C325]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
               >
                 <option value="draft">Draft (Belum Tayang)</option>
                 <option value="published">Published (Tayang Publik)</option>
               </select>
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2.5 rounded-sm border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-[#1F1647]">
+            <label className="flex cursor-pointer items-center gap-2.5 rounded-sm border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-[#24204F]">
               <input
                 type="checkbox"
                 checked={isHeadline}
                 onChange={(e) => setIsHeadline(e.target.checked)}
-                className="h-4 w-4 accent-[#19113B] dark:accent-[#F7C325]"
+                className="h-4 w-4 accent-[#1C193F] dark:accent-[#F9B825]"
               />
               <div>
-                <p className="text-xs font-extrabold text-[#19113B] dark:text-white">
+                <p className="text-xs font-extrabold text-[#1C193F] dark:text-white">
                   Jadikan Headline Utama
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-white/55">
@@ -471,8 +477,8 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
           </div>
 
           {/* Upload Foto Thumbnail */}
-          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] space-y-3">
-            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#161333] space-y-3">
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-white/10 dark:text-[#F9B825]">
               Foto Thumbnail
             </h2>
 
@@ -497,13 +503,13 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 </button>
               </div>
             ) : (
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-slate-300 bg-slate-50 px-4 py-7 text-center transition hover:border-[#5338F5] dark:border-white/20 dark:bg-[#1F1647]">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-slate-300 bg-slate-50 px-4 py-7 text-center transition hover:border-[#F9B825] dark:border-white/20 dark:bg-[#24204F]">
                 {uploading ? (
-                  <Loader2 className="h-6 w-6 animate-spin text-[#5338F5] dark:text-[#F7C325]" />
+                  <Loader2 className="h-6 w-6 animate-spin text-[#1C193F] dark:text-[#F9B825]" />
                 ) : (
-                  <ImagePlus className="h-6 w-6 text-[#5338F5] dark:text-[#F7C325]" />
+                  <ImagePlus className="h-6 w-6 text-[#1C193F] dark:text-[#F9B825]" />
                 )}
-                <span className="mt-2 text-xs font-bold text-[#19113B] dark:text-white">
+                <span className="mt-2 text-xs font-bold text-[#1C193F] dark:text-white">
                   {uploading
                     ? "Mengupload ke media-portal..."
                     : "Pilih Foto Thumbnail"}
@@ -522,7 +528,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
             )}
 
             {uploadSuccess && (
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0D9488] dark:text-[#3ee0d0]">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0F766E] dark:text-[#5EEAD4]">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                 {uploadSuccess}
               </p>
@@ -541,15 +547,15 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="https://..."
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
               />
             </div>
           </div>
 
           {/* Link Video YouTube */}
-          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] space-y-3">
-            <h2 className="flex items-center gap-1.5 border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
-              <Play className="h-3.5 w-3.5 fill-[#E53E3E] text-[#E53E3E]" />
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#161333] space-y-3">
+            <h2 className="flex items-center gap-1.5 border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-white/10 dark:text-[#F9B825]">
+              <Play className="h-3.5 w-3.5 fill-[#F9B825] text-[#F9B825]" />
               Video YouTube (Opsional)
             </h2>
             <input
@@ -558,7 +564,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] placeholder:text-slate-400 focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+              className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
             />
             {embedPreview && (
               <div className="aspect-video overflow-hidden rounded-sm bg-black">
@@ -573,8 +579,8 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
           </div>
 
           {/* Kredit Redaksi */}
-          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#150E32] space-y-3">
-            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#19113B] dark:border-white/10 dark:text-[#F7C325]">
+          <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#161333] space-y-3">
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-white/10 dark:text-[#F9B825]">
               Kredit Redaksi
             </h2>
 
@@ -592,7 +598,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={reporter}
                 onChange={(e) => setReporter(e.target.value)}
                 placeholder="Contoh: Muhammad Radi"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
               />
             </div>
 
@@ -609,8 +615,8 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 required
                 value={editor}
                 onChange={(e) => setEditor(e.target.value)}
-                placeholder="Contoh: Claudia Cynthia Bella"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+                placeholder="Contoh: Adzka Ghaziyah"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
               />
             </div>
 
@@ -627,8 +633,8 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 required
                 value={visualCredit}
                 onChange={(e) => setVisualCredit(e.target.value)}
-                placeholder="Contoh: Adzka Ghaziyah"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#19113B] focus:border-[#19113B] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#1F1647] dark:text-white"
+                placeholder="Contoh: Mohamad Ramdhan"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
               />
             </div>
           </div>

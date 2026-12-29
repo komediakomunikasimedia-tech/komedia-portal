@@ -29,7 +29,7 @@ export default async function HomePage() {
       />
       <Suspense
         fallback={
-          <div className="mx-auto max-w-7xl px-4 py-12 text-center font-serif italic text-sm text-[#19113B]/60 dark:text-white/60">
+          <div className="mx-auto max-w-7xl px-4 py-12 text-center font-serif italic text-sm text-[#1C193F]/60 dark:text-white/60">
             Memuat cerita terbaru...
           </div>
         }

@@ -13,9 +13,9 @@ create table if not exists public.articles (
   slug text not null unique,
   category text not null check (
     category in (
-      'society',
-      'culture',
-      'environment-public-space',
+      'society-culture',
+      'environment-public-spaces',
+      'lifestyle',
       'human-interest'
     )
   ),
