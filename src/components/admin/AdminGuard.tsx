@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ExternalLink, LogOut, ShieldCheck } from "lucide-react";
+import { ExternalLink, LogOut } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase/client";
 
 export function AdminGuard({ children }: { children: React.ReactNode }) {
@@ -122,7 +122,6 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
                 alt="KOMEDIA"
                 className="h-5 w-5 rounded-sm object-cover"
               />
-              <ShieldCheck className="h-3.5 w-3.5" />
               Admin Redaksi
             </Link>
             <span className="hidden h-4 w-px bg-slate-300 dark:bg-white/15 sm:inline-block" />

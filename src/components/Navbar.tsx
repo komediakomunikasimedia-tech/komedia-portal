@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight, Moon, Search, Sun } from "lucide-react";
+import { Moon, Search, Sun } from "lucide-react";
 import {
   CATEGORIES,
   SITE_TAGLINES,
@@ -422,7 +422,9 @@ export function Navbar() {
                         </span>
                       </span>
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#1C193F]/50 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1C193F] dark:text-white/40 dark:group-hover:text-[#F9B825]" />
+                    <span className="text-sm font-extrabold text-[#1C193F]/50 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#1C193F] dark:text-white/40 dark:group-hover:text-[#F9B825]">
+                      →
+                    </span>
                   </Link>
                 ))}
                 <Link
@@ -443,7 +445,9 @@ export function Navbar() {
                       Tentang Redaksi
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#1C193F]/60 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-[#F9B825]/75" />
+                  <span className="text-sm font-extrabold text-[#1C193F]/60 transition-transform duration-200 group-hover:translate-x-1 dark:text-[#F9B825]/75">
+                    →
+                  </span>
                 </Link>
               </nav>
 

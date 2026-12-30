@@ -3,14 +3,7 @@
 import React, { useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  ArrowRight,
-  Clock,
-  MessageSquareText,
-  Play,
-  Quote,
-  RotateCcw,
-} from "lucide-react";
+import { Quote } from "lucide-react";
 import type { Article } from "@/data/articles";
 import {
   CATEGORIES,
@@ -151,9 +144,8 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
           <button
             type="button"
             onClick={resetFilters}
-            className="tactile-btn inline-flex items-center gap-1.5 font-extrabold uppercase tracking-[0.06em] text-[#1C193F] hover:underline dark:text-[#F9B825]"
+            className="tactile-btn font-extrabold uppercase tracking-[0.06em] text-[#1C193F] hover:underline dark:text-[#F9B825]"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
             Reset filter
           </button>
         </div>
@@ -208,8 +200,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                               Sorotan
                             </span>
                             {leadArticle.youtubeUrl && (
-                              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 border-2 border-[#1C193F] bg-[#FFFDF5] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1C193F]">
-                                <Play className="h-2.5 w-2.5 fill-[#1C193F]" />
+                              <span className="absolute bottom-3 left-3 inline-block border-2 border-[#1C193F] bg-[#FFFDF5] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1C193F]">
                                 Video
                               </span>
                             )}
@@ -236,9 +227,8 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                               <span className="font-bold text-[#1C193F] dark:text-white/90">
                                 {leadArticle.credits.reporter}
                               </span>
-                              <span className="inline-flex items-center gap-1 font-extrabold uppercase tracking-[0.08em] text-[#1C193F] dark:text-[#F9B825]">
-                                Baca
-                                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                              <span className="font-extrabold uppercase tracking-[0.08em] text-[#1C193F] transition-transform duration-200 group-hover:translate-x-1 dark:text-[#F9B825]">
+                                Baca →
                               </span>
                             </div>
                           </div>
@@ -280,8 +270,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                                     >
                                       {cat.name}
                                     </span>
-                                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1C193F]/55 dark:text-white/55">
-                                      <Clock className="h-3 w-3" />
+                                    <span className="text-[11px] font-medium text-[#1C193F]/55 dark:text-white/55">
                                       {pairLeft.readTime}
                                     </span>
                                   </div>
@@ -350,9 +339,8 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                                 <span className="font-bold">
                                   {pairRight.credits.reporter}
                                 </span>
-                                <span className="inline-flex items-center gap-1 font-extrabold uppercase tracking-[0.08em] text-[#F9B825] dark:text-[#1C193F]">
-                                  Baca
-                                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                                <span className="font-extrabold uppercase tracking-[0.08em] text-[#F9B825] transition-transform duration-200 group-hover:translate-x-1 dark:text-[#1C193F]">
+                                  Baca →
                                 </span>
                               </div>
                             </Link>
@@ -403,8 +391,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                                 className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                               />
                               {article.youtubeUrl && (
-                                <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 border border-[#1C193F] bg-[#F9B825] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1C193F]">
-                                  <Play className="h-2.5 w-2.5 fill-[#1C193F]" />
+                                <span className="absolute left-2.5 top-2.5 inline-block border border-[#1C193F] bg-[#F9B825] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1C193F]">
                                   Video
                                 </span>
                               )}
@@ -422,8 +409,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                                   >
                                     {cat.name}
                                   </span>
-                                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1C193F]/55 dark:text-white/55">
-                                    <Clock className="h-3 w-3" />
+                                  <span className="text-[11px] font-medium text-[#1C193F]/55 dark:text-white/55">
                                     {article.readTime}
                                   </span>
                                 </div>
@@ -459,9 +445,8 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                                   <span>{article.date}</span>
                                 </div>
 
-                                <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#1C193F] transition-colors group-hover:text-[#B45309] dark:text-[#F9B825]">
-                                  Baca
-                                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                                <span className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#1C193F] transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#B45309] dark:text-[#F9B825]">
+                                  Baca →
                                 </span>
                               </div>
                             </div>
@@ -481,18 +466,13 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
           {/* Ruang Tafsir Signature Module (Playful Yellow Card) */}
           <RevealOnScroll className="ruang-tafsir-card border-[3px] border-[#1C193F] bg-[#F9B825] p-5 text-[#1C193F] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#1C193F] dark:text-white dark:shadow-[6px_6px_0px_rgba(249,184,37,0.3)] sm:p-6">
             <div className="flex items-center justify-between gap-2.5 border-b-2 border-[#1C193F] pb-3.5 dark:border-[#F9B825]">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] bg-[#1C193F] text-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]">
-                  <MessageSquareText className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F]/80 dark:text-[#F9B825]">
-                    Rubrik Diskusi
-                  </p>
-                  <h3 className="font-serif text-lg font-bold leading-none text-[#1C193F] dark:text-white">
-                    Ruang Tafsir
-                  </h3>
-                </div>
+              <div className="border-l-[3px] border-[#1C193F] pl-2.5 dark:border-[#F9B825]">
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F]/80 dark:text-[#F9B825]">
+                  Rubrik Diskusi
+                </p>
+                <h3 className="font-serif text-lg font-bold leading-none text-[#1C193F] dark:text-white">
+                  Ruang Tafsir
+                </h3>
               </div>
               <span
                 className="quote-spring-mark h-7 w-7 shrink-0 items-center justify-center rounded-md border-[1.5px] border-[#1C193F] bg-[#FFFDF5] text-[#1C193F] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
@@ -520,9 +500,8 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                         &ldquo;{item.ruangTafsir.question}&rdquo;
                       </span>
                     </p>
-                    <span className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-[#1C193F] dark:text-[#F9B825]">
-                      Ikut berdiskusi
-                      <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
+                    <span className="mt-1.5 inline-block text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-[#1C193F] transition-transform duration-200 group-hover:translate-x-1 dark:text-[#F9B825]">
+                      Ikut berdiskusi →
                     </span>
                   </Link>
                 ))}
@@ -572,8 +551,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
           {videoArticles.length > 0 && (
             <RevealOnScroll delay={140}>
               <div className="border-b-2 border-[#1C193F]/20 border-t-[3px] border-t-[#1C193F] py-2 dark:border-b-white/15 dark:border-t-[#F9B825]">
-                <h3 className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:text-[#F9B825]">
-                  <Play className="h-3 w-3 fill-[#F9B825] text-[#1C193F] dark:text-[#F9B825]" />
+                <h3 className="border-l-[3px] border-[#F9B825] pl-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:text-[#F9B825]">
                   Sajian Video
                 </h3>
               </div>
@@ -590,10 +568,8 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                         alt={v.imageAlt}
                         className="h-full w-full object-cover opacity-90 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
                       />
-                      <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/10">
-                        <span className="inline-flex h-6 w-6 items-center justify-center border border-[#1C193F] bg-[#F9B825] text-[#1C193F] transition-transform duration-200 group-hover:scale-110">
-                          <Play className="ml-0.5 h-3 w-3 fill-[#1C193F]" />
-                        </span>
+                      <span className="absolute bottom-1.5 left-1.5 border border-[#1C193F] bg-[#F9B825] px-1.5 py-0.5 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-[#1C193F]">
+                        Video
                       </span>
                     </div>
                     <div className="min-w-0">

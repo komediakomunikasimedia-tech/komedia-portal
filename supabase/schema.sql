@@ -27,6 +27,9 @@ create table if not exists public.articles (
   editor text not null,
   visual_credit text not null,
   discussion_prompt text,
+  editorial_quote text,
+  poll_question text,
+  poll_options jsonb,
   is_headline boolean not null default false,
   status text not null default 'draft' check (
     status in ('draft', 'published', 'archived')
@@ -186,6 +189,12 @@ create policy "Admin hapus file media-portal"
   using (bucket_id = 'media-portal');
 
 -- ============================================================
+-- Migrasi tabel existing (jika tabel articles sudah dibuat sebelumnya):
+-- alter table public.articles
+--   add column if not exists editorial_quote text,
+--   add column if not exists poll_question text,
+--   add column if not exists poll_options jsonb;
+--
 -- SELESAI! Verifikasi cepat (opsional):
 -- select * from public.articles limit 5;
 -- select * from public.comments limit 5;

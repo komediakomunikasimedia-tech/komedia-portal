@@ -2,16 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import {
-  ArrowLeft,
-  Calendar,
-  Camera,
-  Clock,
-  MessageSquareText,
-  PenTool,
-  Play,
-  UserCheck,
-} from "lucide-react";
 import { ARTICLES } from "@/data/articles";
 import {
   fetchArticleBySlug,
@@ -81,10 +71,9 @@ export default async function ArticlePage({
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#1C193F]/10 pb-3 dark:border-white/10">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#1C193F] transition hover:text-[#B45309] dark:text-white dark:hover:text-[#F9B825]"
+            className="text-xs font-extrabold uppercase tracking-wider text-[#1C193F] transition hover:text-[#B45309] dark:text-white dark:hover:text-[#F9B825]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke Beranda
+            ← Kembali ke Beranda
           </Link>
 
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-white/60">
@@ -128,61 +117,40 @@ export default async function ArticlePage({
 
             {/* Date & Read Time Meta */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-500 dark:text-white/60">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-[#1C193F] dark:text-[#F9B825]" />
-                {article.date}
-              </span>
+              <span>{article.date}</span>
               <span className="text-slate-300 dark:text-white/25">|</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#F9B825]" />
-                {article.readTime}
-              </span>
+              <span>{article.readTime}</span>
             </div>
           </header>
 
           {/* Credits Strip */}
           <div className="mx-auto mt-8 max-w-3xl">
-            <div className="grid gap-4 rounded-sm border border-[#1C193F]/10 bg-white/90 p-4 shadow-xs dark:border-white/10 dark:bg-[#161333] sm:grid-cols-3">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#1C193F]/10 text-[#1C193F] dark:bg-[#F9B825]/15 dark:text-[#F9B825]">
-                  <PenTool className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">
-                    Penulis / Reporter
-                  </p>
-                  <p className="text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
-                    {article.credits.reporter}
-                  </p>
-                </div>
+            <div className="grid gap-4 rounded-sm border-2 border-[#1C193F]/15 bg-white/95 p-4 dark:border-white/15 dark:bg-[#161333] sm:grid-cols-3">
+              <div className="border-l-[3px] border-[#1C193F] pl-3 dark:border-[#F9B825]">
+                <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-white/55">
+                  Penulis / Reporter
+                </p>
+                <p className="mt-0.5 text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
+                  {article.credits.reporter}
+                </p>
               </div>
 
-              <div className="flex items-center gap-3 sm:border-l sm:border-[#1C193F]/10 sm:pl-4 dark:sm:border-white/10">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#F9B825]/25 text-[#1C193F] dark:bg-[#F9B825]/20 dark:text-[#F9B825]">
-                  <UserCheck className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">
-                    Penyunting / Editor
-                  </p>
-                  <p className="text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
-                    {article.credits.editor}
-                  </p>
-                </div>
+              <div className="border-l-[3px] border-[#F9B825] pl-3">
+                <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-white/55">
+                  Penyunting / Editor
+                </p>
+                <p className="mt-0.5 text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
+                  {article.credits.editor}
+                </p>
               </div>
 
-              <div className="flex items-center gap-3 sm:border-l sm:border-[#1C193F]/10 sm:pl-4 dark:sm:border-white/10">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#0F766E]/12 text-[#0F766E] dark:text-[#5EEAD4]">
-                  <Camera className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">
-                    Foto / Visual
-                  </p>
-                  <p className="text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
-                    {article.credits.visual}
-                  </p>
-                </div>
+              <div className="border-l-[3px] border-[#0F766E] pl-3">
+                <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-white/55">
+                  Foto / Visual
+                </p>
+                <p className="mt-0.5 text-[13px] font-extrabold leading-snug text-[#1C193F] dark:text-white">
+                  {article.credits.visual}
+                </p>
               </div>
             </div>
 
@@ -190,10 +158,9 @@ export default async function ArticlePage({
               <ShareBar title={article.title} />
               <a
                 href="#ruang-tafsir"
-                className="tactile-btn inline-flex items-center gap-1.5 rounded-[2px] border border-[#1C193F] bg-[#1C193F] px-3.5 py-1.5 text-xs font-bold text-[#F9B825] hover:border-[#F9B825] hover:bg-[#F9B825] hover:text-[#1C193F]"
+                className="tactile-btn rounded-[2px] border border-[#1C193F] bg-[#1C193F] px-3.5 py-1.5 text-xs font-extrabold text-[#F9B825] hover:border-[#F9B825] hover:bg-[#F9B825] hover:text-[#1C193F]"
               >
-                <MessageSquareText className="h-3.5 w-3.5" />
-                Ke Ruang Tafsir
+                Ke Ruang Tafsir ↓
               </a>
             </div>
           </div>
@@ -300,18 +267,13 @@ export default async function ArticlePage({
               {/* Optional YouTube Embed */}
               {article.youtubeUrl && (
                 <div className="my-10 rounded-sm border border-[#1C193F]/10 bg-white p-4 font-sans dark:border-white/10 dark:bg-[#161333]">
-                  <div className="mb-3 flex items-center gap-2.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-[#F9B825] text-[#1C193F]">
-                      <Play className="ml-0.5 h-3.5 w-3.5 fill-[#1C193F]" />
-                    </span>
-                    <div>
-                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-[#F9B825]">
-                        Liputan Video Pendukung
-                      </p>
-                      <p className="text-sm font-bold text-[#1C193F] dark:text-white">
-                        {article.youtubeTitle ?? "Tonton Video Terkait"}
-                      </p>
-                    </div>
+                  <div className="mb-3 border-l-[4px] border-[#F9B825] pl-3">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-[#F9B825]">
+                      Liputan Video Pendukung
+                    </p>
+                    <p className="text-sm font-bold text-[#1C193F] dark:text-white">
+                      {article.youtubeTitle ?? "Tonton Video Terkait"}
+                    </p>
                   </div>
                   <div className="aspect-video w-full overflow-hidden rounded-sm bg-black">
                     <iframe
@@ -343,6 +305,19 @@ export default async function ArticlePage({
             </div>
           </div>
         </article>
+
+        {/* Fitur Khusus: Quotes / Kesimpulan Redaksi KOMEDIA (tepat sebelum Ruang Tafsir) */}
+        {article.editorialQuote?.trim() && (
+          <div className="mx-auto mb-10 max-w-3xl">
+            <PullQuoteCard
+              variant="editorial"
+              badgeLabel="TAFSIR REDAKSI KOMEDIA"
+              quote={article.editorialQuote}
+              articleTitle={article.title}
+              articleSlug={article.slug}
+            />
+          </div>
+        )}
 
         {/* Fitur Khas: Ruang Tafsir (Pertahankan di bagian bawah artikel) */}
         <div className="mx-auto max-w-3xl">

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Link2, MessageCircle, Share2 } from "lucide-react";
+import { Check, Link2, MessageCircle } from "lucide-react";
 
 export function ShareBar({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
@@ -31,8 +31,7 @@ export function ShareBar({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]/55 dark:text-white/55">
-        <Share2 className="h-3.5 w-3.5" />
+      <span className="mr-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]/60 dark:text-white/60">
         Bagikan:
       </span>
 

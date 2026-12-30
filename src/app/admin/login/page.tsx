@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Eye, EyeOff, Lock, LogIn } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LogIn } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
@@ -79,8 +79,7 @@ export default function AdminLoginPage() {
               Komunikasi Media
             </span>
           </div>
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[#1C193F]/8 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:bg-[#F9B825]/15 dark:text-[#F9B825]">
-            <Lock className="h-3 w-3" />
+          <div className="mt-4 inline-block rounded-sm border border-[#1C193F]/20 bg-[#1C193F]/8 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-[#F9B825]/40 dark:bg-[#F9B825]/15 dark:text-[#F9B825]">
             Akses Terbatas Redaksi
           </div>
           <h1 className="mt-2.5 text-xl font-extrabold text-[#1C193F] dark:text-white">

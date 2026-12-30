@@ -2,13 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  MessageSquareText,
-  Play,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Article } from "@/data/articles";
 import { SITE_TAGLINES, getCategoryMeta } from "@/lib/categories";
 import { AnimatedWords } from "./MotionPrimitives";
@@ -89,8 +83,7 @@ export function HeroSection({
               </span>
 
               {active.youtubeUrl && (
-                <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 border-2 border-[#1C193F] bg-[#FFFDF5] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]">
-                  <Play className="h-3 w-3 fill-[#1C193F]" />
+                <span className="absolute right-3 top-3 z-10 inline-block border-2 border-[#1C193F] bg-[#FFFDF5] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F] shadow-[3px_3px_0px_#1C193F]">
                   Video
                 </span>
               )}
@@ -118,8 +111,7 @@ export function HeroSection({
                 >
                   {activeCat.name}
                 </Link>
-                <span className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#1C193F]/80 dark:text-white/75">
-                  <Clock className="h-3.5 w-3.5" />
+                <span className="text-[11.5px] font-bold text-[#1C193F]/80 dark:text-white/75">
                   {active.date} &middot; {active.readTime}
                 </span>
               </div>
@@ -165,9 +157,8 @@ export function HeroSection({
                 </span>
                 <Link
                   href={`/berita/${active.slug}#ruang-tafsir`}
-                  className="group inline-flex items-center gap-1.5 font-extrabold text-[#1C193F] transition-colors hover:opacity-80 dark:text-[#F9B825]"
+                  className="group font-extrabold text-[#1C193F] transition-colors hover:opacity-80 dark:text-[#F9B825]"
                 >
-                  <MessageSquareText className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />
                   <span className="editorial-headline-link editorial-headline-link-sm">
                     Ruang Tafsir
                   </span>

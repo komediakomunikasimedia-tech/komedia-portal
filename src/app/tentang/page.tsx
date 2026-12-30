@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Compass, Eye, Palette, Quote, Sparkles, Target, Users } from "lucide-react";
 import {
   BRAND_IDENTITY,
   EDITORIAL_PHILOSOPHY,
@@ -57,16 +56,14 @@ export default function AboutPage() {
               >
                 <a
                   href="#struktur-redaksi"
-                  className="tactile-btn inline-flex items-center gap-2 rounded-[2px] border-2 border-[#1C193F] bg-[#1C193F] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#F9B825] shadow-[4px_4px_0px_#FFFDF5] hover:bg-[#FFFDF5] hover:text-[#1C193F] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F] dark:shadow-none dark:hover:bg-white"
+                  className="tactile-btn rounded-[2px] border-2 border-[#1C193F] bg-[#1C193F] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#F9B825] shadow-[4px_4px_0px_#FFFDF5] hover:bg-[#FFFDF5] hover:text-[#1C193F] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F] dark:shadow-none dark:hover:bg-white"
                 >
-                  <Users className="h-4 w-4" />
                   Susunan Redaksi ({totalMembers})
                 </a>
                 <a
                   href="#identitas-komedia"
-                  className="tactile-btn inline-flex items-center gap-2 rounded-[2px] border-2 border-[#1C193F] bg-[#FFFDF5] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-white/40 dark:bg-transparent dark:text-white dark:hover:bg-white dark:hover:text-[#1C193F]"
+                  className="tactile-btn rounded-[2px] border-2 border-[#1C193F] bg-[#FFFDF5] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-white/40 dark:bg-transparent dark:text-white dark:hover:bg-white dark:hover:text-[#1C193F]"
                 >
-                  <Palette className="h-4 w-4" />
                   Identitas &amp; Filosofi Logo
                 </a>
               </div>
@@ -93,9 +90,8 @@ export default function AboutPage() {
 
       {/* Gaya Editorial (3 Pilar) */}
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-        <RevealOnScroll className="mb-6 flex items-center gap-2.5 border-b-[3px] border-[#1C193F] pb-3 dark:border-[#F9B825]">
-          <Compass className="h-5 w-5 text-[#1C193F] dark:text-[#F9B825]" />
-          <h2 className="text-xl font-extrabold tracking-tight text-[#1C193F] dark:text-white sm:text-2xl">
+        <RevealOnScroll className="mb-6 border-b-[3px] border-[#1C193F] pb-3 dark:border-[#F9B825]">
+          <h2 className="border-l-[4px] border-[#F9B825] pl-3 text-xl font-extrabold tracking-tight text-[#1C193F] dark:text-white sm:text-2xl">
             Gaya Editorial &amp; 3 Pilar Utama
           </h2>
         </RevealOnScroll>
@@ -128,12 +124,9 @@ export default function AboutPage() {
         className="mx-auto max-w-7xl scroll-mt-28 px-4 pt-14 sm:px-6 lg:px-8"
       >
         <RevealOnScroll className="mb-6 flex flex-col gap-1 border-b-[3px] border-[#1C193F] pb-3 dark:border-[#F9B825] sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-center gap-2.5">
-            <Palette className="h-5 w-5 text-[#1C193F] dark:text-[#F9B825]" />
-            <h2 className="text-xl font-extrabold tracking-tight text-[#1C193F] dark:text-white sm:text-2xl">
-              Identitas &amp; Filosofi Logo serta Warna
-            </h2>
-          </div>
+          <h2 className="border-l-[4px] border-[#F9B825] pl-3 text-xl font-extrabold tracking-tight text-[#1C193F] dark:text-white sm:text-2xl">
+            Identitas &amp; Filosofi Logo serta Warna
+          </h2>
           <p className="font-serif text-sm italic text-[#1C193F]/70 dark:text-white/65">
             KOMEDIA (Komunikasi Media)
           </p>
@@ -150,8 +143,7 @@ export default function AboutPage() {
               />
             </div>
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#1C193F] bg-[#F9B825] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]">
-                <Quote className="h-3 w-3" />
+              <span className="inline-block rounded-[2px] border border-[#1C193F] bg-[#F9B825] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]">
                 Filosofi Logo
               </span>
               <h3 className="mt-2.5 font-serif text-xl font-bold text-[#1C193F] dark:text-white">
@@ -169,8 +161,7 @@ export default function AboutPage() {
             className="flex flex-col justify-between gap-5 rounded-[2px] border-[3px] border-[#1C193F] bg-[#F9B825] p-6 text-[#1C193F] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#1C193F] dark:text-white dark:shadow-[6px_6px_0px_rgba(249,184,37,0.3)] sm:p-8 lg:col-span-5"
           >
             <div>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:text-[#F9B825]">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="inline-block border-l-[3px] border-[#1C193F] pl-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:border-[#F9B825] dark:text-[#F9B825]">
                 Filosofi Tagline
               </span>
               <h3 className="mt-2 font-serif text-xl font-bold italic leading-snug text-[#1C193F] dark:text-[#F9B825]">
@@ -276,13 +267,10 @@ export default function AboutPage() {
           {/* Visi */}
           <RevealOnScroll className="flex flex-col justify-between rounded-[2px] border-[3px] border-[#1C193F] bg-[#F9B825] p-7 text-[#1C193F] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#1C193F] dark:text-white dark:shadow-[6px_6px_0px_rgba(249,184,37,0.3)] lg:col-span-5 sm:p-8">
             <div>
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#1C193F] text-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]">
-                <Eye className="h-5 w-5" />
-              </span>
-              <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]/80 dark:text-[#F9B825]">
+              <p className="inline-block border-l-[3px] border-[#1C193F] pl-2.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:border-[#F9B825] dark:text-[#F9B825]">
                 Visi Kami
               </p>
-              <h2 className="mt-2 font-serif text-2xl font-bold leading-snug sm:text-[26px]">
+              <h2 className="mt-4 font-serif text-2xl font-bold leading-snug sm:text-[26px]">
                 {VISION_MISSION.vision}
               </h2>
             </div>
@@ -309,18 +297,13 @@ export default function AboutPage() {
             delay={80}
             className="rounded-[2px] border-2 border-[#1C193F] bg-[#FFFDF5] p-7 dark:border-[#F9B825]/45 dark:bg-[#161333] lg:col-span-7 sm:p-8"
           >
-            <div className="flex items-center gap-3 border-b-2 border-[#1C193F] pb-4 dark:border-[#F9B825]/40">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#1C193F] text-[#F9B825] dark:bg-[#0F766E] dark:text-white">
-                <Target className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
-                  Langkah Redaksi
-                </p>
-                <h2 className="text-2xl font-extrabold text-[#1C193F] dark:text-white">
-                  Misi KOMEDIA
-                </h2>
-              </div>
+            <div className="border-b-2 border-[#1C193F] pb-4 dark:border-[#F9B825]/40">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
+                Langkah Redaksi
+              </p>
+              <h2 className="mt-0.5 text-2xl font-extrabold text-[#1C193F] dark:text-white">
+                Misi KOMEDIA
+              </h2>
             </div>
 
             <ul className="mt-2 divide-y divide-[#1C193F]/15 dark:divide-white/10">

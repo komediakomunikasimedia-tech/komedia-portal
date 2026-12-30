@@ -9,7 +9,6 @@ import {
   Pencil,
   RefreshCw,
   Search,
-  Star,
   Trash2,
 } from "lucide-react";
 import { getCategoryMeta } from "@/lib/categories";
@@ -297,8 +296,7 @@ export default function AdminDashboardPage() {
                                 /{item.slug}
                               </span>
                               {item.is_headline && (
-                                <span className="inline-flex items-center gap-1 rounded-sm bg-[#F9B825]/25 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#9A6B00] dark:text-[#F9B825]">
-                                  <Star className="h-2.5 w-2.5 fill-current" />
+                                <span className="inline-block rounded-sm border border-[#1C193F]/30 bg-[#F9B825]/30 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#1C193F] dark:border-[#F9B825]/50 dark:text-[#F9B825]">
                                   Headline
                                 </span>
                               )}

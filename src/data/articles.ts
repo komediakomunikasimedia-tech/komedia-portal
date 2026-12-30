@@ -39,6 +39,7 @@ export interface Article {
   };
   tags: string[];
   blocks: ArticleBlock[];
+  editorialQuote?: string;
   ruangTafsir: {
     question: string;
     context: string;
@@ -124,6 +125,8 @@ export const ARTICLES: Article[] = [
           "Kalau suatu hari nanti taman kota kembali ramai bukan karena acara seremonial, barangkali harga kopi tak lagi jadi beban moral—kita bisa ngobrol panjang cukup bermodal termos dari rumah dan rasa lega.",
       },
     ],
+    editorialQuote:
+      "Kota yang sehat tidak diukur dari banyaknya kafe estetik, melainkan dari tersedianya ruang duduk gratis yang membuat warganya tetap merasa diterima.",
     ruangTafsir: {
       question:
         "Di kotamu, ada nggak sih tempat nongkrong atau duduk gratis yang benar-benar nyaman buat bengong, baca buku, atau ngobrol tanpa harus bayar?",

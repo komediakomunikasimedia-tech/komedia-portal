@@ -5,10 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
-  CheckCircle2,
   ImagePlus,
   Loader2,
-  Play,
   Save,
   Trash2,
 } from "lucide-react";
@@ -77,6 +75,9 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
   );
   const [discussionPrompt, setDiscussionPrompt] = useState(
     initialData?.discussion_prompt ?? ""
+  );
+  const [editorialQuote, setEditorialQuote] = useState(
+    initialData?.editorial_quote ?? ""
   );
   const initialPollOptions = Array.isArray(initialData?.poll_options)
     ? initialData.poll_options
@@ -210,6 +211,9 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
     const hasExistingPollColumns =
       initialData !== undefined &&
       ("poll_question" in initialData || "poll_options" in initialData);
+    const trimmedEditorialQuote = editorialQuote.trim();
+    const hasExistingEditorialQuoteColumn =
+      initialData !== undefined && "editorial_quote" in initialData;
 
     const payload: {
       title: string;
@@ -223,6 +227,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       editor: string;
       visual_credit: string;
       discussion_prompt: string | null;
+      editorial_quote?: string | null;
       poll_question?: string | null;
       poll_options?: string[] | null;
       status: ArticleStatus;
@@ -243,6 +248,10 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       is_headline: isHeadline,
     };
 
+    if (trimmedEditorialQuote.length > 0 || hasExistingEditorialQuoteColumn) {
+      payload.editorial_quote = trimmedEditorialQuote || null;
+    }
+
     if (hasPollInput || hasExistingPollColumns) {
       payload.poll_question =
         trimmedPollQuestion && cleanedPollOptions.length >= 2
@@ -259,8 +268,10 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
         if (err.code === "23505") {
           return "Slug sudah digunakan artikel lain. Silakan ubah slug agar unik.";
         }
+        if (err.code === "42703" || err.message.includes("editorial_quote")) {
+          return "Kolom editorial_quote belum ada di tabel articles Supabase. Jalankan: ALTER TABLE articles ADD COLUMN IF NOT EXISTS editorial_quote text;";
+        }
         if (
-          err.code === "42703" ||
           err.message.includes("poll_question") ||
           err.message.includes("poll_options")
         ) {
@@ -449,6 +460,39 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
+          </div>
+
+          {/* Quotes / Kesimpulan Redaksi KOMEDIA (Opsional) */}
+          <div className="rounded-sm border-2 border-[#1C193F] border-l-[6px] border-l-[#F9B825] bg-[#FFFDF5] p-5 dark:border-[#F9B825]/50 dark:border-l-[#F9B825] dark:bg-[#161333] sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label
+                htmlFor="field-editorial-quote"
+                className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:text-[#F9B825]"
+              >
+                Quotes / Kesimpulan Redaksi KOMEDIA
+              </label>
+              <span className="rounded-[2px] border border-[#1C193F] bg-[#F9B825] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#1C193F]">
+                Opsional · Penutup Artikel
+              </span>
+            </div>
+            <p className="mt-1.5 text-xs text-slate-600 dark:text-white/65">
+              Jika diisi, tampil sebagai kotak kuning-navy berlabel{" "}
+              <strong>TAFSIR REDAKSI · KOMEDIA</strong> dengan tombol{" "}
+              <strong>Kutip &amp; Bagikan</strong> tepat sebelum Ruang Tafsir. Disimpan
+              ke kolom{" "}
+              <code className="rounded-sm bg-slate-200 px-1 dark:bg-white/10">
+                editorial_quote
+              </code>
+              .
+            </p>
+            <textarea
+              id="field-editorial-quote"
+              rows={3}
+              value={editorialQuote}
+              onChange={(e) => setEditorialQuote(e.target.value)}
+              placeholder="Contoh: Kota yang sehat tidak diukur dari banyaknya kafe estetik, melainkan dari tersedianya ruang duduk gratis bagi warganya."
+              className="mt-3 w-full resize-none rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
+            />
           </div>
 
           {/* Pertanyaan Pemantik Ruang Tafsir & Polling Opsional */}
@@ -676,8 +720,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
             )}
 
             {uploadSuccess && (
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0F766E] dark:text-[#5EEAD4]">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+              <p className="text-[11px] font-bold text-[#0F766E] dark:text-[#5EEAD4]">
                 {uploadSuccess}
               </p>
             )}
@@ -702,8 +745,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
 
           {/* Link Video YouTube */}
           <div className="rounded-sm border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#161333] space-y-3">
-            <h2 className="flex items-center gap-1.5 border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-white/10 dark:text-[#F9B825]">
-              <Play className="h-3.5 w-3.5 fill-[#F9B825] text-[#F9B825]" />
+            <h2 className="border-b border-slate-200 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-white/10 dark:text-[#F9B825]">
               Video YouTube (Opsional)
             </h2>
             <input

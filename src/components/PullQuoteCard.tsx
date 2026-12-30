@@ -9,6 +9,16 @@ interface PullQuoteCardProps {
   attribution?: string;
   articleTitle: string;
   articleSlug: string;
+  badgeLabel?: string;
+  variant?: "pullquote" | "editorial";
+}
+
+function cleanQuoteText(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^[\s"'“”„«»]+/, "")
+    .replace(/[\s"'“”„«»]+$/, "")
+    .trim();
 }
 
 function wrapCanvasText(
@@ -66,10 +76,19 @@ export function PullQuoteCard({
   attribution,
   articleTitle,
   articleSlug,
+  badgeLabel,
+  variant = "pullquote",
 }: PullQuoteCardProps) {
   const [open, setOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState("");
+
+  const isEditorial = variant === "editorial";
+  const cleanedQuote = cleanQuoteText(quote);
+  const cardBadgeLabel = (
+    badgeLabel || (isEditorial ? "TAFSIR REDAKSI KOMEDIA" : "KUTIPAN PILIHAN")
+  ).toUpperCase();
+  const displayBoxLabel = isEditorial ? "TAFSIR REDAKSI · KOMEDIA" : "";
 
   useEffect(() => {
     if (!open) return;
@@ -142,18 +161,19 @@ export function PullQuoteCard({
       ctx.strokeStyle = "#1C193F";
       ctx.strokeRect(cardX, cardY, cardW, cardH);
 
-      // Header pill badge
-      const badgeW = 280;
-      const badgeH = 42;
+      // Header pill badge (auto-sized so "TAFSIR REDAKSI KOMEDIA" fits with generous padding)
+      ctx.font = '800 18px "Plus Jakarta Sans", Inter, Arial, sans-serif';
+      const badgeTextW = ctx.measureText(cardBadgeLabel).width;
+      const badgeW = Math.max(280, badgeTextW + 56);
+      const badgeH = 44;
       const badgeX = (size - badgeW) / 2;
       const badgeY = cardY + 64;
       ctx.fillStyle = "#1C193F";
       ctx.fillRect(badgeX, badgeY, badgeW, badgeH);
       ctx.fillStyle = "#F9B825";
-      ctx.font = '800 18px "Plus Jakarta Sans", Inter, Arial, sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("KUTIPAN PILIHAN", size / 2, badgeY + badgeH / 2 + 1);
+      ctx.fillText(cardBadgeLabel, size / 2, badgeY + badgeH / 2 + 1);
 
       // Signature quote mark square
       const qBoxSize = 86;
@@ -175,9 +195,9 @@ export function PullQuoteCard({
       ctx.textBaseline = "middle";
       ctx.fillText("“", size / 2, qBoxY + qBoxSize / 2 + 16);
 
-      // Quote body (auto-scale font size cleanly)
+      // Quote body (auto-scale font size cleanly, stripped of duplicate quotes)
       const quoteMaxW = cardW - 144;
-      const quotedText = `“${quote.trim()}”`;
+      const quotedText = `“${cleanedQuote}”`;
       const contentTop = qBoxY + qBoxSize + 52;
       const footerRuleY = cardY + cardH - 188;
       const maxQuoteHeight = footerRuleY - contentTop - (attribution ? 74 : 26);
@@ -296,31 +316,66 @@ export function PullQuoteCard({
 
   return (
     <>
-      <QuoteReveal ariaLabel="Kutipan Sorotan" className="article-pullquote group/quote">
+      <QuoteReveal
+        ariaLabel={isEditorial ? "Tafsir Redaksi KOMEDIA" : "Kutipan Sorotan"}
+        className={
+          isEditorial
+            ? "article-pullquote group/quote !my-0 !mx-0 !border-[3px] !border-[#1C193F] !border-t-[8px] !border-t-[#1C193F] !bg-[#F9B825] !px-6 !py-8 !text-[#1C193F] !shadow-[7px_7px_0px_#1C193F] sm:!px-10 sm:!py-9"
+            : "article-pullquote group/quote"
+        }
+      >
         {/* Tiny corner button: Kutip & Bagikan */}
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="tactile-btn absolute right-3 top-3 inline-flex items-center gap-1 rounded-[2px] border border-[#1C193F]/35 bg-[#FFFDF5]/95 px-2.5 py-1 font-sans text-[10px] font-extrabold not-italic uppercase tracking-[0.08em] text-[#1C193F] shadow-2xs hover:border-[#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-[#F9B825]/45 dark:bg-[#12102B]/90 dark:text-[#F9B825] dark:hover:border-[#F9B825] dark:hover:bg-[#F9B825] dark:hover:text-[#1C193F]"
+          className={
+            isEditorial
+              ? "tactile-btn absolute right-3 top-3 inline-flex items-center gap-1 rounded-[2px] border-2 border-[#1C193F] bg-[#FFFDF5] px-2.5 py-1 font-sans text-[10px] font-extrabold not-italic uppercase tracking-[0.08em] text-[#1C193F] shadow-2xs hover:bg-[#1C193F] hover:text-[#F9B825]"
+              : "tactile-btn absolute right-3 top-3 inline-flex items-center gap-1 rounded-[2px] border border-[#1C193F]/35 bg-[#FFFDF5]/95 px-2.5 py-1 font-sans text-[10px] font-extrabold not-italic uppercase tracking-[0.08em] text-[#1C193F] shadow-2xs hover:border-[#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-[#F9B825]/45 dark:bg-[#12102B]/90 dark:text-[#F9B825] dark:hover:border-[#F9B825] dark:hover:bg-[#F9B825] dark:hover:text-[#1C193F]"
+          }
           aria-label="Kutip dan bagikan sebagai kartu gambar"
         >
           <Share2 className="h-3 w-3" strokeWidth={2.4} />
           <span>Kutip &amp; Bagikan</span>
         </button>
 
+        {isEditorial && (
+          <div className="mb-3 mt-5 flex justify-center sm:mt-1">
+            <span className="inline-block border-2 border-[#1C193F] bg-[#1C193F] px-3 py-1 font-display text-[10px] font-extrabold not-italic uppercase tracking-[0.16em] text-[#F9B825]">
+              {displayBoxLabel}
+            </span>
+          </div>
+        )}
+
         <span
-          className="quote-mark-badge quote-spring-mark mx-auto mb-3 mt-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#1C193F] bg-[#FFFDF5] text-[#1C193F] sm:mt-1 dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+          className={
+            isEditorial
+              ? "quote-mark-badge quote-spring-mark mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#1C193F] bg-[#FFFDF5] text-[#1C193F]"
+              : "quote-mark-badge quote-spring-mark mx-auto mb-3 mt-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#1C193F] bg-[#FFFDF5] text-[#1C193F] sm:mt-1 dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+          }
           aria-hidden="true"
         >
           <Quote className="h-5 w-5 fill-current" />
         </span>
 
-        <p className="text-[#1C193F] dark:text-white">
-          &ldquo;{quote}&rdquo;
+        <p
+          className={
+            isEditorial
+              ? "!mb-0 font-serif text-[20px] font-bold italic leading-[1.52] text-[#1C193F] sm:text-[23px]"
+              : "text-[#1C193F] dark:text-white"
+          }
+        >
+          &ldquo;{cleanedQuote}&rdquo;
         </p>
 
         {attribution && (
-          <footer className="font-sans text-[11px] font-extrabold uppercase not-italic tracking-[0.12em] text-[#1C193F]/80 dark:text-[#F9B825]">
+          <footer
+            className={
+              isEditorial
+                ? "mt-3 font-sans text-[11px] font-extrabold uppercase not-italic tracking-[0.12em] text-[#1C193F]/85"
+                : "font-sans text-[11px] font-extrabold uppercase not-italic tracking-[0.12em] text-[#1C193F]/80 dark:text-[#F9B825]"
+            }
+          >
             — {attribution}
           </footer>
         )}
@@ -367,7 +422,7 @@ export function PullQuoteCard({
               <div className="bg-komedia-dots-navy relative mx-auto aspect-square w-full max-w-[390px] overflow-hidden border-[3px] border-[#1C193F] border-t-[10px] bg-[#F9B825] p-6 text-[#1C193F] shadow-[6px_6px_0px_#1C193F] flex flex-col justify-between">
                 <div className="flex flex-col items-center text-center">
                   <span className="inline-block bg-[#1C193F] px-3 py-1 font-display text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#F9B825]">
-                    Kutipan Pilihan
+                    {cardBadgeLabel}
                   </span>
                   <span
                     className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#1C193F] bg-[#FFFDF5] text-[#1C193F] shadow-[3px_3px_0px_#1C193F]"
@@ -379,7 +434,7 @@ export function PullQuoteCard({
 
                 <div className="my-auto py-4 text-center">
                   <p className="font-serif text-[16px] font-semibold italic leading-[1.48] text-[#1C193F] sm:text-[18px]">
-                    &ldquo;{quote}&rdquo;
+                    &ldquo;{cleanedQuote}&rdquo;
                   </p>
                   {attribution && (
                     <p className="mt-3 font-sans text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1C193F]/80">
