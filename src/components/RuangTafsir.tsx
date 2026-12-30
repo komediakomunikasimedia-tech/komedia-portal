@@ -1,16 +1,43 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { CheckCircle2, MessageSquareText, Send } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { BarChart3, Check, CheckCircle2, MessageSquareText, Quote, Send } from "lucide-react";
 import type { StarterComment } from "@/data/articles";
 import { getSupabaseClient } from "@/lib/supabase/client";
+
+interface PollData {
+  question: string;
+  options: string[];
+}
 
 interface RuangTafsirProps {
   articleId?: string;
   slug: string;
   question: string;
   context: string;
+  poll?: PollData;
   starterComments: StarterComment[];
+}
+
+const DEFAULT_POLL: PollData = {
+  question:
+    "Setelah membaca liputan ini, bagaimana pandanganmu terhadap isu yang diangkat?",
+  options: [
+    "Sangat relevan dengan keseharian",
+    "Menarik, perlu sudut pandang tambahan",
+    "Saya punya pandangan yang berbeda",
+  ],
+};
+
+function getInitialPollCounts(slug: string, optionCount: number): number[] {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i++) {
+    hash = (hash * 31 + slug.charCodeAt(i)) % 10000;
+  }
+  return Array.from({ length: optionCount }, (_, idx) => {
+    const base = ((hash >> (idx * 2)) % 14) + 6;
+    return idx === 0 ? base + 5 : base;
+  });
 }
 
 function formatCommentTime(iso: string): string {
@@ -31,9 +58,32 @@ export function RuangTafsir({
   slug,
   question,
   context,
+  poll,
   starterComments,
 }: RuangTafsirProps) {
   const storageKey = `komedia-ruang-tafsir-${slug}`;
+  const pollStorageKey = `komedia-poll-${slug}`;
+
+  const activePoll = useMemo<PollData>(() => {
+    const customOptions = poll?.options
+      ?.map((o) => o.trim())
+      .filter(Boolean)
+      .slice(0, 3);
+    if (poll?.question?.trim() && customOptions && customOptions.length >= 2) {
+      return {
+        question: poll.question.trim(),
+        options: customOptions,
+      };
+    }
+    return DEFAULT_POLL;
+  }, [poll]);
+
+  const baseCounts = useMemo(
+    () => getInitialPollCounts(slug, activePoll.options.length),
+    [slug, activePoll.options.length]
+  );
+
+  const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [comments, setComments] = useState<StarterComment[]>(starterComments);
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
@@ -41,6 +91,40 @@ export function RuangTafsir({
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedVote = window.localStorage.getItem(pollStorageKey);
+      if (savedVote !== null) {
+        const idx = Number.parseInt(savedVote, 10);
+        if (Number.isInteger(idx) && idx >= 0 && idx < activePoll.options.length) {
+          setSelectedOption(idx);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [pollStorageKey, activePoll.options.length]);
+
+  const handleVote = (optionIndex: number) => {
+    setSelectedOption(optionIndex);
+    try {
+      window.localStorage.setItem(pollStorageKey, String(optionIndex));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const pollCounts = useMemo(() => {
+    return baseCounts.map((count, idx) =>
+      selectedOption === idx ? count + 1 : count
+    );
+  }, [baseCounts, selectedOption]);
+
+  const totalVotes = useMemo(
+    () => pollCounts.reduce((sum, val) => sum + val, 0),
+    [pollCounts]
+  );
 
   useEffect(() => {
     let active = true;
@@ -168,13 +252,21 @@ export function RuangTafsir({
   return (
     <section
       id="ruang-tafsir"
-      className="mt-12 scroll-mt-28 overflow-hidden rounded-[2px] border-[3px] border-[#1C193F] bg-[#FFFDF5] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#161333] dark:shadow-[6px_6px_0px_rgba(249,184,37,0.3)]"
+      className="ruang-tafsir-box mt-12 scroll-mt-28 overflow-hidden rounded-[2px] border-[3px] border-[#1C193F] bg-[#FFFDF5] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#161333] dark:shadow-[6px_6px_0px_rgba(249,184,37,0.3)]"
       aria-labelledby="ruang-tafsir-heading"
     >
       {/* Editorial Prompt Header (Playful Yellow Base) */}
       <div className="border-b-2 border-[#1C193F] bg-[#F9B825] px-6 py-6 text-[#1C193F] dark:border-[#F9B825]/40 dark:bg-[#1C193F] dark:text-white sm:px-8">
-        <div className="inline-flex items-center gap-2 border-l-[3px] border-[#1C193F] pl-2.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:border-[#F9B825] dark:text-[#F9B825]">
-          Ruang Tafsir &middot; Diskusi Terbuka
+        <div className="flex items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 border-l-[3px] border-[#1C193F] pl-2.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F] dark:border-[#F9B825] dark:text-[#F9B825]">
+            Ruang Tafsir &middot; Diskusi Terbuka
+          </div>
+          <span
+            className="quote-spring-mark h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-[#1C193F] bg-[#FFFDF5] text-[#1C193F] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+            aria-hidden="true"
+          >
+            <Quote className="h-4 w-4 fill-current" />
+          </span>
         </div>
 
         <h2
@@ -189,8 +281,106 @@ export function RuangTafsir({
         </p>
       </div>
 
-      {/* Form + Newspaper-style Comments List */}
+      {/* Poll + Form + Newspaper-style Comments List */}
       <div className="p-6 sm:p-8">
+        {/* Compact 1-Click Interactive Reader Poll */}
+        <div className="mb-7 rounded-sm border-2 border-[#1C193F]/20 bg-[#FAFAFA] p-4 dark:border-[#F9B825]/35 dark:bg-[#12102B] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
+              <BarChart3 className="h-3.5 w-3.5" />
+              Jajak Pendapat Pembaca &middot; 1-Klik
+            </span>
+            <span className="text-[11px] font-bold tabular-nums text-[#1C193F]/65 dark:text-[#CBD5E1]">
+              {selectedOption !== null
+                ? `${totalVotes} suara tercatat`
+                : "Pilih 1 opsi"}
+            </span>
+          </div>
+
+          <p className="mt-2 font-serif text-[15.5px] font-bold leading-snug text-[#1C193F] dark:text-[#F8FAFC]">
+            {activePoll.question}
+          </p>
+
+          <div className="mt-3.5 space-y-2.5" role="radiogroup" aria-label={activePoll.question}>
+            {activePoll.options.map((option, idx) => {
+              const isSelected = selectedOption === idx;
+              const hasVoted = selectedOption !== null;
+              const pct =
+                hasVoted && totalVotes > 0
+                  ? Math.round((pollCounts[idx] / totalVotes) * 100)
+                  : 0;
+
+              return (
+                <button
+                  key={`${idx}-${option}`}
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  onClick={() => handleVote(idx)}
+                  className={`tactile-btn group relative w-full overflow-hidden rounded-[2px] border-2 px-3.5 py-2.5 text-left transition ${
+                    isSelected
+                      ? "border-[#1C193F] bg-white dark:border-[#F9B825] dark:bg-[#1E1B4B]"
+                      : "border-[#1C193F]/20 bg-white hover:border-[#1C193F] hover:bg-[#F9B825]/10 dark:border-white/20 dark:bg-[#1A173C] dark:hover:border-[#F9B825] dark:hover:bg-[#24204F]"
+                  }`}
+                >
+                  {/* Animated Percentage Bar */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isSelected
+                        ? "bg-[#F9B825]/45 dark:bg-[#F9B825]/30"
+                        : "bg-[#1C193F]/10 dark:bg-white/10"
+                    }`}
+                    style={{ width: hasVoted ? `${pct}%` : "0%" }}
+                  />
+
+                  <span className="relative z-10 flex items-center justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span
+                        className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                          isSelected
+                            ? "border-[#1C193F] bg-[#1C193F] text-[#F9B825] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+                            : "border-[#1C193F]/35 group-hover:border-[#1C193F] dark:border-[#CBD5E1]/55 dark:group-hover:border-[#F9B825]"
+                        }`}
+                      >
+                        {isSelected && <Check className="h-2.5 w-2.5" strokeWidth={3.2} />}
+                      </span>
+                      <span
+                        className={`text-[13px] leading-snug ${
+                          isSelected
+                            ? "font-extrabold text-[#1C193F] dark:text-[#F8FAFC]"
+                            : "font-semibold text-[#1C193F]/90 dark:text-[#E2E8F0]"
+                        }`}
+                      >
+                        {option}
+                      </span>
+                    </span>
+
+                    {hasVoted && (
+                      <span
+                        className={`shrink-0 text-xs font-extrabold tabular-nums ${
+                          isSelected
+                            ? "text-[#1C193F] dark:text-[#F9B825]"
+                            : "text-[#1C193F]/75 dark:text-[#CBD5E1]"
+                        }`}
+                      >
+                        {pct}%
+                      </span>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {selectedOption !== null && (
+            <p className="mt-2.5 text-[11px] font-medium text-[#1C193F]/65 dark:text-[#CBD5E1]/80">
+              Terima kasih sudah berpartisipasi! Klik opsi lain jika ingin mengubah
+              pilihanmu, atau lanjutkan argumenmu di kolom komentar di bawah.
+            </p>
+          )}
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -206,7 +396,7 @@ export function RuangTafsir({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Contoh: Dita Putri"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F9B825]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
 
@@ -223,7 +413,7 @@ export function RuangTafsir({
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 placeholder="Contoh: Mahasiswa Komunikasi"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F9B825]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
           </div>
@@ -241,7 +431,7 @@ export function RuangTafsir({
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Tulis tafsir, pengalaman, atau sanggahanmu dengan santun dan argumentatif..."
-              className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm leading-relaxed text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F9B825]"
+              className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm leading-relaxed text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
             />
           </div>
 

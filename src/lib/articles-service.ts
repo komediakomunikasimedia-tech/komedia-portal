@@ -63,8 +63,41 @@ function normalizeYoutubeEmbed(url: string | null): string | undefined {
   }
 }
 
+function parsePollOptions(raw: unknown): string[] {
+  if (Array.isArray(raw)) {
+    return raw
+      .map((item) => (typeof item === "string" ? item.trim() : ""))
+      .filter(Boolean)
+      .slice(0, 3);
+  }
+  if (typeof raw === "string") {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return parsed
+          .map((item) => (typeof item === "string" ? item.trim() : ""))
+          .filter(Boolean)
+          .slice(0, 3);
+      }
+    } catch {
+      return trimmed
+        .split(/\r?\n|\|/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 3);
+    }
+  }
+  return [];
+}
+
 function mapDbArticle(row: DbArticleRow): Article {
   const category = normalizeCategorySlug(row.category);
+  const pollQuestion = row.poll_question?.trim() ?? "";
+  const pollOptions = parsePollOptions(row.poll_options);
+  const hasCustomPoll = pollQuestion.length > 0 && pollOptions.length >= 2;
+
   return {
     id: row.id,
     slug: row.slug,
@@ -97,6 +130,9 @@ function mapDbArticle(row: DbArticleRow): Article {
         "Bagaimana sudut pandangmu terhadap topik ini?",
       context:
         "Sampaikan tanggapan, pengalaman, atau sanggahanmu secara terbuka dan santun di Ruang Tafsir.",
+      poll: hasCustomPoll
+        ? { question: pollQuestion, options: pollOptions }
+        : undefined,
       starterComments: [],
     },
   };

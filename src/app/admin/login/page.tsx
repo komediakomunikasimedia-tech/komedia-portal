@@ -107,7 +107,7 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@komedia.id"
-              className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F9B825]"
+              className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
             />
           </div>
 
@@ -127,7 +127,7 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Masukkan password"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 pr-10 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#F9B825]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 pr-10 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
               <button
                 type="button"

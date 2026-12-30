@@ -8,6 +8,7 @@ import {
   Clock,
   MessageSquareText,
   Play,
+  Quote,
   RotateCcw,
 } from "lucide-react";
 import type { Article } from "@/data/articles";
@@ -69,6 +70,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
   const pairLeft = filtered[1];
   const pairRight = filtered[2];
   const streamArticles = filtered.slice(3);
+  const filterAnimKey = `${activeCategory ?? "all"}::${searchQuery.trim().toLowerCase()}`;
 
   return (
     <section
@@ -181,10 +183,13 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
               )}
             </RevealOnScroll>
           ) : (
-            <div className="space-y-8">
+            <div key={filterAnimKey} className="space-y-8">
               {/* 1. Asymmetric Lead Editorial Card */}
               {leadArticle && (
-                <RevealOnScroll>
+                <div
+                  className="filter-stagger-item"
+                  style={{ "--filter-delay": "0ms" } as React.CSSProperties}
+                >
                   {(() => {
                     const cat = getCategoryMeta(leadArticle.category);
                     return (
@@ -241,16 +246,16 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                       </article>
                     );
                   })()}
-                </RevealOnScroll>
+                </div>
               )}
 
               {/* 2. Asymmetric 7/5 Split Pair (Zine Contrast Block) */}
               {(pairLeft || pairRight) && (
                 <div className="grid gap-6 md:grid-cols-12">
                   {pairLeft && (
-                    <RevealOnScroll
-                      delay={60}
-                      className={pairRight ? "md:col-span-7" : "md:col-span-12"}
+                    <div
+                      style={{ "--filter-delay": "70ms" } as React.CSSProperties}
+                      className={`filter-stagger-item ${pairRight ? "md:col-span-7" : "md:col-span-12"}`}
                     >
                       {(() => {
                         const cat = getCategoryMeta(pairLeft.category);
@@ -300,11 +305,14 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                           </article>
                         );
                       })()}
-                    </RevealOnScroll>
+                    </div>
                   )}
 
                   {pairRight && (
-                    <RevealOnScroll delay={130} className="md:col-span-5">
+                    <div
+                      style={{ "--filter-delay": "135ms" } as React.CSSProperties}
+                      className="filter-stagger-item md:col-span-5"
+                    >
                       {(() => {
                         const cat = getCategoryMeta(pairRight.category);
                         return (
@@ -351,7 +359,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                           </article>
                         );
                       })()}
-                    </RevealOnScroll>
+                    </div>
                   )}
                 </div>
               )}
@@ -363,10 +371,14 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                     const cat = getCategoryMeta(article.category);
                     const isCompact = idx % 3 === 2;
                     return (
-                      <RevealOnScroll
+                      <div
                         key={article.slug}
-                        delay={Math.min(idx * 45, 180)}
-                        className="py-6"
+                        style={
+                          {
+                            "--filter-delay": `${Math.min(180 + idx * 55, 420)}ms`,
+                          } as React.CSSProperties
+                        }
+                        className="filter-stagger-item py-6"
                       >
                         <article>
                           <Link
@@ -455,7 +467,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                             </div>
                           </Link>
                         </article>
-                      </RevealOnScroll>
+                      </div>
                     );
                   })}
                 </div>
@@ -467,19 +479,27 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
         {/* Hairline-Separated Editorial Sidebar (4 cols) */}
         <aside className="space-y-9 lg:col-span-4 lg:border-l-2 lg:border-[#1C193F]/15 lg:pl-8 dark:lg:border-white/15">
           {/* Ruang Tafsir Signature Module (Playful Yellow Card) */}
-          <RevealOnScroll className="border-[3px] border-[#1C193F] bg-[#F9B825] p-5 text-[#1C193F] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#1C193F] dark:text-white dark:shadow-[6px_6px_0px_rgba(249,184,37,0.3)] sm:p-6">
-            <div className="flex items-center gap-2.5 border-b-2 border-[#1C193F] pb-3.5 dark:border-[#F9B825]">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] bg-[#1C193F] text-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]">
-                <MessageSquareText className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F]/80 dark:text-[#F9B825]">
-                  Rubrik Diskusi
-                </p>
-                <h3 className="font-serif text-lg font-bold leading-none text-[#1C193F] dark:text-white">
-                  Ruang Tafsir
-                </h3>
+          <RevealOnScroll className="ruang-tafsir-card border-[3px] border-[#1C193F] bg-[#F9B825] p-5 text-[#1C193F] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#1C193F] dark:text-white dark:shadow-[6px_6px_0px_rgba(249,184,37,0.3)] sm:p-6">
+            <div className="flex items-center justify-between gap-2.5 border-b-2 border-[#1C193F] pb-3.5 dark:border-[#F9B825]">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] bg-[#1C193F] text-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]">
+                  <MessageSquareText className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1C193F]/80 dark:text-[#F9B825]">
+                    Rubrik Diskusi
+                  </p>
+                  <h3 className="font-serif text-lg font-bold leading-none text-[#1C193F] dark:text-white">
+                    Ruang Tafsir
+                  </h3>
+                </div>
               </div>
+              <span
+                className="quote-spring-mark h-7 w-7 shrink-0 items-center justify-center rounded-md border-[1.5px] border-[#1C193F] bg-[#FFFDF5] text-[#1C193F] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+                aria-hidden="true"
+              >
+                <Quote className="h-3.5 w-3.5 fill-current" />
+              </span>
             </div>
 
             {ruangTafsirPicks.length === 0 ? (

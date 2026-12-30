@@ -22,6 +22,14 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -36,6 +44,42 @@
   .dark body {
     background-color: #0E0C22;
     color: #F4F1E8;
+  }
+
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .dark textarea,
+  .dark select {
+    background-color: #12102B;
+    color: #F8FAFC;
+    caret-color: #F9B825;
+  }
+
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+  .dark textarea:focus,
+  .dark select:focus {
+    background-color: #1E1B4B;
+    color: #F8FAFC;
+  }
+
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"])::placeholder,
+  .dark textarea::placeholder {
+    color: #CBD5E1;
+    opacity: 0.72;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark textarea:-webkit-autofill,
+  .dark textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F8FAFC;
+    -webkit-box-shadow: 0 0 0px 1000px #1E1B4B inset;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  .dark select option {
+    background-color: #12102B;
+    color: #F8FAFC;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -156,6 +200,84 @@
 .quote-reveal[data-visible="true"] .quote-mark-badge {
   opacity: 1;
   transform: scale(1) rotate(0deg);
+}
+
+/* Signature KOMEDIA quote-mark spring/tilt on hover */
+.quote-spring-mark {
+  display: inline-flex;
+  transform-origin: center;
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    color 220ms ease;
+  will-change: transform;
+}
+
+.quote-reveal[data-visible="true"]:hover .quote-mark-badge,
+.quote-reveal[data-visible="true"]:focus-within .quote-mark-badge,
+.article-pullquote:hover .quote-mark-badge,
+.article-pullquote:focus-within .quote-mark-badge,
+.ruang-tafsir-box:hover .quote-spring-mark,
+.ruang-tafsir-box:focus-within .quote-spring-mark,
+.ruang-tafsir-card:hover .quote-spring-mark {
+  transform: scale(1.12) rotate(-10deg) translateY(-2px);
+  transition-delay: 0ms;
+}
+
+.article-pullquote:hover .quote-mark-badge {
+  box-shadow: 3px 3px 0px #1C193F;
+}
+
+.dark .article-pullquote:hover .quote-mark-badge {
+  box-shadow: 3px 3px 0px rgba(249, 184, 37, 0.45);
+}
+
+/* Staggered fade-up transition when switching rubric filters */
+@keyframes komedia-filter-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.filter-stagger-item {
+  opacity: 0;
+  animation: komedia-filter-fade-up 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--filter-delay, 0ms) both;
+  will-change: transform, opacity;
+}
+
+/* Modal entrance for Kutip & Bagikan preview */
+@keyframes komedia-modal-backdrop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes komedia-modal-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: komedia-modal-backdrop 200ms ease-out both;
+}
+
+.animate-modal-pop {
+  animation: komedia-modal-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Hero Slider Progress Bar */
@@ -528,6 +650,9 @@
   .animate-logo-kinetic,
   .word-reveal-inner,
   .animate-stagger-up,
+  .filter-stagger-item,
+  .animate-modal-backdrop,
+  .animate-modal-pop,
   .editorial-skeleton {
     animation: none !important;
     opacity: 1 !important;

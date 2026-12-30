@@ -78,6 +78,15 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
   const [discussionPrompt, setDiscussionPrompt] = useState(
     initialData?.discussion_prompt ?? ""
   );
+  const initialPollOptions = Array.isArray(initialData?.poll_options)
+    ? initialData.poll_options
+    : [];
+  const [pollQuestion, setPollQuestion] = useState(
+    initialData?.poll_question ?? ""
+  );
+  const [pollOption1, setPollOption1] = useState(initialPollOptions[0] ?? "");
+  const [pollOption2, setPollOption2] = useState(initialPollOptions[1] ?? "");
+  const [pollOption3, setPollOption3] = useState(initialPollOptions[2] ?? "");
   const [status, setStatus] = useState<ArticleStatus>(
     initialData?.status === "published" ? "published" : "draft"
   );
@@ -182,9 +191,43 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       return;
     }
 
+    const cleanedPollOptions = [pollOption1, pollOption2, pollOption3]
+      .map((opt) => opt.trim())
+      .filter(Boolean);
+    const trimmedPollQuestion = pollQuestion.trim();
+
+    if (trimmedPollQuestion && cleanedPollOptions.length < 2) {
+      setError(
+        "Untuk mengaktifkan Jajak Pendapat (Polling), mohon isi minimal 2 opsi jawaban."
+      );
+      return;
+    }
+
     setSaving(true);
 
-    const payload = {
+    const hasPollInput =
+      trimmedPollQuestion.length > 0 || cleanedPollOptions.length > 0;
+    const hasExistingPollColumns =
+      initialData !== undefined &&
+      ("poll_question" in initialData || "poll_options" in initialData);
+
+    const payload: {
+      title: string;
+      slug: string;
+      category: CategorySlug;
+      summary: string;
+      content: string;
+      image_url: string | null;
+      video_url: string | null;
+      reporter: string;
+      editor: string;
+      visual_credit: string;
+      discussion_prompt: string | null;
+      poll_question?: string | null;
+      poll_options?: string[] | null;
+      status: ArticleStatus;
+      is_headline: boolean;
+    } = {
       title: title.trim(),
       slug: cleanSlug,
       category,
@@ -200,18 +243,39 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       is_headline: isHeadline,
     };
 
+    if (hasPollInput || hasExistingPollColumns) {
+      payload.poll_question =
+        trimmedPollQuestion && cleanedPollOptions.length >= 2
+          ? trimmedPollQuestion
+          : null;
+      payload.poll_options =
+        trimmedPollQuestion && cleanedPollOptions.length >= 2
+          ? cleanedPollOptions
+          : null;
+    }
+
     try {
+      const formatSaveError = (err: { code?: string; message: string }) => {
+        if (err.code === "23505") {
+          return "Slug sudah digunakan artikel lain. Silakan ubah slug agar unik.";
+        }
+        if (
+          err.code === "42703" ||
+          err.message.includes("poll_question") ||
+          err.message.includes("poll_options")
+        ) {
+          return "Kolom poll_question / poll_options belum ada di tabel articles Supabase. Jalankan: ALTER TABLE articles ADD COLUMN IF NOT EXISTS poll_question text, ADD COLUMN IF NOT EXISTS poll_options jsonb;";
+        }
+        return err.message;
+      };
+
       if (mode === "create") {
         const { error: insertErr } = await supabase
           .from("articles")
           .insert(payload);
 
         if (insertErr) {
-          setError(
-            insertErr.code === "23505"
-              ? "Slug sudah digunakan artikel lain. Silakan ubah slug agar unik."
-              : `Gagal menyimpan berita: ${insertErr.message}`
-          );
+          setError(`Gagal menyimpan berita: ${formatSaveError(insertErr)}`);
           setSaving(false);
           return;
         }
@@ -222,11 +286,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
           .eq("id", initialData.id);
 
         if (updateErr) {
-          setError(
-            updateErr.code === "23505"
-              ? "Slug sudah digunakan artikel lain. Silakan ubah slug agar unik."
-              : `Gagal memperbarui berita: ${updateErr.message}`
-          );
+          setError(`Gagal memperbarui berita: ${formatSaveError(updateErr)}`);
           setSaving(false);
           return;
         }
@@ -306,7 +366,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="Contoh: Jebakan Algoritma FYP di Kalangan Mahasiswa"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#1C193F] placeholder:font-normal placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#1C193F] placeholder:font-normal placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
 
@@ -321,8 +381,8 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                   (otomatis terisi dari judul)
                 </span>
               </label>
-              <div className="flex items-center rounded-sm border border-slate-300 bg-slate-50 dark:border-white/20 dark:bg-[#24204F]">
-                <span className="border-r border-slate-300 px-3 py-2.5 text-xs font-mono text-slate-500 dark:border-white/15 dark:text-white/50">
+              <div className="flex items-center rounded-sm border border-slate-300 bg-slate-50 dark:border-[#F9B825]/35 dark:bg-[#12102B]">
+                <span className="border-r border-slate-300 px-3 py-2.5 text-xs font-mono text-slate-500 dark:border-white/15 dark:text-[#CBD5E1]/70">
                   /berita/
                 </span>
                 <input
@@ -336,7 +396,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                   }}
                   onBlur={() => setSlug(slugify(slug))}
                   placeholder="judul-berita-anda"
-                  className="w-full bg-transparent px-3 py-2.5 text-xs font-mono text-[#1C193F] focus:outline-none dark:text-white"
+                  className="w-full bg-transparent px-3 py-2.5 text-xs font-mono text-[#1C193F] placeholder:text-slate-400 focus:outline-none dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:bg-[#1E1B4B]"
                 />
               </div>
             </div>
@@ -356,7 +416,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
                 placeholder="1–2 kalimat inti berita yang tampil di kartu beranda dan preview..."
-                className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
+                className="w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
 
@@ -386,28 +446,116 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Tulis isi artikel lengkap di sini..."
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
           </div>
 
-          {/* Pertanyaan Pemantik Ruang Tafsir */}
-          <div className="rounded-sm border border-slate-200 border-l-4 border-l-[#F9B825] bg-white p-5 dark:border-white/10 dark:border-l-[#F9B825] dark:bg-[#161333] sm:p-6">
-            <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
-              Pertanyaan Pemantik Ruang Tafsir
-            </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-white/60">
-              Pertanyaan diskusi terbuka yang akan tampil di kotak Ruang Tafsir
-              di bawah artikel.
-            </p>
-            <textarea
-              id="field-discussion"
-              rows={2}
-              value={discussionPrompt}
-              onChange={(e) => setDiscussionPrompt(e.target.value)}
-              placeholder="Contoh: Menurutmu, apakah algoritma media sosial membantu atau justru membatasi wawasan kita?"
-              className="mt-3 w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
-            />
+          {/* Pertanyaan Pemantik Ruang Tafsir & Polling Opsional */}
+          <div className="space-y-5 rounded-sm border border-slate-200 border-l-4 border-l-[#F9B825] bg-white p-5 dark:border-white/10 dark:border-l-[#F9B825] dark:bg-[#161333] sm:p-6">
+            <div>
+              <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
+                Pertanyaan Pemantik Ruang Tafsir
+              </h2>
+              <p className="mt-1 text-xs text-slate-500 dark:text-white/60">
+                Pertanyaan diskusi terbuka yang akan tampil di kotak Ruang Tafsir
+                di bawah artikel.
+              </p>
+              <textarea
+                id="field-discussion"
+                rows={2}
+                value={discussionPrompt}
+                onChange={(e) => setDiscussionPrompt(e.target.value)}
+                placeholder="Contoh: Menurutmu, apakah algoritma media sosial membantu atau justru membatasi wawasan kita?"
+                className="mt-3 w-full resize-none rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
+              />
+            </div>
+
+            <div className="border-t border-slate-200 pt-4 dark:border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:text-[#F9B825]">
+                  Jajak Pendapat Pembaca / Polling (Opsional)
+                </h3>
+                <span className="rounded-sm bg-[#F9B825]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#9A6B00] dark:text-[#F9B825]">
+                  Tampil di Ruang Tafsir
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-slate-500 dark:text-white/60">
+                Kosongkan jika ingin menggunakan polling reflektif bawaan. Disimpan
+                ke kolom <code className="rounded-sm bg-slate-200 px-1 dark:bg-white/10">poll_question</code>{" "}
+                &amp; <code className="rounded-sm bg-slate-200 px-1 dark:bg-white/10">poll_options</code>.
+              </p>
+
+              <div className="mt-3 space-y-3">
+                <div>
+                  <label
+                    htmlFor="field-poll-question"
+                    className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-white/75"
+                  >
+                    Pertanyaan Jajak Pendapat
+                  </label>
+                  <input
+                    id="field-poll-question"
+                    type="text"
+                    value={pollQuestion}
+                    onChange={(e) => setPollQuestion(e.target.value)}
+                    placeholder="Contoh: Menurutmu, apakah kafe layak menggantikan ruang publik kota?"
+                    className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
+                  />
+                </div>
+
+                <div className="grid gap-2.5 sm:grid-cols-3">
+                  <div>
+                    <label
+                      htmlFor="field-poll-opt-1"
+                      className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-white/75"
+                    >
+                      Opsi Jawaban 1
+                    </label>
+                    <input
+                      id="field-poll-opt-1"
+                      type="text"
+                      value={pollOption1}
+                      onChange={(e) => setPollOption1(e.target.value)}
+                      placeholder="Ya, sangat membantu"
+                      className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="field-poll-opt-2"
+                      className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-white/75"
+                    >
+                      Opsi Jawaban 2
+                    </label>
+                    <input
+                      id="field-poll-opt-2"
+                      type="text"
+                      value={pollOption2}
+                      onChange={(e) => setPollOption2(e.target.value)}
+                      placeholder="Tergantung kondisi"
+                      className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="field-poll-opt-3"
+                      className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-white/75"
+                    >
+                      Opsi Jawaban 3
+                    </label>
+                    <input
+                      id="field-poll-opt-3"
+                      type="text"
+                      value={pollOption3}
+                      onChange={(e) => setPollOption3(e.target.value)}
+                      placeholder="Tidak, kota harus turun tangan"
+                      className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -430,7 +578,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 id="field-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as CategorySlug)}
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat.slug} value={cat.slug}>
@@ -451,7 +599,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 id="field-status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ArticleStatus)}
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white dark:focus:border-[#F9B825]"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               >
                 <option value="draft">Draft (Belum Tayang)</option>
                 <option value="published">Published (Tayang Publik)</option>
@@ -547,7 +695,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="https://..."
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
           </div>
@@ -598,7 +746,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={reporter}
                 onChange={(e) => setReporter(e.target.value)}
                 placeholder="Contoh: Muhammad Radi"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
 
@@ -616,7 +764,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={editor}
                 onChange={(e) => setEditor(e.target.value)}
                 placeholder="Contoh: Adzka Ghaziyah"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
 
@@ -634,7 +782,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 value={visualCredit}
                 onChange={(e) => setVisualCredit(e.target.value)}
                 placeholder="Contoh: Mohamad Ramdhan"
-                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-white/20 dark:bg-[#24204F] dark:text-white"
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
               />
             </div>
           </div>

@@ -10,7 +10,6 @@ import {
   MessageSquareText,
   PenTool,
   Play,
-  Quote,
   UserCheck,
 } from "lucide-react";
 import { ARTICLES } from "@/data/articles";
@@ -20,11 +19,11 @@ import {
 } from "@/lib/articles-service";
 import { SITE_TAGLINES, getCategoryMeta } from "@/lib/categories";
 import { RuangTafsir } from "@/components/RuangTafsir";
+import { PullQuoteCard } from "@/components/PullQuoteCard";
 import { ShareBar } from "@/components/ShareBar";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import {
   AnimatedWords,
-  QuoteReveal,
   RevealOnScroll,
 } from "@/components/MotionPrimitives";
 
@@ -246,28 +245,15 @@ export default async function ArticlePage({
                   );
                 }
 
-                if (block.type === "quote") {
+                if (block.type === "quote" && block.content) {
                   return (
-                    <QuoteReveal
+                    <PullQuoteCard
                       key={index}
-                      ariaLabel="Kutipan Sorotan"
-                      className="article-pullquote"
-                    >
-                      <span
-                        className="quote-mark-badge mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#1C193F] bg-[#FFFDF5] text-[#1C193F] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
-                        aria-hidden="true"
-                      >
-                        <Quote className="h-5 w-5 fill-current" />
-                      </span>
-                      <p className="text-[#1C193F] dark:text-white">
-                        &ldquo;{block.content}&rdquo;
-                      </p>
-                      {block.attribution && (
-                        <footer className="font-sans text-[11px] font-extrabold uppercase not-italic tracking-[0.12em] text-[#1C193F]/80 dark:text-[#F9B825]">
-                          — {block.attribution}
-                        </footer>
-                      )}
-                    </QuoteReveal>
+                      quote={block.content}
+                      attribution={block.attribution}
+                      articleTitle={article.title}
+                      articleSlug={article.slug}
+                    />
                   );
                 }
 
@@ -365,6 +351,7 @@ export default async function ArticlePage({
             slug={article.slug}
             question={article.ruangTafsir.question}
             context={article.ruangTafsir.context}
+            poll={article.ruangTafsir.poll}
             starterComments={article.ruangTafsir.starterComments}
           />
         </div>

@@ -15,6 +15,8 @@ export type DbArticleRow = {
   editor: string;
   visual_credit: string;
   discussion_prompt: string | null;
+  poll_question?: string | null;
+  poll_options?: string[] | null;
   is_headline: boolean;
   status: ArticleStatus;
   created_at: string;
@@ -46,6 +48,8 @@ export type Database = {
           editor: string;
           visual_credit: string;
           discussion_prompt?: string | null;
+          poll_question?: string | null;
+          poll_options?: string[] | null;
           is_headline?: boolean;
           status?: ArticleStatus;
           created_at?: string;

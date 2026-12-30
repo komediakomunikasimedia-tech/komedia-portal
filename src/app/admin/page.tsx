@@ -211,7 +211,7 @@ export default function AdminDashboardPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul, slug, reporter..."
-            className="h-9 w-full rounded-sm border border-slate-300 bg-white pl-9 pr-3 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:outline-none dark:border-white/20 dark:bg-[#161333] dark:text-white"
+            className="h-9 w-full rounded-sm border border-slate-300 bg-white pl-9 pr-3 text-xs text-[#1C193F] placeholder:text-slate-400 focus:border-[#1C193F] focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
           />
         </div>
       </div>

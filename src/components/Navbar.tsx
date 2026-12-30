@@ -186,7 +186,7 @@ export function Navbar() {
                 onSubmit={handleSearchSubmit}
                 className={`flex items-center overflow-hidden rounded-[2px] border-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   searchOpen
-                    ? "w-56 border-[#1C193F] bg-[#FFFDF5] dark:border-[#F9B825] dark:bg-[#1C193F] xl:w-64"
+                    ? "w-56 border-[#1C193F] bg-[#FFFDF5] dark:border-[#F9B825] dark:bg-[#12102B] xl:w-64"
                     : "w-9 border-[#1C193F] bg-[#F9B825] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-[#F9B825]/60 dark:bg-transparent dark:hover:border-[#F9B825]"
                 }`}
               >
@@ -217,7 +217,7 @@ export function Navbar() {
                   placeholder="Cari cerita, topik..."
                   aria-label="Cari berita"
                   tabIndex={searchOpen ? 0 : -1}
-                  className={`h-9 bg-transparent pr-3 text-xs font-semibold text-[#1C193F] placeholder:text-[#1C193F]/50 focus:outline-none dark:text-white dark:placeholder:text-white/45 transition-all duration-200 ${
+                  className={`h-9 bg-transparent pr-3 text-xs font-semibold text-[#1C193F] placeholder:text-[#1C193F]/55 focus:outline-none dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/75 dark:focus:bg-[#1E1B4B] transition-all duration-200 ${
                     searchOpen ? "w-full opacity-100" : "w-0 opacity-0 pointer-events-none"
                   }`}
                 />
@@ -368,7 +368,7 @@ export function Navbar() {
               {/* Mobile Search */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="relative mb-5 flex items-center border-2 border-[#1C193F] bg-white dark:border-[#F9B825]/60 dark:bg-white/5"
+                className="relative mb-5 flex items-center border-2 border-[#1C193F] bg-white dark:border-[#F9B825]/70 dark:bg-[#12102B]"
               >
                 <input
                   ref={mobileInputRef}
@@ -376,7 +376,7 @@ export function Navbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Cari cerita, topik, atau reporter..."
-                  className="h-11 w-full bg-transparent pl-3.5 pr-2 text-sm text-[#1C193F] placeholder:text-[#1C193F]/45 focus:outline-none dark:text-white dark:placeholder:text-white/45"
+                  className="h-11 w-full bg-transparent pl-3.5 pr-2 text-sm text-[#1C193F] placeholder:text-[#1C193F]/50 focus:outline-none dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/75 dark:focus:bg-[#1E1B4B]"
                   tabIndex={mobileOpen ? 0 : -1}
                 />
                 <button

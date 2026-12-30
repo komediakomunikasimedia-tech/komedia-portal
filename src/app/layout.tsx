@@ -35,10 +35,11 @@ export const metadata: Metadata = {
     "KOMEDIA (Komunikasi Media): portal feature journalism dengan tagline Stories Beyond the Surface. Mengulas rubrik Society & Culture, Environment & Public Spaces, Lifestyle, dan Human Interest.",
   icons: {
     icon: [
-      { url: "/logo-komedia.jpg", type: "image/jpeg" },
+      { url: "/logo-komedia.jpg", type: "image/jpeg", sizes: "any" },
+      { url: "/logo-komedia.jpg", type: "image/jpeg", sizes: "32x32" },
     ],
-    shortcut: "/logo-komedia.jpg",
-    apple: "/logo-komedia.jpg",
+    shortcut: [{ url: "/logo-komedia.jpg", type: "image/jpeg" }],
+    apple: [{ url: "/logo-komedia.jpg", type: "image/jpeg", sizes: "180x180" }],
   },
 };
 

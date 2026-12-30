@@ -42,6 +42,10 @@ export interface Article {
   ruangTafsir: {
     question: string;
     context: string;
+    poll?: {
+      question: string;
+      options: string[];
+    };
     starterComments: StarterComment[];
   };
 }
