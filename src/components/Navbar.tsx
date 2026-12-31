@@ -155,13 +155,31 @@ export function Navbar() {
             ))}
 
             <span
-              className="mx-1.5 h-5 w-[1.5px] shrink-0 bg-[#1C193F]/30 dark:bg-white/25"
+              className="mx-1 h-5 w-[1.5px] shrink-0 bg-[#1C193F]/30 dark:bg-white/25"
               aria-hidden="true"
             />
 
             <Link
+              href="/arsip"
+              className={`group relative flex h-[74px] shrink-0 items-center px-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.05em] whitespace-nowrap transition-opacity active:scale-[0.97] xl:px-3 xl:text-[12px] ${
+                pathname === "/arsip"
+                  ? "text-[#1C193F] dark:text-[#F9B825]"
+                  : "text-[#1C193F]/85 hover:text-[#1C193F] dark:text-white/80 dark:hover:text-[#F9B825]"
+              }`}
+            >
+              <span>Arsip</span>
+              <span
+                className={`absolute bottom-0 left-2.5 right-2.5 h-[4px] origin-left bg-[#1C193F] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#F9B825] xl:left-3 xl:right-3 ${
+                  pathname === "/arsip"
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                }`}
+              />
+            </Link>
+
+            <Link
               href="/tentang"
-              className={`group relative flex h-[74px] shrink-0 items-center px-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.05em] whitespace-nowrap transition-opacity active:scale-[0.97] xl:px-3.5 xl:text-[12px] ${
+              className={`group relative flex h-[74px] shrink-0 items-center px-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.05em] whitespace-nowrap transition-opacity active:scale-[0.97] xl:px-3 xl:text-[12px] ${
                 pathname === "/tentang"
                   ? "text-[#1C193F] dark:text-[#F9B825]"
                   : "text-[#1C193F]/85 hover:text-[#1C193F] dark:text-white/80 dark:hover:text-[#F9B825]"
@@ -169,7 +187,7 @@ export function Navbar() {
             >
               <span>Tentang</span>
               <span
-                className={`absolute bottom-0 left-2.5 right-2.5 h-[4px] origin-left bg-[#1C193F] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#F9B825] xl:left-3.5 xl:right-3.5 ${
+                className={`absolute bottom-0 left-2.5 right-2.5 h-[4px] origin-left bg-[#1C193F] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#F9B825] xl:left-3 xl:right-3 ${
                   pathname === "/tentang"
                     ? "scale-x-100"
                     : "scale-x-0 group-hover:scale-x-100"
@@ -428,11 +446,33 @@ export function Navbar() {
                   </Link>
                 ))}
                 <Link
-                  href="/tentang"
+                  href="/arsip"
                   onClick={() => setMobileOpen(false)}
                   tabIndex={mobileOpen ? 0 : -1}
                   style={{
                     transitionDelay: mobileOpen ? "220ms" : "0ms",
+                  }}
+                  className={`group flex items-center justify-between py-3.5 transition-all duration-300 active:translate-x-1 ${
+                    mobileOpen
+                      ? "translate-x-0 opacity-100"
+                      : "-translate-x-2 opacity-0"
+                  }`}
+                >
+                  <span className="font-serif text-[17px] font-bold text-[#1C193F] dark:text-[#F9B825]">
+                    <span className="editorial-headline-link editorial-headline-link-sm">
+                      Arsip Dokumentasi Liputan
+                    </span>
+                  </span>
+                  <span className="text-sm font-extrabold text-[#1C193F]/60 transition-transform duration-200 group-hover:translate-x-1 dark:text-[#F9B825]/75">
+                    →
+                  </span>
+                </Link>
+                <Link
+                  href="/tentang"
+                  onClick={() => setMobileOpen(false)}
+                  tabIndex={mobileOpen ? 0 : -1}
+                  style={{
+                    transitionDelay: mobileOpen ? "260ms" : "0ms",
                   }}
                   className={`group flex items-center justify-between py-3.5 transition-all duration-300 active:translate-x-1 ${
                     mobileOpen

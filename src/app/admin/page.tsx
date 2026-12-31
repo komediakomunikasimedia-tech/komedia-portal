@@ -11,6 +11,7 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
+import { ArchiveManager } from "@/components/admin/ArchiveManager";
 import { getCategoryMeta } from "@/lib/categories";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type { DbArticleRow } from "@/lib/supabase/types";
@@ -28,6 +29,7 @@ function formatShortDate(iso: string): string {
 }
 
 export default function AdminDashboardPage() {
+  const [activeTab, setActiveTab] = useState<"articles" | "archives">("articles");
   const [articles, setArticles] = useState<DbArticleRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -120,29 +122,74 @@ export default function AdminDashboardPage() {
             Manajemen Konten Supabase
           </p>
           <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#1C193F] dark:text-white sm:text-3xl">
-            Daftar Berita KOMEDIA
+            {activeTab === "articles"
+              ? "Daftar Berita KOMEDIA"
+              : "Arsip Dokumentasi Foto Liputan"}
           </h1>
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void loadArticles()}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-[#1C193F] transition hover:border-[#1C193F] disabled:opacity-60 dark:border-white/20 dark:bg-[#161333] dark:text-white"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-            Muat Ulang
-          </button>
-          <Link
-            href="/admin/tambah"
-            className="inline-flex items-center gap-2 rounded-sm bg-[#1C193F] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#F9B825] transition hover:bg-[#F9B825] hover:text-[#1C193F] dark:bg-[#F9B825] dark:text-[#1C193F] dark:hover:bg-white"
-          >
-            <FilePlus2 className="h-4 w-4" />
-            Tambah Berita
-          </Link>
+          {activeTab === "articles" && (
+            <>
+              <button
+                type="button"
+                onClick={() => void loadArticles()}
+                disabled={loading}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-[#1C193F] transition hover:border-[#1C193F] disabled:opacity-60 dark:border-white/20 dark:bg-[#161333] dark:text-white"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+                Muat Ulang
+              </button>
+              <Link
+                href="/admin/tambah"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#1C193F] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#F9B825] transition hover:bg-[#F9B825] hover:text-[#1C193F] dark:bg-[#F9B825] dark:text-[#1C193F] dark:hover:bg-white"
+              >
+                <FilePlus2 className="h-4 w-4" />
+                Tambah Berita
+              </Link>
+            </>
+          )}
         </div>
       </div>
+
+      {/* Tab Navigasi Dashboard Admin */}
+      <div
+        className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3 dark:border-white/10"
+        role="tablist"
+        aria-label="Tab manajemen admin"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "articles"}
+          onClick={() => setActiveTab("articles")}
+          className={`rounded-sm border-2 px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${
+            activeTab === "articles"
+              ? "border-[#1C193F] bg-[#1C193F] text-[#F9B825] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+              : "border-slate-300 bg-white text-[#1C193F] hover:border-[#1C193F] dark:border-white/15 dark:bg-[#161333] dark:text-white/80"
+          }`}
+        >
+          Kelola Berita ({articles.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "archives"}
+          onClick={() => setActiveTab("archives")}
+          className={`rounded-sm border-2 px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${
+            activeTab === "archives"
+              ? "border-[#1C193F] bg-[#1C193F] text-[#F9B825] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+              : "border-slate-300 bg-white text-[#1C193F] hover:border-[#1C193F] dark:border-white/15 dark:bg-[#161333] dark:text-white/80"
+          }`}
+        >
+          Kelola Arsip Foto Liputan
+        </button>
+      </div>
+
+      {activeTab === "archives" ? (
+        <ArchiveManager />
+      ) : (
+        <>
 
       {/* KPI Summary Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -399,6 +446,8 @@ export default function AdminDashboardPage() {
           </div>
         )}
       </div>
+        </>
+      )}
     </div>
   );
 }

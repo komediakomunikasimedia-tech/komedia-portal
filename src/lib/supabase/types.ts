@@ -2,6 +2,26 @@ import type { CategorySlug } from "@/lib/categories";
 
 export type ArticleStatus = "draft" | "published" | "archived";
 
+export type ArchivePhotoItem = {
+  id: string;
+  url: string;
+  caption: string;
+  storage_path?: string;
+};
+
+export type DbCoverageArchiveRow = {
+  id: string;
+  title: string;
+  slug: string;
+  coverage_date: string;
+  location: string;
+  photographer: string;
+  description: string;
+  cover_image_url: string | null;
+  photos: ArchivePhotoItem[] | null;
+  created_at: string;
+};
+
 export type DbArticleRow = {
   id: string;
   title: string;
@@ -18,6 +38,7 @@ export type DbArticleRow = {
   editorial_quote?: string | null;
   poll_question?: string | null;
   poll_options?: string[] | null;
+  archive_id?: string | null;
   is_headline: boolean;
   status: ArticleStatus;
   created_at: string;
@@ -34,6 +55,23 @@ export type DbCommentRow = {
 export type Database = {
   public: {
     Tables: {
+      coverage_archives: {
+        Row: DbCoverageArchiveRow;
+        Insert: {
+          id?: string;
+          title: string;
+          slug: string;
+          coverage_date?: string;
+          location: string;
+          photographer: string;
+          description?: string;
+          cover_image_url?: string | null;
+          photos?: ArchivePhotoItem[];
+          created_at?: string;
+        };
+        Update: Partial<DbCoverageArchiveRow>;
+        Relationships: [];
+      };
       articles: {
         Row: DbArticleRow;
         Insert: {
@@ -52,12 +90,21 @@ export type Database = {
           editorial_quote?: string | null;
           poll_question?: string | null;
           poll_options?: string[] | null;
+          archive_id?: string | null;
           is_headline?: boolean;
           status?: ArticleStatus;
           created_at?: string;
         };
         Update: Partial<DbArticleRow>;
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "articles_archive_id_fkey";
+            columns: ["archive_id"];
+            isOneToOne: false;
+            referencedRelation: "coverage_archives";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       comments: {
         Row: DbCommentRow;

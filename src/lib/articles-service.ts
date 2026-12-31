@@ -125,6 +125,7 @@ function mapDbArticle(row: DbArticleRow): Article {
     tags: [getCategoryMeta(category).name],
     blocks: parseContentToBlocks(row.content),
     editorialQuote: row.editorial_quote?.trim() || undefined,
+    archiveId: row.archive_id ?? undefined,
     ruangTafsir: {
       question:
         row.discussion_prompt ||

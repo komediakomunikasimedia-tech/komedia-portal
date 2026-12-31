@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -16,7 +16,11 @@ import {
   type CategorySlug,
 } from "@/lib/categories";
 import { getSupabaseClient } from "@/lib/supabase/client";
-import type { ArticleStatus, DbArticleRow } from "@/lib/supabase/types";
+import type {
+  ArticleStatus,
+  DbArticleRow,
+  DbCoverageArchiveRow,
+} from "@/lib/supabase/types";
 
 function slugify(text: string): string {
   return text
@@ -94,6 +98,42 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
   const [isHeadline, setIsHeadline] = useState(
     initialData?.is_headline ?? false
   );
+  const [archiveId, setArchiveId] = useState<string>(
+    initialData?.archive_id ?? ""
+  );
+  const [archiveOptions, setArchiveOptions] = useState<
+    Pick<DbCoverageArchiveRow, "id" | "title" | "slug" | "coverage_date">[]
+  >([]);
+  const [archiveLoadError, setArchiveLoadError] = useState("");
+
+  useEffect(() => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    let active = true;
+    const loadArchiveOptions = async () => {
+      const { data, error: fetchErr } = await supabase
+        .from("coverage_archives")
+        .select("id, title, slug, coverage_date")
+        .order("coverage_date", { ascending: false });
+
+      if (!active) return;
+
+      if (fetchErr) {
+        setArchiveLoadError(
+          "Daftar album belum dapat dimuat (pastikan tabel & akses coverage_archives sudah diaktifkan)."
+        );
+        return;
+      }
+
+      setArchiveOptions(data ?? []);
+    };
+
+    void loadArchiveOptions();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -214,6 +254,8 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
     const trimmedEditorialQuote = editorialQuote.trim();
     const hasExistingEditorialQuoteColumn =
       initialData !== undefined && "editorial_quote" in initialData;
+    const hasExistingArchiveColumn =
+      initialData !== undefined && "archive_id" in initialData;
 
     const payload: {
       title: string;
@@ -230,6 +272,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       editorial_quote?: string | null;
       poll_question?: string | null;
       poll_options?: string[] | null;
+      archive_id?: string | null;
       status: ArticleStatus;
       is_headline: boolean;
     } = {
@@ -263,6 +306,10 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
           : null;
     }
 
+    if (archiveId.trim().length > 0 || hasExistingArchiveColumn) {
+      payload.archive_id = archiveId.trim() || null;
+    }
+
     try {
       const formatSaveError = (err: { code?: string; message: string }) => {
         if (err.code === "23505") {
@@ -270,6 +317,9 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
         }
         if (err.code === "42703" || err.message.includes("editorial_quote")) {
           return "Kolom editorial_quote belum ada di tabel articles Supabase. Jalankan: ALTER TABLE articles ADD COLUMN IF NOT EXISTS editorial_quote text;";
+        }
+        if (err.message.includes("archive_id")) {
+          return "Kolom archive_id belum ada di tabel articles Supabase. Jalankan migrasi pada supabase/schema.sql.";
         }
         if (
           err.message.includes("poll_question") ||
@@ -666,6 +716,42 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 </p>
               </div>
             </label>
+
+            <div>
+              <label
+                htmlFor="field-archive"
+                className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
+              >
+                Tautkan Album Dokumentasi Liputan{" "}
+                <span className="font-normal normal-case text-slate-400">
+                  (opsional)
+                </span>
+              </label>
+              <select
+                id="field-archive"
+                value={archiveId}
+                onChange={(e) => setArchiveId(e.target.value)}
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
+              >
+                <option value="">— Tidak ada album tertaut —</option>
+                {archiveOptions.map((album) => (
+                  <option key={album.id} value={album.id}>
+                    {album.title}
+                    {album.coverage_date ? ` (${album.coverage_date})` : ""}
+                  </option>
+                ))}
+              </select>
+              {archiveLoadError ? (
+                <p className="mt-1 text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                  {archiveLoadError}
+                </p>
+              ) : (
+                <p className="mt-1 text-[11px] text-slate-500 dark:text-white/55">
+                  Menampilkan seksi <strong>Dokumentasi Visual Liputan</strong> di
+                  bawah artikel menuju halaman <code>/arsip</code>.
+                </p>
+              )}
+            </div>
           </div>
 
           {/* Upload Foto Thumbnail */}

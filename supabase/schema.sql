@@ -6,7 +6,24 @@
 -- 1. Pastikan ekstensi UUID tersedia
 create extension if not exists "pgcrypto";
 
--- 2. Tabel: articles
+-- 2. Tabel: coverage_archives (Arsip Dokumentasi Foto Liputan)
+create table if not exists public.coverage_archives (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  slug text not null unique,
+  coverage_date date not null default current_date,
+  location text not null,
+  photographer text not null,
+  description text not null default '',
+  cover_image_url text,
+  photos jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_coverage_archives_slug on public.coverage_archives (slug);
+create index if not exists idx_coverage_archives_date on public.coverage_archives (coverage_date desc, created_at desc);
+
+-- 3. Tabel: articles
 create table if not exists public.articles (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -30,6 +47,7 @@ create table if not exists public.articles (
   editorial_quote text,
   poll_question text,
   poll_options jsonb,
+  archive_id uuid references public.coverage_archives(id) on delete set null,
   is_headline boolean not null default false,
   status text not null default 'draft' check (
     status in ('draft', 'published', 'archived')
@@ -40,8 +58,9 @@ create table if not exists public.articles (
 create index if not exists idx_articles_slug on public.articles (slug);
 create index if not exists idx_articles_status_created on public.articles (status, created_at desc);
 create index if not exists idx_articles_category on public.articles (category);
+create index if not exists idx_articles_archive_id on public.articles (archive_id);
 
--- 3. Tabel: comments (Fitur Ruang Tafsir)
+-- 4. Tabel: comments (Fitur Ruang Tafsir)
 create table if not exists public.comments (
   id uuid primary key default gen_random_uuid(),
   article_id uuid not null references public.articles(id) on delete cascade,
@@ -53,12 +72,21 @@ create table if not exists public.comments (
 create index if not exists idx_comments_article_created on public.comments (article_id, created_at desc);
 
 -- ============================================================
--- 4. Aktifkan Row Level Security (RLS)
+-- 5. Hak Akses Dasar (GRANT) & Aktifkan Row Level Security (RLS)
 -- ============================================================
+grant select on public.coverage_archives to anon, authenticated;
+grant insert, update, delete on public.coverage_archives to authenticated;
+
+alter table public.coverage_archives enable row level security;
 alter table public.articles enable row level security;
 alter table public.comments enable row level security;
 
 -- Bersihkan policy lama jika skrip dijalankan ulang
+drop policy if exists "Publik baca arsip liputan" on public.coverage_archives;
+drop policy if exists "Admin tambah arsip liputan" on public.coverage_archives;
+drop policy if exists "Admin edit arsip liputan" on public.coverage_archives;
+drop policy if exists "Admin hapus arsip liputan" on public.coverage_archives;
+
 drop policy if exists "Publik baca artikel published" on public.articles;
 drop policy if exists "Admin kelola semua artikel" on public.articles;
 drop policy if exists "Admin baca semua artikel" on public.articles;
@@ -70,6 +98,32 @@ drop policy if exists "Publik baca komentar Ruang Tafsir" on public.comments;
 drop policy if exists "Publik kirim komentar Ruang Tafsir" on public.comments;
 drop policy if exists "Admin kelola komentar Ruang Tafsir" on public.comments;
 drop policy if exists "Admin hapus komentar Ruang Tafsir" on public.comments;
+
+-- Policy tabel coverage_archives:
+create policy "Publik baca arsip liputan"
+  on public.coverage_archives
+  for select
+  to anon, authenticated
+  using (true);
+
+create policy "Admin tambah arsip liputan"
+  on public.coverage_archives
+  for insert
+  to authenticated
+  with check (true);
+
+create policy "Admin edit arsip liputan"
+  on public.coverage_archives
+  for update
+  to authenticated
+  using (true)
+  with check (true);
+
+create policy "Admin hapus arsip liputan"
+  on public.coverage_archives
+  for delete
+  to authenticated
+  using (true);
 
 -- Policy tabel articles:
 -- A. Publik (anon & authenticated) boleh membaca artikel yang berstatus 'published'
@@ -147,7 +201,7 @@ create policy "Admin hapus komentar Ruang Tafsir"
   using (true);
 
 -- ============================================================
--- 5. Storage Bucket: media-portal + RLS Policy
+-- 6. Storage Bucket: media-portal + RLS Policy
 -- ============================================================
 insert into storage.buckets (id, name, public)
 values ('media-portal', 'media-portal', true)
@@ -189,13 +243,15 @@ create policy "Admin hapus file media-portal"
   using (bucket_id = 'media-portal');
 
 -- ============================================================
--- Migrasi tabel existing (jika tabel articles sudah dibuat sebelumnya):
+-- Migrasi tabel existing (jika tabel sudah dibuat sebelumnya):
 -- alter table public.articles
 --   add column if not exists editorial_quote text,
 --   add column if not exists poll_question text,
---   add column if not exists poll_options jsonb;
+--   add column if not exists poll_options jsonb,
+--   add column if not exists archive_id uuid references public.coverage_archives(id) on delete set null;
 --
 -- SELESAI! Verifikasi cepat (opsional):
+-- select * from public.coverage_archives limit 5;
 -- select * from public.articles limit 5;
 -- select * from public.comments limit 5;
 -- select * from storage.buckets where id = 'media-portal';

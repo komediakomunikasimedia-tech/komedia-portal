@@ -40,6 +40,7 @@ export interface Article {
   tags: string[];
   blocks: ArticleBlock[];
   editorialQuote?: string;
+  archiveId?: string;
   ruangTafsir: {
     question: string;
     context: string;

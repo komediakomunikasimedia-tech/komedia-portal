@@ -98,6 +98,14 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm font-bold text-[#1C193F]/90 dark:text-white/80">
               <li>
+                <Link
+                  href="/arsip"
+                  className="editorial-headline-link editorial-headline-link-sm transition hover:text-[#1C193F] dark:hover:text-[#F9B825]"
+                >
+                  Arsip Liputan
+                </Link>
+              </li>
+              <li>
                 <Link href="/tentang" className="editorial-headline-link editorial-headline-link-sm transition hover:text-[#1C193F] dark:hover:text-[#F9B825]">
                   Tentang Kami
                 </Link>

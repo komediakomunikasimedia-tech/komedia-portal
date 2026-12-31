@@ -7,7 +7,9 @@ import {
   fetchArticleBySlug,
   fetchPublishedArticles,
 } from "@/lib/articles-service";
+import { fetchArchiveForArticle } from "@/lib/archives-service";
 import { SITE_TAGLINES, getCategoryMeta } from "@/lib/categories";
+import { ArticleArchiveSection } from "@/components/ArticleArchiveSection";
 import { RuangTafsir } from "@/components/RuangTafsir";
 import { PullQuoteCard } from "@/components/PullQuoteCard";
 import { ShareBar } from "@/components/ShareBar";
@@ -52,6 +54,12 @@ export default async function ArticlePage({
   if (!article) {
     notFound();
   }
+
+  const linkedArchive = await fetchArchiveForArticle({
+    archiveId: article.archiveId,
+    articleTitle: article.title,
+    tags: article.tags,
+  });
 
   const cat = getCategoryMeta(article.category);
   const related = allArticles
@@ -306,7 +314,12 @@ export default async function ArticlePage({
           </div>
         </article>
 
-        {/* Fitur Khusus: Quotes / Kesimpulan Redaksi KOMEDIA (tepat sebelum Ruang Tafsir) */}
+        {/* Seksi Khusus: Dokumentasi Visual Liputan (sebelum Tafsir Redaksi / Ruang Tafsir) */}
+        {linkedArchive && linkedArchive.photos.length > 0 && (
+          <ArticleArchiveSection archive={linkedArchive} />
+        )}
+
+        {/* Fitur Khas: Quotes / Kesimpulan Redaksi KOMEDIA (tepat sebelum Ruang Tafsir) */}
         {article.editorialQuote?.trim() && (
           <div className="mx-auto mb-10 max-w-3xl">
             <PullQuoteCard
