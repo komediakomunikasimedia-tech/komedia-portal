@@ -1,16 +1,39 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, MapPin, PenLine, Send } from "lucide-react";
+import { CheckCircle2, ExternalLink, MapPin, PenLine } from "lucide-react";
+import { RESEARCHER_WA_NUMBER } from "@/lib/categories";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import { RevealOnScroll } from "./MotionPrimitives";
+import { WhatsAppIcon } from "./SocialIcons";
 
 interface PitchRecord {
   id: string;
   senderName: string;
   location: string;
   storyBrief: string;
+  waUrl: string;
   createdAt: string;
+}
+
+function buildResearcherWhatsAppUrl({
+  senderName,
+  location,
+  storyBrief,
+}: {
+  senderName: string;
+  location: string;
+  storyBrief: string;
+}): string {
+  const message = [
+    "Halo Kak Karmila (Tim Researcher KOMEDIA), ada usulan topik liputan dari Lensa Warga:",
+    "",
+    `*Nama:* ${senderName}`,
+    `*Lokasi Bandung:* ${location}`,
+    `*Usulan Topik/Cerita:* ${storyBrief}`,
+  ].join("\n");
+
+  return `https://wa.me/${RESEARCHER_WA_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 const STORAGE_KEY = "komedia-lensa-warga-pitches";
@@ -70,11 +93,21 @@ export function LensaWargaBox() {
     setError("");
     setSubmitting(true);
 
+    const waUrl = buildResearcherWhatsAppUrl({
+      senderName: cleanName,
+      location: cleanLocation,
+      storyBrief: cleanBrief,
+    });
+
+    // Buka WhatsApp segera saat aksi klik pengguna agar tidak terblokir popup blocker
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
     const record: PitchRecord = {
       id: `pitch-${Date.now()}`,
       senderName: cleanName,
       location: cleanLocation,
       storyBrief: cleanBrief,
+      waUrl,
       createdAt: new Intl.DateTimeFormat("id-ID", {
         day: "numeric",
         month: "short",
@@ -175,10 +208,10 @@ export function LensaWargaBox() {
             </div>
           </div>
 
-          {/* Right Form Column */}
-          <div className="bg-[#FFFDF5] p-6 dark:bg-[#161333] sm:p-8 lg:col-span-7">
+          {/* Right Form Column (min-h locked to prevent layout jump on submit) */}
+          <div className="min-h-[388px] bg-[#FFFDF5] p-6 dark:bg-[#161333] sm:p-8 lg:col-span-7">
             {lastSubmitted ? (
-              <div className="flex h-full flex-col justify-center rounded-[2px] border-2 border-[#0F766E] bg-[#0F766E]/8 p-6 dark:border-[#2DD4BF]/60 dark:bg-[#0F766E]/15 sm:p-7">
+              <div className="animate-stagger-up flex h-full min-h-[324px] flex-col justify-center rounded-[2px] border-2 border-[#0F766E] bg-[#0F766E]/8 p-6 dark:border-[#2DD4BF]/60 dark:bg-[#0F766E]/15 sm:p-7">
                 <div className="flex items-start gap-3">
                   <CheckCircle2
                     className="mt-0.5 h-6 w-6 shrink-0 text-[#0F766E] dark:text-[#5EEAD4]"
@@ -186,28 +219,41 @@ export function LensaWargaBox() {
                   />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0F766E] dark:text-[#5EEAD4]">
-                      Usulan Terkirim
+                      Siap Dikirim via WhatsApp
                     </p>
                     <h3 className="mt-1 font-serif text-xl font-bold text-[#1C193F] dark:text-white">
                       Terima kasih, {lastSubmitted.senderName}!
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#1C193F]/80 dark:text-white/80">
-                      Usulan topik liputan dari kawasan{" "}
-                      <strong>{lastSubmitted.location}</strong> sudah kami catat
-                      untuk ditinjau meja redaksi KOMEDIA.
+                      Format pesan usulan dari kawasan{" "}
+                      <strong>{lastSubmitted.location}</strong> sudah dibuka di
+                      tab WhatsApp Kak Karmila (Tim Researcher KOMEDIA).
                     </p>
 
                     <blockquote className="mt-4 border-l-[3px] border-[#F9B825] bg-white/80 px-4 py-3 font-serif text-sm italic leading-relaxed text-[#1C193F] dark:bg-[#12102B] dark:text-white/90">
                       &ldquo;{lastSubmitted.storyBrief}&rdquo;
                     </blockquote>
 
-                    <button
-                      type="button"
-                      onClick={() => setLastSubmitted(null)}
-                      className="tactile-btn mt-5 inline-flex items-center gap-2 rounded-[2px] border-2 border-[#1C193F] bg-[#F9B825] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.08em] text-[#1C193F] shadow-[3px_3px_0px_#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-[#F9B825] dark:shadow-none"
-                    >
-                      Usulkan Topik Lain
-                    </button>
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={lastSubmitted.waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tactile-btn inline-flex items-center gap-2 rounded-[2px] border-2 border-[#1C193F] bg-[#1C193F] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.08em] text-white shadow-[3px_3px_0px_#25D366] hover:bg-[#12102B] dark:border-[#25D366] dark:bg-[#12102B] dark:shadow-none"
+                      >
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                        <span>Buka Ulang WhatsApp</span>
+                        <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => setLastSubmitted(null)}
+                        className="tactile-btn inline-flex items-center gap-2 rounded-[2px] border-2 border-[#1C193F] bg-[#F9B825] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.08em] text-[#1C193F] shadow-[3px_3px_0px_#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-[#F9B825] dark:shadow-none"
+                      >
+                        Usulkan Topik Lain
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -296,16 +342,20 @@ export function LensaWargaBox() {
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <p className="text-[11.5px] text-[#1C193F]/60 dark:text-white/60">
-                    Usulanmu membantu redaksi menangkap isu dekat warga.
+                  <p className="text-[11.5px] text-[#1C193F]/65 dark:text-white/65">
+                    Terhubung langsung ke WhatsApp Researcher KOMEDIA (Kak Karmila).
                   </p>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="tactile-btn inline-flex items-center gap-2 rounded-[2px] border-2 border-[#1C193F] bg-[#F9B825] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.08em] text-[#1C193F] shadow-[4px_4px_0px_#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] disabled:opacity-60 dark:border-[#F9B825] dark:shadow-none"
+                    className="tactile-btn inline-flex items-center gap-2.5 rounded-[2px] border-2 border-[#1C193F] bg-[#FFFDF5] px-4 py-2.5 text-xs font-extrabold uppercase tracking-[0.06em] text-[#1C193F] shadow-[4px_4px_0px_#1C193F] hover:bg-[#1C193F] hover:text-white disabled:opacity-60 dark:border-[#25D366] dark:bg-[#12102B] dark:text-white dark:shadow-[4px_4px_0px_rgba(37,211,102,0.3)] dark:hover:bg-[#25D366]/15"
                   >
-                    <Send className="h-3.5 w-3.5" strokeWidth={2.4} />
-                    {submitting ? "Mengirim..." : "Kirim Usulan Liputan"}
+                    <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                    <span>
+                      {submitting
+                        ? "Membuka WhatsApp..."
+                        : "Kirim ke WhatsApp Researcher"}
+                    </span>
                   </button>
                 </div>
               </form>

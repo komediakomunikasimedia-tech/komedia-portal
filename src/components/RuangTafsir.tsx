@@ -30,14 +30,66 @@ const DEFAULT_POLL: PollData = {
 };
 
 function getInitialPollCounts(slug: string, optionCount: number): number[] {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 31 + slug.charCodeAt(i)) % 10000;
+  const safeCount = Math.max(2, optionCount);
+  const key = (slug || "komedia-poll").trim().toLowerCase();
+
+  // FNV-1a 32-bit deterministic hash so every article (including new Supabase slugs)
+  // produces a stable, realistic distribution between 15 and 25 initial votes.
+  let hash = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    hash ^= key.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
   }
-  return Array.from({ length: optionCount }, (_, idx) => {
-    const base = ((hash >> (idx * 2)) % 14) + 6;
-    return idx === 0 ? base + 5 : base;
+  const unsigned = hash >>> 0;
+
+  const targetTotal = 15 + (unsigned % 11); // 15..25 initial votes
+  const minPerOption = safeCount <= 2 ? 4 : 2;
+  const remaining = Math.max(0, targetTotal - safeCount * minPerOption);
+
+  // Build varied positive weights so shares look organic (not flat 33/33/33)
+  const weights = Array.from({ length: safeCount }, (_, idx) => {
+    const mixed = Math.imul(unsigned ^ ((idx + 1) * 2654435761), 2246822519) >>> 0;
+    const base = 18 + (mixed % 65);
+    // Slight realistic skew toward the leading option determined by hash
+    const leadIndex = (unsigned >>> 4) % safeCount;
+    return idx === leadIndex ? base + 36 : base;
   });
+
+  const weightSum = weights.reduce((acc, w) => acc + w, 0);
+  const counts = weights.map(
+    (w) => minPerOption + Math.floor((remaining * w) / weightSum)
+  );
+
+  // Distribute rounding remainder deterministically so total strictly equals targetTotal
+  let allocated = counts.reduce((acc, c) => acc + c, 0);
+  let cursor = (unsigned >>> 8) % safeCount;
+  while (allocated < targetTotal) {
+    counts[cursor] += 1;
+    allocated += 1;
+    cursor = (cursor + 1) % safeCount;
+  }
+
+  return counts;
+}
+
+function getRoundedPercentages(counts: number[]): number[] {
+  const total = counts.reduce((sum, val) => sum + val, 0);
+  if (total <= 0) return counts.map(() => 0);
+
+  const raw = counts.map((val) => (val / total) * 100);
+  const floored = raw.map((p) => Math.floor(p));
+  let remainder = 100 - floored.reduce((sum, p) => sum + p, 0);
+
+  const order = raw
+    .map((val, idx) => ({ idx, frac: val - floored[idx] }))
+    .sort((a, b) => b.frac - a.frac);
+
+  for (let i = 0; i < order.length && remainder > 0; i++) {
+    floored[order[i].idx] += 1;
+    remainder -= 1;
+  }
+
+  return floored;
 }
 
 function formatCommentTime(iso: string): string {
@@ -123,6 +175,11 @@ export function RuangTafsir({
 
   const totalVotes = useMemo(
     () => pollCounts.reduce((sum, val) => sum + val, 0),
+    [pollCounts]
+  );
+
+  const pollPercentages = useMemo(
+    () => getRoundedPercentages(pollCounts),
     [pollCounts]
   );
 
@@ -289,10 +346,8 @@ export function RuangTafsir({
             <span className="border-l-[3px] border-[#F9B825] pl-2 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
               Jajak Pendapat Pembaca &middot; 1-Klik
             </span>
-            <span className="text-[11px] font-bold tabular-nums text-[#1C193F]/65 dark:text-[#CBD5E1]">
-              {selectedOption !== null
-                ? `${totalVotes} suara tercatat`
-                : "Pilih 1 opsi"}
+            <span className="text-[11px] font-bold tabular-nums text-[#1C193F]/70 dark:text-[#CBD5E1]">
+              {totalVotes} suara {selectedOption !== null ? "tercatat" : "· Pilih 1 opsi"}
             </span>
           </div>
 
@@ -304,10 +359,8 @@ export function RuangTafsir({
             {activePoll.options.map((option, idx) => {
               const isSelected = selectedOption === idx;
               const hasVoted = selectedOption !== null;
-              const pct =
-                hasVoted && totalVotes > 0
-                  ? Math.round((pollCounts[idx] / totalVotes) * 100)
-                  : 0;
+              const pct = pollPercentages[idx] ?? 0;
+              const count = pollCounts[idx] ?? 0;
 
               return (
                 <button
@@ -322,15 +375,17 @@ export function RuangTafsir({
                       : "border-[#1C193F]/20 bg-white hover:border-[#1C193F] hover:bg-[#F9B825]/10 dark:border-white/20 dark:bg-[#1A173C] dark:hover:border-[#F9B825] dark:hover:bg-[#24204F]"
                   }`}
                 >
-                  {/* Animated Percentage Bar */}
+                  {/* Animated Percentage Bar (always populated from realistic seed votes) */}
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isSelected
-                        ? "bg-[#F9B825]/45 dark:bg-[#F9B825]/30"
-                        : "bg-[#1C193F]/10 dark:bg-white/10"
+                        ? "bg-[#F9B825]/45 dark:bg-[#F9B825]/32"
+                        : hasVoted
+                          ? "bg-[#1C193F]/10 dark:bg-white/10"
+                          : "bg-[#F9B825]/22 dark:bg-[#F9B825]/14"
                     }`}
-                    style={{ width: hasVoted ? `${pct}%` : "0%" }}
+                    style={{ width: `${pct}%` }}
                   />
 
                   <span className="relative z-10 flex items-center justify-between gap-3">
@@ -355,9 +410,12 @@ export function RuangTafsir({
                       </span>
                     </span>
 
-                    {hasVoted && (
+                    <span className="flex shrink-0 items-center gap-1.5 text-[11.5px] tabular-nums">
+                      <span className="hidden font-medium text-[#1C193F]/55 dark:text-[#CBD5E1]/75 sm:inline">
+                        {count} suara
+                      </span>
                       <span
-                        className={`shrink-0 text-xs font-extrabold tabular-nums ${
+                        className={`font-extrabold ${
                           isSelected
                             ? "text-[#1C193F] dark:text-[#F9B825]"
                             : "text-[#1C193F]/75 dark:text-[#CBD5E1]"
@@ -365,7 +423,7 @@ export function RuangTafsir({
                       >
                         {pct}%
                       </span>
-                    )}
+                    </span>
                   </span>
                 </button>
               );

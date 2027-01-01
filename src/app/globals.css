@@ -680,12 +680,42 @@
   scrollbar-width: none;
 }
 
+/* Minimalist editorial pulsing map pins (GPU-only transform & opacity) */
+@keyframes komedia-map-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.map-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: komedia-map-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.map-pin-pulse-active {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: komedia-map-pulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 /* Full prefers-reduced-motion accessibility compliance */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .hero-progress-bar,
+  .map-pin-pulse,
+  .map-pin-pulse-active,
   .animate-pop-in,
   .animate-dropdown-in,
   .animate-icon-tap,

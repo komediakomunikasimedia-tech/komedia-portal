@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Compass, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import type { Article } from "@/data/articles";
 import { getCategoryMeta } from "@/lib/categories";
 import { RevealOnScroll } from "./MotionPrimitives";
@@ -24,7 +24,6 @@ interface MapSpotConfig {
   fallbackExcerpt: string;
   fallbackImage: string;
   fallbackHref: string;
-  accentHex: string;
 }
 
 const BANDUNG_SPOTS: MapSpotConfig[] = [
@@ -33,31 +32,31 @@ const BANDUNG_SPOTS: MapSpotConfig[] = [
     label: "Tahura Ir. H. Djuanda",
     shortLabel: "Tahura Djuanda",
     area: "Bandung Utara · Dago Pakar",
-    coords: "6°51'S · 107°37'E",
-    cx: 432,
-    cy: 102,
-    labelX: 432,
-    labelY: 76,
-    labelAnchor: "middle",
+    coords: "6°51'S  107°37'E",
+    cx: 416,
+    cy: 108,
+    labelX: 438,
+    labelY: 112,
+    labelAnchor: "start",
     keywords: ["titan arum", "tahura", "djuanda", "bunga", "hutan"],
     fallbackTitle: "Mekarnya Titan Arum Warnai Penghujung 2026 di Tahura Djuanda",
     fallbackExcerpt:
       "Mekarnya Titan Arum di penghujung 2026 menarik perhatian pengunjung Tahura Djuanda di kawasan hutan lindung Bandung Utara.",
     fallbackImage: "/images/titan-arum-tahura.jpg",
-    fallbackHref: "/berita/mekarnya-titan-arum-warnai-penghujung-2026-di-tahura-djuanda",
-    accentHex: "#B45309",
+    fallbackHref:
+      "/berita/mekarnya-titan-arum-warnai-penghujung-2026-di-tahura-djuanda",
   },
   {
     id: "sungai-cikapundung",
     label: "Sungai Cikapundung",
     shortLabel: "Cikapundung",
     area: "Koridor Dago – Braga",
-    coords: "6°53'S · 107°36'E",
-    cx: 336,
+    coords: "6°53'S  107°36'E",
+    cx: 332,
     cy: 196,
-    labelX: 356,
-    labelY: 201,
-    labelAnchor: "start",
+    labelX: 310,
+    labelY: 200,
+    labelAnchor: "end",
     keywords: ["river cleanup", "sungai", "cikapundung", "bersih", "world cleanup"],
     fallbackTitle:
       "Di Balik Aksi Bersih Sungai, River Cleanup Ajak Relawan Memahami Persoalan Lingkungan",
@@ -66,26 +65,24 @@ const BANDUNG_SPOTS: MapSpotConfig[] = [
     fallbackImage: "/images/komedia-cover-fallback.svg",
     fallbackHref:
       "/berita/di-balik-aksi-bersih-sungai-river-cleanup-ajak-relawan-memahami-persoalan-lingkungan",
-    accentHex: "#0F766E",
   },
   {
     id: "pusat-kota-bandung",
     label: "Pusat Kota Bandung",
     shortLabel: "Pusat Kota",
     area: "Asia Afrika · Braga · Balai Kota",
-    coords: "6°55'S · 107°36'E",
-    cx: 292,
-    cy: 288,
-    labelX: 292,
-    labelY: 322,
-    labelAnchor: "middle",
+    coords: "6°55'S  107°36'E",
+    cx: 298,
+    cy: 278,
+    labelX: 320,
+    labelY: 282,
+    labelAnchor: "start",
     keywords: ["trotoar", "kafe", "kota", "bandung", "pasar", "taman", "kopi", "krl"],
     fallbackTitle: "Jelajahi Catatan Ruang Kota & Cerita Warga Bandung",
     fallbackExcerpt:
       "Kumpulan feature jurnalistik, sudut pandang warga, dan dokumentasi ruang publik dari jantung Kota Bandung.",
     fallbackImage: "/images/komedia-cover-fallback.svg",
     fallbackHref: "/#berita-terbaru",
-    accentHex: "#1C193F",
   },
 ];
 
@@ -121,7 +118,6 @@ function matchArticleForSpot(
     return scored[0].article;
   }
 
-  // Fallback to first unused article so Pusat Kota always points to live editorial content
   const unused = articles.find((a) => !usedSlugs.has(a.slug));
   return unused ?? articles[0];
 }
@@ -142,462 +138,431 @@ export function BandungCoverageMap({ articles }: { articles: Article[] }) {
     spotsWithData.find((entry) => entry.spot.id === activeId) ??
     spotsWithData[0];
 
-  const activeArticle = activeEntry.article;
-  const activeMeta = activeArticle
-    ? getCategoryMeta(activeArticle.category)
-    : null;
-
   return (
     <section
       id="jejak-liputan"
       aria-labelledby="jejak-liputan-heading"
-      className="border-y-[3px] border-[#1C193F] bg-[#FAF8F5] py-12 dark:border-[#F9B825]/60 dark:bg-[#14122E] sm:py-14"
+      className="border-y-[3px] border-[#1C193F] bg-[#1C193F] py-12 text-white dark:border-[#F9B825]/45 dark:bg-[#14122E] sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <RevealOnScroll className="flex flex-col gap-3 border-b-2 border-[#1C193F] pb-4 dark:border-[#F9B825] md:flex-row md:items-end md:justify-between">
+        {/* Minimalist Editorial Section Header */}
+        <RevealOnScroll className="flex flex-col gap-4 border-b border-[#F9B825]/35 pb-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9A6B00] dark:text-[#F9B825]">
-              <Compass className="h-3.5 w-3.5" strokeWidth={2.5} />
-              Peta Interaktif &middot; Bandung Raya
+            <p className="font-sans text-[10.5px] font-extrabold uppercase tracking-[0.22em] text-[#F9B825]">
+              Cartographic Index &middot; Bandung Raya
             </p>
             <h2
               id="jejak-liputan-heading"
-              className="mt-1 font-serif text-[28px] font-bold leading-tight tracking-[-0.02em] text-[#1C193F] dark:text-white sm:text-[34px]"
+              className="mt-1.5 font-serif text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[36px]"
             >
               Jejak Liputan Bandung
             </h2>
           </div>
-          <p className="max-w-md text-xs font-medium leading-relaxed text-[#1C193F]/70 dark:text-white/70 sm:text-right sm:text-[13px]">
-            Klik titik pin di peta atau tombol lokasi di bawah untuk mengintip
-            liputan KOMEDIA dari kawasan utara hingga pusat kota.
-          </p>
+
+          {/* Minimalist Location Tabs */}
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="tablist"
+            aria-label="Pilih lokasi liputan Bandung"
+          >
+            {spotsWithData.map(({ spot }, idx) => {
+              const isSelected = spot.id === activeId;
+              return (
+                <button
+                  key={spot.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveId(spot.id)}
+                  className={`tactile-btn inline-flex items-center gap-2 rounded-[2px] border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] ${
+                    isSelected
+                      ? "border-[#F9B825] bg-[#F9B825] text-[#1C193F]"
+                      : "border-white/20 bg-transparent text-white/75 hover:border-[#F9B825]/70 hover:text-[#F9B825]"
+                  }`}
+                >
+                  <span
+                    className={`font-serif text-[11px] italic ${
+                      isSelected ? "text-[#1C193F]/80" : "text-[#F9B825]"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <span>{spot.shortLabel}</span>
+                </button>
+              );
+            })}
+          </div>
         </RevealOnScroll>
 
-        {/* Quick Location Switcher Pills (Mobile-friendly tap targets) */}
-        <div
-          className="mt-5 flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Pilih lokasi liputan Bandung"
-        >
-          {spotsWithData.map(({ spot }, idx) => {
-            const isSelected = spot.id === activeId;
-            return (
-              <button
-                key={spot.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveId(spot.id)}
-                className={`tactile-btn inline-flex items-center gap-2 rounded-[2px] border-2 px-3.5 py-2 text-[11.5px] font-extrabold uppercase tracking-[0.06em] ${
-                  isSelected
-                    ? "border-[#1C193F] bg-[#F9B825] text-[#1C193F] shadow-[3px_3px_0px_#1C193F] dark:border-[#F9B825] dark:shadow-none"
-                    : "border-[#1C193F]/25 bg-white text-[#1C193F] hover:border-[#1C193F] hover:bg-[#F9B825]/25 dark:border-white/20 dark:bg-[#1C193F] dark:text-white/85 dark:hover:border-[#F9B825] dark:hover:text-[#F9B825]"
-                }`}
-              >
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-[2px] bg-[#1C193F] font-serif text-[10px] italic text-[#F9B825]">
-                  {idx + 1}
-                </span>
-                <span>{spot.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Map Canvas + Preview Card */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
-          {/* Interactive SVG Map (7 cols) */}
-          <div className="relative overflow-hidden rounded-[2px] border-[3px] border-[#1C193F] bg-[#FFFDF5] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#0E0C22] dark:shadow-[6px_6px_0px_rgba(249,184,37,0.28)] lg:col-span-7">
-            {/* Top corner badge */}
-            <div className="flex items-center justify-between border-b-2 border-[#1C193F]/15 bg-[#F9B825]/35 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F] dark:border-white/10 dark:bg-[#1C193F] dark:text-[#F9B825]">
-              <span>Cekungan Bandung Raya</span>
-              <span className="font-serif text-[11px] font-semibold normal-case italic tracking-normal opacity-80">
-                Peta Editorial Ilustratif
+        {/* Map Canvas + Stacked Zero-CLS Editorial Preview Card */}
+        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+          {/* Minimalist Dark-Navy Topographic SVG Map (7 cols) */}
+          <div className="relative flex flex-col overflow-hidden rounded-[2px] border border-[#F9B825]/40 bg-[#1C193F] lg:col-span-7">
+            {/* Subtle Map Header Rule */}
+            <div className="flex items-center justify-between border-b border-[#F9B825]/20 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#F9B825]/85 sm:px-5">
+              <span>Cekungan Bandung &middot; 768 MDPL</span>
+              <span className="font-mono text-[10px] font-semibold tracking-[0.08em] text-white/55">
+                {activeEntry.spot.coords}
               </span>
             </div>
 
-            <svg
-              viewBox="0 0 640 400"
-              className="block h-auto w-full select-none"
-              role="img"
-              aria-label="Peta interaktif Jejak Liputan KOMEDIA di Bandung Raya"
-            >
-              <defs>
-                <pattern
-                  id="bandungGrid"
-                  width="32"
-                  height="32"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <path
-                    d="M 32 0 L 0 0 0 32"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="0.6"
-                    opacity="0.09"
-                  />
-                </pattern>
-              </defs>
-
-              {/* Base tint & subtle cartographic grid */}
-              <rect
-                width="640"
-                height="400"
-                className="fill-[#F3EFE2] text-[#1C193F] dark:fill-[#12102B] dark:text-[#F9B825]"
-              />
-              <rect
-                width="640"
-                height="400"
-                fill="url(#bandungGrid)"
-                className="text-[#1C193F] dark:text-[#F9B825]"
-              />
-
-              {/* Bandung Raya outer basin silhouette */}
-              <path
-                d="M 78 242 C 62 178 118 92 224 62 C 328 34 484 42 548 118 C 602 182 590 276 520 330 C 446 384 268 386 164 352 C 108 332 90 288 78 242 Z"
-                className="fill-[#FAF8F5] stroke-[#1C193F]/30 dark:fill-[#1A173B] dark:stroke-[#F9B825]/35"
-                strokeWidth="2"
-                strokeDasharray="6 5"
-              />
-
-              {/* Northern Highland Topographic Contours (Lembang - Dago Pakar) */}
-              <path
-                d="M 278 48 C 340 24 468 38 524 102 C 556 138 552 176 516 184 C 464 196 420 154 356 132 C 304 114 246 80 278 48 Z"
-                className="fill-[#0F766E]/10 stroke-[#0F766E]/35 dark:fill-[#0F766E]/20 dark:stroke-[#5EEAD4]/30"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M 332 62 C 378 44 456 58 494 100 C 514 122 504 146 476 150 C 436 154 402 126 364 108 C 330 92 308 72 332 62 Z"
-                className="fill-[#0F766E]/12 stroke-[#0F766E]/40 dark:fill-[#0F766E]/25 dark:stroke-[#5EEAD4]/35"
-                strokeWidth="1.2"
-                strokeDasharray="4 3"
-              />
-
-              {/* Kota Bandung core polygon */}
-              <path
-                d="M 164 252 C 166 206 218 164 294 156 C 358 148 432 168 456 218 C 476 262 456 322 396 338 C 328 356 228 350 186 312 C 168 296 162 274 164 252 Z"
-                className="fill-[#FFFDF5] stroke-[#1C193F] dark:fill-[#221E4A] dark:stroke-[#F9B825]/65"
-                strokeWidth="2"
-              />
-
-              {/* Major subtle arterial roads */}
-              <path
-                d="M 118 228 Q 212 246 292 288 T 498 296"
-                fill="none"
-                className="stroke-[#1C193F]/18 dark:stroke-white/20"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 292 288 Q 302 222 350 162 T 432 102"
-                fill="none"
-                className="stroke-[#1C193F]/18 dark:stroke-white/20"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 190 318 Q 290 338 416 328"
-                fill="none"
-                className="stroke-[#1C193F]/14 dark:stroke-white/15"
-                strokeWidth="2"
-                strokeDasharray="5 4"
-              />
-
-              {/* Sungai Cikapundung (flowing north -> south) */}
-              <path
-                d="M 412 42 C 402 82 372 110 356 142 C 338 178 326 202 328 232 C 330 264 316 286 314 316 C 312 342 324 364 332 384"
-                fill="none"
-                className="stroke-[#0F766E] dark:stroke-[#2DD4BF]"
-                strokeWidth="5"
-                strokeLinecap="round"
-                opacity="0.88"
-              />
-              <path
-                d="M 412 42 C 402 82 372 110 356 142 C 338 178 326 202 328 232 C 330 264 316 286 314 316 C 312 342 324 364 332 384"
-                fill="none"
-                stroke="#FFFDF5"
-                strokeWidth="1.2"
-                strokeDasharray="6 7"
-                strokeLinecap="round"
-                opacity="0.65"
-              />
-
-              {/* Subtle district reference labels */}
-              <text
-                x="236"
-                y="84"
-                className="fill-[#1C193F]/45 font-sans text-[10px] font-bold uppercase tracking-[0.14em] dark:fill-white/40"
+            <div className="relative flex flex-1 items-center justify-center bg-[#1C193F]">
+              <svg
+                viewBox="0 0 640 390"
+                className="block h-auto w-full select-none"
+                role="img"
+                aria-label="Peta editorial minimalis Jejak Liputan KOMEDIA di Bandung Raya"
               >
-                Lembang
-              </text>
-              <text
-                x="114"
-                y="214"
-                className="fill-[#1C193F]/45 font-sans text-[10px] font-bold uppercase tracking-[0.12em] dark:fill-white/40"
-              >
-                Cimahi
-              </text>
-              <text
-                x="484"
-                y="272"
-                className="fill-[#1C193F]/45 font-sans text-[10px] font-bold uppercase tracking-[0.12em] dark:fill-white/40"
-              >
-                Bandung Timur
-              </text>
-              <text
-                x="398"
-                y="366"
-                className="fill-[#1C193F]/40 font-sans text-[9.5px] font-bold uppercase tracking-[0.14em] dark:fill-white/35"
-              >
-                Bandung Selatan
-              </text>
+                <defs>
+                  <radialGradient id="bandungGlow" cx="52%" cy="50%" r="48%">
+                    <stop offset="0%" stopColor="#F9B825" stopOpacity="0.11" />
+                    <stop offset="65%" stopColor="#F9B825" stopOpacity="0.025" />
+                    <stop offset="100%" stopColor="#1C193F" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
 
-              {/* River small caption */}
-              <text
-                x="338"
-                y="372"
-                className="fill-[#0F766E] font-serif text-[9.5px] font-bold italic dark:fill-[#5EEAD4]"
-              >
-                Aliran Cikapundung
-              </text>
+                {/* Deep Navy Canvas with whisper-soft focal glow */}
+                <rect width="640" height="390" fill="#1C193F" />
+                <rect width="640" height="390" fill="url(#bandungGlow)" />
 
-              {/* Compass Rose (top-left) */}
-              <g transform="translate(56, 62)" aria-hidden="true">
-                <circle
-                  r="22"
-                  className="fill-[#FFFDF5] stroke-[#1C193F] dark:fill-[#1C193F] dark:stroke-[#F9B825]"
-                  strokeWidth="1.8"
+                {/* Minimalist hair-thin editorial crosshair graticule */}
+                <g stroke="#F9B825" strokeOpacity="0.08" strokeWidth="0.75">
+                  <line x1="0" y1="98" x2="640" y2="98" />
+                  <line x1="0" y1="195" x2="640" y2="195" />
+                  <line x1="0" y1="292" x2="640" y2="292" />
+                  <line x1="160" y1="0" x2="160" y2="390" />
+                  <line x1="320" y1="0" x2="320" y2="390" />
+                  <line x1="480" y1="0" x2="480" y2="390" />
+                </g>
+
+                {/* Tiny coordinate tick marks on frame edges */}
+                <g stroke="#F9B825" strokeOpacity="0.28" strokeWidth="1">
+                  <line x1="160" y1="0" x2="160" y2="7" />
+                  <line x1="320" y1="0" x2="320" y2="7" />
+                  <line x1="480" y1="0" x2="480" y2="7" />
+                  <line x1="160" y1="383" x2="160" y2="390" />
+                  <line x1="320" y1="383" x2="320" y2="390" />
+                  <line x1="480" y1="383" x2="480" y2="390" />
+                </g>
+
+                {/* Outer Topographic Basin Contours (Minimalist Gold Lines) */}
+                <path
+                  d="M 52 246 C 36 168 106 78 232 46 C 350 16 508 32 574 114 C 626 178 604 282 528 336 C 446 392 248 394 140 356 C 82 336 64 294 52 246 Z"
+                  fill="none"
+                  stroke="#F9B825"
+                  strokeOpacity="0.14"
+                  strokeWidth="0.9"
                 />
-                <polygon
-                  points="0,-16 5,0 0,3 -5,0"
-                  className="fill-[#F9B825] stroke-[#1C193F] dark:stroke-[#1C193F]"
+                <path
+                  d="M 96 240 C 86 178 144 102 248 76 C 344 52 474 62 528 128 C 572 182 558 266 496 312 C 424 362 262 364 170 330 C 122 312 104 278 96 240 Z"
+                  fill="none"
+                  stroke="#F9B825"
+                  strokeOpacity="0.22"
                   strokeWidth="1"
                 />
-                <polygon
-                  points="0,16 5,0 0,-3 -5,0"
-                  className="fill-[#1C193F] dark:fill-white/45"
+                <path
+                  d="M 142 238 C 138 188 186 132 266 112 C 344 92 444 104 488 156 C 522 198 510 260 458 296 C 398 336 276 340 202 310 C 162 294 146 266 142 238 Z"
+                  fill="#F9B825"
+                  fillOpacity="0.03"
+                  stroke="#F9B825"
+                  strokeOpacity="0.34"
+                  strokeWidth="1.15"
                 />
+
+                {/* Kota Bandung Inner Contour Ring */}
+                <path
+                  d="M 190 242 C 192 204 234 168 298 162 C 354 156 418 176 438 220 C 454 256 434 300 384 314 C 324 330 244 326 208 294 C 194 282 188 262 190 242 Z"
+                  fill="#F9B825"
+                  fillOpacity="0.055"
+                  stroke="#F9B825"
+                  strokeOpacity="0.58"
+                  strokeWidth="1.3"
+                />
+
+                {/* Northern Highland Subtle Contours (Tahura / Dago Pakar) */}
+                <path
+                  d="M 314 58 C 362 42 454 52 496 96 C 518 120 510 148 476 154 C 434 160 398 134 358 118 C 320 102 290 74 314 58 Z"
+                  fill="none"
+                  stroke="#F9B825"
+                  strokeOpacity="0.28"
+                  strokeWidth="0.95"
+                />
+                <path
+                  d="M 358 76 C 392 64 446 72 470 100 C 482 114 476 132 454 136 C 426 140 400 122 374 110 C 352 100 340 84 358 76 Z"
+                  fill="none"
+                  stroke="#F9B825"
+                  strokeOpacity="0.4"
+                  strokeWidth="0.9"
+                />
+
+                {/* Delicate River Cikapundung Line */}
+                <path
+                  d="M 402 52 C 392 86 368 114 352 146 C 336 178 326 206 322 238 C 318 272 308 302 312 346"
+                  fill="none"
+                  stroke="#F9B825"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeDasharray="3 4"
+                />
+
+                {/* Hair-thin connecting editorial route between the 3 active coverage pins */}
+                <path
+                  d="M 416 108 Q 370 152 332 196 T 298 278"
+                  fill="none"
+                  stroke="#F9B825"
+                  strokeOpacity="0.62"
+                  strokeWidth="1"
+                />
+
+                {/* Quiet Regional Labels */}
                 <text
-                  y="-26"
-                  textAnchor="middle"
-                  className="fill-[#1C193F] font-sans text-[9px] font-extrabold dark:fill-[#F9B825]"
+                  x="198"
+                  y="92"
+                  className="fill-white/30 font-sans text-[9px] font-semibold uppercase tracking-[0.2em]"
                 >
-                  U
+                  Lembang
                 </text>
-              </g>
+                <text
+                  x="104"
+                  y="224"
+                  className="fill-white/30 font-sans text-[9px] font-semibold uppercase tracking-[0.2em]"
+                >
+                  Cimahi
+                </text>
+                <text
+                  x="488"
+                  y="244"
+                  className="fill-white/30 font-sans text-[9px] font-semibold uppercase tracking-[0.2em]"
+                >
+                  Bandung Timur
+                </text>
+                <text
+                  x="332"
+                  y="358"
+                  className="fill-white/25 font-sans text-[8.5px] font-semibold uppercase tracking-[0.22em]"
+                >
+                  Bandung Selatan
+                </text>
 
-              {/* Interactive Location Pins */}
-              {spotsWithData.map(({ spot }, idx) => {
-                const isSelected = spot.id === activeId;
-                return (
-                  <g
-                    key={spot.id}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Lihat liputan di ${spot.label}`}
-                    aria-pressed={isSelected}
-                    onClick={() => setActiveId(spot.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setActiveId(spot.id);
-                      }
-                    }}
-                    className="cursor-pointer outline-none"
+                {/* Minimalist North Indicator (top-left) */}
+                <g transform="translate(46, 48)" aria-hidden="true">
+                  <line
+                    x1="0"
+                    y1="14"
+                    x2="0"
+                    y2="-14"
+                    stroke="#F9B825"
+                    strokeOpacity="0.7"
+                    strokeWidth="1"
+                  />
+                  <polygon points="0,-17 3.5,-9 -3.5,-9" fill="#F9B825" />
+                  <text
+                    y="-22"
+                    textAnchor="middle"
+                    className="fill-[#F9B825] font-sans text-[9px] font-extrabold tracking-[0.12em]"
                   >
-                    {/* Pulse halo when active */}
-                    {isSelected && (
-                      <>
+                    U
+                  </text>
+                </g>
+
+                {/* Minimalist Pulsing Location Pins */}
+                {spotsWithData.map(({ spot }) => {
+                  const isSelected = spot.id === activeId;
+                  return (
+                    <g
+                      key={spot.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Lihat liputan di ${spot.label}`}
+                      aria-pressed={isSelected}
+                      onClick={() => setActiveId(spot.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setActiveId(spot.id);
+                        }
+                      }}
+                      className="group cursor-pointer outline-none"
+                    >
+                      {/* Generous invisible hit area for mobile tap */}
+                      <circle cx={spot.cx} cy={spot.cy} r="30" fill="transparent" />
+
+                      {/* Soft pulsing halo ring */}
+                      <circle
+                        cx={spot.cx}
+                        cy={spot.cy}
+                        r={isSelected ? 15 : 11}
+                        fill="none"
+                        stroke="#F9B825"
+                        strokeWidth={isSelected ? 1.5 : 1}
+                        className={
+                          isSelected ? "map-pin-pulse-active" : "map-pin-pulse"
+                        }
+                      />
+
+                      {/* Outer subtle static ring for selected pin */}
+                      {isSelected && (
                         <circle
                           cx={spot.cx}
                           cy={spot.cy}
-                          r="26"
-                          className="fill-[#F9B825]/35"
+                          r="13"
+                          fill="#F9B825"
+                          fillOpacity="0.16"
+                          stroke="#F9B825"
+                          strokeWidth="1"
                         />
-                        <circle
-                          cx={spot.cx}
-                          cy={spot.cy}
-                          r="20"
-                          fill="none"
-                          className="stroke-[#1C193F] dark:stroke-[#F9B825]"
-                          strokeWidth="1.5"
-                          strokeDasharray="4 3"
-                        />
-                      </>
-                    )}
+                      )}
 
-                    {/* Larger invisible touch target */}
-                    <circle cx={spot.cx} cy={spot.cy} r="28" fill="transparent" />
+                      {/* Core minimalist dot */}
+                      <circle
+                        cx={spot.cx}
+                        cy={spot.cy}
+                        r={isSelected ? 5.5 : 4.2}
+                        fill={isSelected ? "#F9B825" : "#FFFDF5"}
+                        stroke="#1C193F"
+                        strokeWidth="1.5"
+                      />
 
-                    {/* Pin drop shadow */}
-                    <circle
-                      cx={spot.cx + 2}
-                      cy={spot.cy + 3}
-                      r={isSelected ? 14 : 11}
-                      fill="#1C193F"
-                      opacity={isSelected ? 0.85 : 0.35}
-                    />
+                      {/* Thin leader hairline + clean editorial label */}
+                      <text
+                        x={spot.labelX}
+                        y={spot.labelY}
+                        textAnchor={spot.labelAnchor}
+                        className={`font-display text-[11px] font-bold tracking-[0.04em] transition-opacity duration-200 ${
+                          isSelected
+                            ? "fill-[#F9B825]"
+                            : "fill-white/75 group-hover:fill-[#F9B825]"
+                        }`}
+                      >
+                        {spot.shortLabel}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
 
-                    {/* Pin body */}
-                    <circle
-                      cx={spot.cx}
-                      cy={spot.cy}
-                      r={isSelected ? 14 : 11}
-                      fill={isSelected ? "#F9B825" : "#1C193F"}
-                      className={
-                        isSelected
-                          ? "stroke-[#1C193F]"
-                          : "stroke-[#FFFDF5] dark:stroke-[#F9B825]"
-                      }
-                      strokeWidth="2.5"
-                    />
-
-                    {/* Pin number */}
-                    <text
-                      x={spot.cx}
-                      y={spot.cy + 4}
-                      textAnchor="middle"
-                      fill={isSelected ? "#1C193F" : "#F9B825"}
-                      className="font-display text-[11px] font-extrabold"
-                    >
-                      {idx + 1}
-                    </text>
-
-                    {/* Pin label chip */}
-                    <text
-                      x={spot.labelX}
-                      y={spot.labelY}
-                      textAnchor={spot.labelAnchor}
-                      className={`font-display text-[11.5px] font-extrabold ${
-                        isSelected
-                          ? "fill-[#1C193F] dark:fill-[#F9B825]"
-                          : "fill-[#1C193F]/80 dark:fill-white/80"
-                      }`}
-                      paintOrder="stroke"
-                      strokeWidth="4"
-                      strokeLinejoin="round"
-                      style={{ stroke: "var(--map-label-halo, #FFFDF5)" }}
-                    >
-                      {spot.shortLabel}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-
-            {/* Map Legend Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#1C193F]/15 bg-[#FFFDF5] px-4 py-2.5 text-[10.5px] font-semibold text-[#1C193F]/75 dark:border-white/10 dark:bg-[#14122E] dark:text-white/70">
+            {/* Subtle Legend Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F9B825]/20 px-4 py-2.5 text-[10.5px] font-medium text-white/60 sm:px-5">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full border border-[#1C193F] bg-[#F9B825]" />
-                  Lokasi Aktif
+                  <span className="h-2 w-2 rounded-full bg-[#F9B825]" />
+                  Aktif
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#1C193F] dark:bg-[#1C193F] dark:ring-1 dark:ring-[#F9B825]" />
+                  <span className="h-2 w-2 rounded-full bg-[#FFFDF5]/85" />
                   Titik Liputan
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1 w-4 rounded-full bg-[#0F766E] dark:bg-[#2DD4BF]" />
+                  <span className="h-px w-4 border-t border-dashed border-[#F9B825]/70" />
                   Sungai Cikapundung
                 </span>
               </div>
-              <span className="font-mono text-[10px] font-bold">
-                {activeEntry.spot.coords}
+              <span className="font-serif text-[11px] italic text-white/50">
+                Klik titik untuk pratinjau
               </span>
             </div>
           </div>
 
-          {/* Active Location Preview Card (5 cols) */}
-          <div className="lg:col-span-5">
-            <article
-              key={activeEntry.spot.id}
-              className="animate-stagger-up flex h-full flex-col overflow-hidden rounded-[2px] border-[3px] border-[#1C193F] bg-[#FFFDF5] shadow-[6px_6px_0px_#1C193F] dark:border-[#F9B825] dark:bg-[#1C193F] dark:shadow-[6px_6px_0px_rgba(249,184,37,0.28)]"
-            >
-              {/* Location Header Bar */}
-              <div className="flex items-center justify-between gap-2 border-b-2 border-[#1C193F] bg-[#1C193F] px-4 py-2.5 text-[#F9B825] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em]">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
-                  {activeEntry.spot.label}
-                </span>
-                <span className="font-mono text-[10px] font-bold opacity-85">
-                  {activeEntry.spot.area.split("·")[0].trim()}
-                </span>
-              </div>
+          {/* Stacked Zero-CLS Preview Card Column (5 cols) */}
+          <div className="grid lg:col-span-5">
+            {spotsWithData.map(({ spot, article }) => {
+              const isSelected = spot.id === activeId;
+              const meta = article ? getCategoryMeta(article.category) : null;
+              const targetHref = article
+                ? `/berita/${article.slug}`
+                : spot.fallbackHref;
 
-              {/* Preview Photo */}
-              <Link
-                href={
-                  activeArticle
-                    ? `/berita/${activeArticle.slug}`
-                    : activeEntry.spot.fallbackHref
-                }
-                className="group relative block aspect-[16/10] w-full overflow-hidden border-b-2 border-[#1C193F] bg-[#1C193F]"
-              >
-                <SafeImage
-                  src={activeArticle?.imageUrl ?? activeEntry.spot.fallbackImage}
-                  alt={activeArticle?.imageAlt ?? activeEntry.spot.label}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                />
-                {activeMeta && (
-                  <span
-                    className={`absolute left-3 top-3 inline-block rounded-[2px] border border-[#1C193F]/40 px-2.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] ${activeMeta.badgeClass}`}
-                  >
-                    {activeMeta.name}
-                  </span>
-                )}
-              </Link>
+              return (
+                <article
+                  key={spot.id}
+                  aria-hidden={!isSelected}
+                  className={`col-start-1 row-start-1 flex h-full flex-col overflow-hidden rounded-[2px] border border-[#F9B825]/45 bg-[#FFFDF5] text-[#1C193F] shadow-[6px_6px_0px_rgba(249,184,37,0.9)] transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#19163A] dark:text-white dark:shadow-[6px_6px_0px_rgba(249,184,37,0.32)] ${
+                    isSelected
+                      ? "z-10 translate-y-0 opacity-100"
+                      : "pointer-events-none select-none translate-y-1.5 opacity-0"
+                  }`}
+                >
+                  {/* Location Bar */}
+                  <div className="flex items-center justify-between gap-2 border-b border-[#1C193F]/10 bg-[#F9B825] px-4 py-2.5 text-[#1C193F]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em]">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} />
+                      <span className="truncate">{spot.label}</span>
+                    </span>
+                    <span className="shrink-0 font-mono text-[10px] font-bold opacity-80">
+                      {spot.area.split("·")[0].trim()}
+                    </span>
+                  </div>
 
-              {/* Card Body */}
-              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#9A6B00] dark:text-[#F9B825]">
-                    {activeEntry.spot.area}
-                    {activeArticle ? ` · ${activeArticle.date}` : ""}
-                  </p>
-
+                  {/* Preview Photo */}
                   <Link
-                    href={
-                      activeArticle
-                        ? `/berita/${activeArticle.slug}`
-                        : activeEntry.spot.fallbackHref
-                    }
-                    className="group mt-2 block focus-visible:outline-none"
+                    href={targetHref}
+                    tabIndex={isSelected ? 0 : -1}
+                    className="group relative block aspect-[16/10] w-full overflow-hidden border-b border-[#1C193F]/15 bg-[#14122E]"
                   >
-                    <h3 className="font-serif text-[20px] font-bold leading-[1.28] text-[#1C193F] transition-colors group-hover:text-[#B45309] dark:text-white dark:group-hover:text-[#F9B825] sm:text-[22px]">
-                      <span className="editorial-headline-link">
-                        {activeArticle?.title ?? activeEntry.spot.fallbackTitle}
+                    <SafeImage
+                      src={article?.imageUrl ?? spot.fallbackImage}
+                      alt={article?.imageAlt ?? spot.label}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    {meta && (
+                      <span
+                        className={`absolute left-3 top-3 inline-block rounded-[2px] px-2.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] ${meta.badgeClass}`}
+                      >
+                        {meta.name}
                       </span>
-                    </h3>
+                    )}
                   </Link>
 
-                  <p className="mt-3 line-clamp-3 text-[13.5px] leading-[1.65] text-[#1C193F]/75 dark:text-white/75">
-                    {(
-                      activeArticle?.excerpt ?? activeEntry.spot.fallbackExcerpt
-                    ).replace(/\s+[—–-]\s*Visual:.*$/i, "")}
-                  </p>
-                </div>
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#9A6B00] dark:text-[#F9B825]">
+                        {spot.area}
+                        {article ? ` · ${article.date}` : ""}
+                      </p>
 
-                <div className="mt-5 flex items-center justify-between gap-3 border-t-2 border-[#1C193F]/15 pt-4 dark:border-white/15">
-                  <span className="text-[11.5px] font-semibold text-[#1C193F]/65 dark:text-white/65">
-                    {activeArticle
-                      ? `Oleh ${activeArticle.credits.reporter}`
-                      : "Arsip Redaksi KOMEDIA"}
-                  </span>
+                      <Link
+                        href={targetHref}
+                        tabIndex={isSelected ? 0 : -1}
+                        className="group mt-2 block focus-visible:outline-none"
+                      >
+                        <h3 className="line-clamp-2 font-serif text-[20px] font-bold leading-[1.3] text-[#1C193F] transition-colors group-hover:text-[#B45309] dark:text-white dark:group-hover:text-[#F9B825] sm:text-[21px]">
+                          <span className="editorial-headline-link">
+                            {article?.title ?? spot.fallbackTitle}
+                          </span>
+                        </h3>
+                      </Link>
 
-                  <Link
-                    href={
-                      activeArticle
-                        ? `/berita/${activeArticle.slug}`
-                        : activeEntry.spot.fallbackHref
-                    }
-                    className="tactile-btn inline-flex items-center gap-1.5 rounded-[2px] border-2 border-[#1C193F] bg-[#F9B825] px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#1C193F] shadow-[3px_3px_0px_#1C193F] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-[#F9B825] dark:shadow-none"
-                  >
-                    Baca Liputan
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </article>
+                      <p className="mt-2.5 line-clamp-3 text-[13.5px] leading-[1.65] text-[#1C193F]/75 dark:text-white/75">
+                        {(article?.excerpt ?? spot.fallbackExcerpt).replace(
+                          /\s+[—–-]\s*Visual:.*$/i,
+                          ""
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#1C193F]/12 pt-4 dark:border-white/15">
+                      <span className="truncate text-[11.5px] font-semibold text-[#1C193F]/65 dark:text-white/65">
+                        {article
+                          ? `Oleh ${article.credits.reporter}`
+                          : "Arsip Redaksi KOMEDIA"}
+                      </span>
+
+                      <Link
+                        href={targetHref}
+                        tabIndex={isSelected ? 0 : -1}
+                        className="tactile-btn inline-flex shrink-0 items-center gap-1.5 rounded-[2px] border-2 border-[#1C193F] bg-[#1C193F] px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#F9B825] hover:bg-[#F9B825] hover:text-[#1C193F] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F] dark:hover:bg-white"
+                      >
+                        Baca Artikel
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
