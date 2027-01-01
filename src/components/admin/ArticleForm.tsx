@@ -156,8 +156,19 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
     setError("");
     setUploadSuccess("");
 
+    const isHeic =
+      /\.(heic|heif)$/i.test(file.name) ||
+      /image\/hei(c|f)/i.test(file.type);
+    if (isHeic) {
+      setError(
+        "Format HEIC/HEIF tidak didukung sebagian besar browser web. Mohon konversi atau simpan foto ke format JPG, PNG, atau WebP terlebih dahulu."
+      );
+      e.target.value = "";
+      return;
+    }
+
     if (!file.type.startsWith("image/")) {
-      setError("File harus berupa gambar (JPG, PNG, WebP, dll).");
+      setError("File harus berupa gambar (JPG, PNG, WebP, atau GIF).");
       return;
     }
 
@@ -793,11 +804,11 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                     : "Pilih Foto Thumbnail"}
                 </span>
                 <span className="mt-0.5 text-[11px] text-slate-500 dark:text-white/55">
-                  JPG, PNG, WebP · Maks. 5 MB
+                  JPG, PNG, WebP · Maks. 5 MB (hindari HEIC)
                 </span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
                   disabled={uploading}
                   onChange={handleUploadThumbnail}
                   className="sr-only"

@@ -2,6 +2,8 @@ import React, { Suspense } from "react";
 import { fetchPublishedArticles } from "@/lib/articles-service";
 import { HeroSection } from "@/components/HeroSection";
 import { LatestNewsFeed } from "@/components/LatestNewsFeed";
+import { BandungCoverageMap } from "@/components/BandungCoverageMap";
+import { LensaWargaBox } from "@/components/LensaWargaBox";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +53,8 @@ export default async function HomePage() {
       <Suspense fallback={<FeedSkeleton />}>
         <LatestNewsFeed articles={allArticles} />
       </Suspense>
+      <BandungCoverageMap articles={allArticles} />
+      <LensaWargaBox />
     </>
   );
 }

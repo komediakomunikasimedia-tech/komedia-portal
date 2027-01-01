@@ -255,4 +255,21 @@ create policy "Admin hapus file media-portal"
 -- select * from public.articles limit 5;
 -- select * from public.comments limit 5;
 -- select * from storage.buckets where id = 'media-portal';
+--
+-- Opsional: Tabel Lensa Warga (Usulan Topik Liputan dari Pembaca)
+-- Setelah menjalankan SQL di bawah ini, set env Vercel/lokal:
+-- NEXT_PUBLIC_ENABLE_SUPABASE_PITCHES=true
+--
+-- create table if not exists public.story_pitches (
+--   id uuid primary key default gen_random_uuid(),
+--   sender_name text not null check (char_length(trim(sender_name)) between 1 and 80),
+--   location text not null check (char_length(trim(location)) between 1 and 100),
+--   story_brief text not null check (char_length(trim(story_brief)) between 10 and 500),
+--   created_at timestamptz not null default now()
+-- );
+-- alter table public.story_pitches enable row level security;
+-- create policy "Publik kirim usulan Lensa Warga"
+--   on public.story_pitches for insert to anon, authenticated with check (true);
+-- create policy "Admin baca usulan Lensa Warga"
+--   on public.story_pitches for select to authenticated using (true);
 -- ============================================================

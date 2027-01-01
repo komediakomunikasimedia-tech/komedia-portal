@@ -12,6 +12,7 @@ import {
   type CategorySlug,
 } from "@/lib/categories";
 import { RevealOnScroll } from "./MotionPrimitives";
+import { SafeImage } from "./SafeImage";
 
 export function LatestNewsFeed({ articles }: { articles: Article[] }) {
   const router = useRouter();
@@ -190,17 +191,17 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                           href={`/berita/${leadArticle.slug}`}
                           className="group grid md:grid-cols-12 focus-visible:outline-none"
                         >
-                          <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-[#1C193F] md:col-span-7 md:aspect-auto md:min-h-[260px] md:border-b-0 md:border-r-2 dark:border-[#F9B825]/40">
-                            <img
+                          <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-[#1C193F] bg-[#1C193F] md:col-span-7 md:aspect-auto md:min-h-[260px] md:border-b-0 md:border-r-2 dark:border-[#F9B825]/40">
+                            <SafeImage
                               src={leadArticle.imageUrl}
                               alt={leadArticle.imageAlt}
                               className="h-full w-full object-cover transition-transform duration-600 ease-out group-hover:scale-[1.04]"
                             />
-                            <span className="absolute left-3 top-3 border-2 border-[#1C193F] bg-[#F9B825] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F]">
+                            <span className="absolute left-3 top-3 z-10 border-2 border-[#1C193F] bg-[#F9B825] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1C193F] shadow-[2px_2px_0px_#1C193F]">
                               Sorotan
                             </span>
                             {leadArticle.youtubeUrl && (
-                              <span className="absolute bottom-3 left-3 inline-block border-2 border-[#1C193F] bg-[#FFFDF5] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1C193F]">
+                              <span className="absolute bottom-3 left-3 z-10 inline-block border-2 border-[#1C193F] bg-[#FFFDF5] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1C193F]">
                                 Video
                               </span>
                             )}
@@ -256,7 +257,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                               className="group flex h-full flex-col focus-visible:outline-none"
                             >
                               <div className="relative aspect-[16/9] overflow-hidden border-b-2 border-[#1C193F] dark:border-[#F9B825]/35">
-                                <img
+                                <SafeImage
                                   src={pairLeft.imageUrl}
                                   alt={pairLeft.imageAlt}
                                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -321,7 +322,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                                 </div>
 
                                 <div className="mt-4 overflow-hidden border-2 border-[#F9B825]/60 dark:border-[#1C193F]">
-                                  <img
+                                  <SafeImage
                                     src={pairRight.imageUrl}
                                     alt={pairRight.imageAlt}
                                     className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
@@ -385,7 +386,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                                   : "aspect-[16/10] w-full sm:h-[164px] sm:w-[248px] sm:aspect-auto"
                               }`}
                             >
-                              <img
+                              <SafeImage
                                 src={article.imageUrl}
                                 alt={article.imageAlt}
                                 className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -563,7 +564,7 @@ export function LatestNewsFeed({ articles }: { articles: Article[] }) {
                     className="group flex items-start gap-3.5 py-3.5 focus-visible:outline-none"
                   >
                     <div className="editorial-photo-frame h-16 w-24 shrink-0 bg-black">
-                      <img
+                      <SafeImage
                         src={v.imageUrl}
                         alt={v.imageAlt}
                         className="h-full w-full object-cover opacity-90 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"

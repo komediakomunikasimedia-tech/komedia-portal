@@ -24,10 +24,12 @@
 @layer base {
   :root {
     color-scheme: light;
+    --map-label-halo: #FFFDF5;
   }
 
   .dark {
     color-scheme: dark;
+    --map-label-halo: #12102B;
   }
 
   html {
@@ -562,6 +564,46 @@
 }
 
 .dark .article-dropcap::first-letter {
+  color: #F9B825;
+}
+
+/* Scoped reading box overrides (independent of site dark/light toggle) */
+.reader-dropcap-paper::first-letter,
+.dark .reader-dropcap-paper::first-letter {
+  color: #1C193F;
+}
+
+.reader-dropcap-dark::first-letter,
+.dark .reader-dropcap-dark::first-letter {
+  color: #F9B825;
+}
+
+.reader-paper .article-pullquote {
+  border-color: #1C193F;
+  border-top-color: #1C193F;
+  background-color: #F9B825;
+  color: #1C193F;
+  box-shadow: 6px 6px 0px #1C193F;
+}
+
+.reader-paper .article-pullquote p,
+.reader-paper .article-pullquote footer {
+  color: #1C193F;
+}
+
+.reader-dark .article-pullquote {
+  border-color: #F9B825;
+  border-top-color: #F9B825;
+  background-color: #14122E;
+  color: #F6F3EC;
+  box-shadow: 6px 6px 0px rgba(249, 184, 37, 0.35);
+}
+
+.reader-dark .article-pullquote p {
+  color: #FFFFFF;
+}
+
+.reader-dark .article-pullquote footer {
   color: #F9B825;
 }
 

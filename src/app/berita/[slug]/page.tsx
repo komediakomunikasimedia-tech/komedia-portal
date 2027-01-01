@@ -14,6 +14,8 @@ import { RuangTafsir } from "@/components/RuangTafsir";
 import { PullQuoteCard } from "@/components/PullQuoteCard";
 import { ShareBar } from "@/components/ShareBar";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import { SafeImage } from "@/components/SafeImage";
+import { ArticleReader } from "@/components/ArticleReader";
 import {
   AnimatedWords,
   RevealOnScroll,
@@ -176,141 +178,26 @@ export default async function ArticlePage({
           {/* Wide Editorial Hero Image */}
           <figure className="mx-auto mt-8 max-w-4xl">
             <div className="editorial-photo-frame">
-              <img
+              <SafeImage
                 src={article.imageUrl}
                 alt={article.imageAlt}
                 className="aspect-[16/9] w-full object-cover"
               />
             </div>
             <figcaption className="mt-3 border-b border-[#1C193F]/10 pb-3 text-center font-serif text-[13px] italic leading-relaxed text-slate-600 dark:border-white/10 dark:text-white/60">
-              {article.imageCaption}{" "}
+              {article.imageCaption.replace(/\s+[—–-]\s*Visual:.*$/i, "")}{" "}
               <span className="font-sans text-[11px] font-bold not-italic text-slate-500 dark:text-white/50">
                 — Visual: {article.credits.visual} / KOMEDIA
               </span>
             </figcaption>
           </figure>
 
-          {/* Comfortable Long-Form Reading Column */}
-          <div className="py-10 sm:py-12">
-            <div className="article-prose mx-auto max-w-[680px] text-[#221A3A] dark:text-[#ECE9F6]">
-              {article.blocks.map((block, index) => {
-                if (block.type === "paragraph") {
-                  return (
-                    <p
-                      key={index}
-                      className={
-                        index === firstParagraphIndex
-                          ? "article-dropcap"
-                          : undefined
-                      }
-                    >
-                      {block.content}
-                    </p>
-                  );
-                }
-
-                if (block.type === "heading") {
-                  return (
-                    <h2
-                      key={index}
-                      className="text-[#1C193F] dark:text-[#F9B825]"
-                    >
-                      {block.content}
-                    </h2>
-                  );
-                }
-
-                if (block.type === "quote" && block.content) {
-                  return (
-                    <PullQuoteCard
-                      key={index}
-                      quote={block.content}
-                      attribution={block.attribution}
-                      articleTitle={article.title}
-                      articleSlug={article.slug}
-                    />
-                  );
-                }
-
-                if (block.type === "list" && block.items) {
-                  return (
-                    <ul key={index}>
-                      {block.items.map((item, idx) => (
-                        <li key={idx}>{item}</li>
-                      ))}
-                    </ul>
-                  );
-                }
-
-                if (block.type === "takeaway") {
-                  return (
-                    <RevealOnScroll key={index}>
-                      <div className="my-10 rounded-sm border-2 border-[#1C193F] border-l-[6px] border-l-[#F9B825] bg-[#FAFAFA] p-6 shadow-[4px_4px_0px_#1C193F] dark:border-[#F9B825]/60 dark:border-l-[#F9B825] dark:bg-[#161333] dark:shadow-none">
-                        <p className="!mb-1.5 font-sans text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
-                          Catatan Penutup Redaksi
-                        </p>
-                        <p className="!mb-0 font-serif text-[16px] font-medium italic leading-relaxed text-[#1C193F] dark:text-white">
-                          {block.content}
-                        </p>
-                      </div>
-                    </RevealOnScroll>
-                  );
-                }
-
-                return null;
-              })}
-
-              {/* End-of-Story Flourish */}
-              <div
-                className="my-10 flex items-center justify-center gap-3 text-[#1C193F]/40 dark:text-[#F9B825]/50"
-                aria-hidden="true"
-              >
-                <span className="h-px w-12 bg-current" />
-                <span className="font-sans text-[11px] font-extrabold uppercase tracking-[0.2em]">
-                  KOMEDIA
-                </span>
-                <span className="h-px w-12 bg-current" />
-              </div>
-
-              {/* Optional YouTube Embed */}
-              {article.youtubeUrl && (
-                <div className="my-10 rounded-sm border border-[#1C193F]/10 bg-white p-4 font-sans dark:border-white/10 dark:bg-[#161333]">
-                  <div className="mb-3 border-l-[4px] border-[#F9B825] pl-3">
-                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-[#F9B825]">
-                      Liputan Video Pendukung
-                    </p>
-                    <p className="text-sm font-bold text-[#1C193F] dark:text-white">
-                      {article.youtubeTitle ?? "Tonton Video Terkait"}
-                    </p>
-                  </div>
-                  <div className="aspect-video w-full overflow-hidden rounded-sm bg-black">
-                    <iframe
-                      src={article.youtubeUrl}
-                      title={article.youtubeTitle ?? article.title}
-                      className="h-full w-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Tags */}
-              <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-[#1C193F]/10 pt-5 font-sans dark:border-white/10">
-                <span className="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-white/55">
-                  Topik:
-                </span>
-                {article.tags.map((tag) => (
-                  <Link
-                    key={tag}
-                    href={`/?q=${encodeURIComponent(tag)}#berita-terbaru`}
-                    className="rounded-sm border border-[#1C193F]/15 bg-white px-2.5 py-1 text-xs font-semibold text-[#1C193F] transition hover:border-[#F9B825] hover:bg-[#1C193F] hover:text-[#F9B825] dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:hover:border-[#F9B825] dark:hover:text-[#F9B825]"
-                  >
-                    #{tag}
-                  </Link>
-                ))}
-              </div>
-            </div>
+          {/* Interactive Reading Box: Intisari 60 Detik vs Cerita Utuh + Mode Kertas Majalah */}
+          <div className="pb-10 sm:pb-12">
+            <ArticleReader
+              article={article}
+              firstParagraphIndex={firstParagraphIndex}
+            />
           </div>
         </article>
 
@@ -369,7 +256,7 @@ export default async function ArticlePage({
                     className="group flex flex-col border-b-2 border-[#1C193F]/15 pb-4 transition dark:border-white/10"
                   >
                     <div className="editorial-photo-frame aspect-[16/10] w-full">
-                      <img
+                      <SafeImage
                         src={item.imageUrl}
                         alt={item.imageAlt}
                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"

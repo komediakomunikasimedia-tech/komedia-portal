@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="KOMEDIA Stories Beyond the Surface">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.6" fill="#F9B825" fill-opacity="0.16" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#1C193F" />
+  <rect width="1200" height="675" fill="url(#dots)" />
+  <rect x="44" y="44" width="1112" height="587" fill="none" stroke="#F9B825" stroke-width="4" stroke-opacity="0.7" />
+  <rect x="64" y="64" width="1072" height="547" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.2" />
+  <g transform="translate(600, 315)" text-anchor="middle">
+    <rect x="-56" y="-118" width="112" height="84" rx="14" fill="#F9B825" />
+    <text x="0" y="-58" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#1C193F">“</text>
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" letter-spacing="10" fill="#F9B825">KOMEDIA</text>
+    <text x="0" y="72" font-family="Georgia, serif" font-size="26" font-style="italic" fill="#FFFFFF" fill-opacity="0.9">Stories Beyond the Surface</text>
+    <line x1="-140" y1="104" x2="140" y2="104" stroke="#F9B825" stroke-width="2.5" stroke-opacity="0.65" />
+    <text x="0" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#FFFFFF" fill-opacity="0.62">DOKUMENTASI VISUAL REDAKSI</text>
+  </g>
+</svg>

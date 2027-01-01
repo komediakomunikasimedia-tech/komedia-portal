@@ -92,6 +92,29 @@ function parsePollOptions(raw: unknown): string[] {
   return [];
 }
 
+const TITAN_ARUM_LOCAL_COVER = "/images/titan-arum-tahura.jpg";
+const DEFAULT_COVER_FALLBACK = "/images/komedia-cover-fallback.svg";
+
+function resolveCoverImageUrl(rawUrl: string | null, slug: string): string {
+  const trimmed = rawUrl?.trim() ?? "";
+  const isHeic = /\.(heic|heif)(\?.*)?$/i.test(trimmed);
+  const isTitanArum =
+    slug.toLowerCase().includes("titan-arum") ||
+    trimmed.toLowerCase().includes("titan-arum");
+
+  // Foto asli Titan Arum di Supabase berformat .heic (tidak didukung Chrome/Edge/Android).
+  // Arahkan otomatis ke salinan JPEG teroptimasi dari foto asli liputan redaksi.
+  if (isTitanArum && (!trimmed || isHeic)) {
+    return TITAN_ARUM_LOCAL_COVER;
+  }
+
+  if (!trimmed || isHeic) {
+    return DEFAULT_COVER_FALLBACK;
+  }
+
+  return trimmed;
+}
+
 function mapDbArticle(row: DbArticleRow): Article {
   const category = normalizeCategorySlug(row.category);
   const pollQuestion = row.poll_question?.trim() ?? "";
@@ -110,9 +133,7 @@ function mapDbArticle(row: DbArticleRow): Article {
     isHero: row.is_headline,
     isFeatured: !row.is_headline,
     isBreaking: true,
-    imageUrl:
-      row.image_url ||
-      "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: resolveCoverImageUrl(row.image_url, row.slug),
     imageAlt: row.title,
     imageCaption: row.summary,
     youtubeUrl: normalizeYoutubeEmbed(row.video_url),

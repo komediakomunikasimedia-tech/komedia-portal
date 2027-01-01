@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Article } from "@/data/articles";
 import { SITE_TAGLINES, getCategoryMeta } from "@/lib/categories";
 import { AnimatedWords } from "./MotionPrimitives";
+import { SafeImage } from "./SafeImage";
 
 export function HeroSection({
   heroArticles,
@@ -70,7 +71,7 @@ export function HeroSection({
                       : "pointer-events-none opacity-0"
                   }`}
                 >
-                  <img
+                  <SafeImage
                     src={slide.imageUrl}
                     alt={slide.imageAlt}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -287,7 +288,7 @@ export function HeroSection({
                           </div>
 
                           <div className="editorial-photo-frame mt-0.5 h-[84px] w-[100px] shrink-0">
-                            <img
+                            <SafeImage
                               src={item.imageUrl}
                               alt={item.imageAlt}
                               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"

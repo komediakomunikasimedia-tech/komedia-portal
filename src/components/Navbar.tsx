@@ -13,6 +13,7 @@ import {
 import { ARTICLES } from "@/data/articles";
 import { useTheme } from "./ThemeProvider";
 import { SocialIcon } from "./SocialIcons";
+import { SafeImage } from "./SafeImage";
 
 export function Navbar() {
   const { theme, toggleTheme, mounted } = useTheme();
@@ -268,7 +269,7 @@ export function Navbar() {
                               className="group flex items-start gap-3.5 px-4 py-3 transition-colors hover:bg-[#F9B825]/15 dark:hover:bg-white/5"
                             >
                               <div className="editorial-photo-frame h-14 w-20 shrink-0">
-                                <img
+                                <SafeImage
                                   src={item.imageUrl}
                                   alt={item.imageAlt}
                                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
