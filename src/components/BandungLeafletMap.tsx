@@ -62,16 +62,12 @@ export default function BandungLeafletMap({
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
-    // Dark-themed OpenStreetMap tile (CartoDB Dark Matter — ringan & tanpa API key)
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OSM</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
-        subdomains: "abcd",
-        maxZoom: 19,
-      }
-    ).addTo(map);
+    // OpenStreetMap gratis 100% tanpa API key / watermark (diberi filter gelap via CSS di .leaflet-tile-pane)
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
 
     // Subtle Bandung Raya basin contour ring
     L.polygon(BANDUNG_BASIN_RING, {

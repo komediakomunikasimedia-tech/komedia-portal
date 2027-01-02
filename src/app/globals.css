@@ -711,7 +711,12 @@
 /* Leaflet Dark Editorial Map Markers & Controls */
 .komedia-leaflet-map {
   font-family: var(--font-sans);
+  background-color: #14122E;
   z-index: 1;
+}
+
+.komedia-leaflet-map .leaflet-tile-pane {
+  filter: invert(90%) hue-rotate(180deg) brightness(85%) contrast(95%);
 }
 
 .komedia-leaflet-map .leaflet-control-zoom {
