@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Moon, Search, Sun } from "lucide-react";
@@ -14,6 +14,10 @@ import { ARTICLES } from "@/data/articles";
 import { useTheme } from "./ThemeProvider";
 import { SocialIcon } from "./SocialIcons";
 import { SafeImage } from "./SafeImage";
+import {
+  NotificationBell,
+  type LatestArticleSummary,
+} from "./NotificationBell";
 
 export function Navbar() {
   const { theme, toggleTheme, mounted } = useTheme();
@@ -26,6 +30,55 @@ export function Navbar() {
   const [searchFocused, setSearchFocused] = useState(false);
   const [searchTapKey, setSearchTapKey] = useState(0);
   const [themeTapKey, setThemeTapKey] = useState(0);
+  const [latestArticles, setLatestArticles] = useState<LatestArticleSummary[]>(
+    () =>
+      ARTICLES.slice(0, 12).map((a) => ({
+        slug: a.slug,
+        title: a.title,
+        excerpt: a.excerpt,
+        category: a.category,
+        date: a.date,
+        publishedAt: a.publishedAt,
+        imageUrl: a.imageUrl,
+        imageAlt: a.imageAlt,
+        reporter: a.credits.reporter,
+        tags: a.tags,
+      }))
+  );
+
+  const fetchLatestArticles = useCallback(async (): Promise<
+    LatestArticleSummary[]
+  > => {
+    try {
+      const res = await fetch("/api/latest-articles", { cache: "no-store" });
+      if (!res.ok) return latestArticles;
+      const json = (await res.json()) as { articles?: LatestArticleSummary[] };
+      if (Array.isArray(json.articles) && json.articles.length > 0) {
+        setLatestArticles(json.articles);
+        return json.articles;
+      }
+    } catch {
+      // Tetap gunakan daftar yang sudah dimuat
+    }
+    return latestArticles;
+  }, [latestArticles]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/latest-articles", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json: { articles?: LatestArticleSummary[] } | null) => {
+        if (active && json && Array.isArray(json.articles) && json.articles.length > 0) {
+          setLatestArticles(json.articles);
+        }
+      })
+      .catch(() => {
+        // Fallback aman ke data awal
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const searchWrapRef = useRef<HTMLDivElement>(null);
   const desktopInputRef = useRef<HTMLInputElement>(null);
@@ -66,15 +119,17 @@ export function Navbar() {
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
-    return ARTICLES.filter(
-      (a) =>
-        a.title.toLowerCase().includes(q) ||
-        a.excerpt.toLowerCase().includes(q) ||
-        a.tags.some((t) => t.toLowerCase().includes(q)) ||
-        a.credits.reporter.toLowerCase().includes(q) ||
-        getCategoryMeta(a.category).name.toLowerCase().includes(q)
-    ).slice(0, 5);
-  }, [searchQuery]);
+    return latestArticles
+      .filter(
+        (a) =>
+          a.title.toLowerCase().includes(q) ||
+          a.excerpt.toLowerCase().includes(q) ||
+          a.tags.some((t) => t.toLowerCase().includes(q)) ||
+          a.reporter.toLowerCase().includes(q) ||
+          getCategoryMeta(a.category).name.toLowerCase().includes(q)
+      )
+      .slice(0, 5);
+  }, [searchQuery, latestArticles]);
 
   const handleSearchIconClick = () => {
     setSearchTapKey((k) => k + 1);
@@ -305,6 +360,12 @@ export function Navbar() {
                 </div>
               )}
             </div>
+
+            {/* Notification Bell Icon + 48h Yellow Dot */}
+            <NotificationBell
+              articles={latestArticles}
+              onRefresh={fetchLatestArticles}
+            />
 
             {/* Dark Mode Toggle */}
             <button

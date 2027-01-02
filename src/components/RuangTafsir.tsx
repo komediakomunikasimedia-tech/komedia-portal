@@ -29,49 +29,6 @@ const DEFAULT_POLL: PollData = {
   ],
 };
 
-function getInitialPollCounts(slug: string, optionCount: number): number[] {
-  const safeCount = Math.max(2, optionCount);
-  const key = (slug || "komedia-poll").trim().toLowerCase();
-
-  // FNV-1a 32-bit deterministic hash so every article (including new Supabase slugs)
-  // produces a stable, realistic distribution between 15 and 25 initial votes.
-  let hash = 2166136261;
-  for (let i = 0; i < key.length; i++) {
-    hash ^= key.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  const unsigned = hash >>> 0;
-
-  const targetTotal = 15 + (unsigned % 11); // 15..25 initial votes
-  const minPerOption = safeCount <= 2 ? 4 : 2;
-  const remaining = Math.max(0, targetTotal - safeCount * minPerOption);
-
-  // Build varied positive weights so shares look organic (not flat 33/33/33)
-  const weights = Array.from({ length: safeCount }, (_, idx) => {
-    const mixed = Math.imul(unsigned ^ ((idx + 1) * 2654435761), 2246822519) >>> 0;
-    const base = 18 + (mixed % 65);
-    // Slight realistic skew toward the leading option determined by hash
-    const leadIndex = (unsigned >>> 4) % safeCount;
-    return idx === leadIndex ? base + 36 : base;
-  });
-
-  const weightSum = weights.reduce((acc, w) => acc + w, 0);
-  const counts = weights.map(
-    (w) => minPerOption + Math.floor((remaining * w) / weightSum)
-  );
-
-  // Distribute rounding remainder deterministically so total strictly equals targetTotal
-  let allocated = counts.reduce((acc, c) => acc + c, 0);
-  let cursor = (unsigned >>> 8) % safeCount;
-  while (allocated < targetTotal) {
-    counts[cursor] += 1;
-    allocated += 1;
-    cursor = (cursor + 1) % safeCount;
-  }
-
-  return counts;
-}
-
 function getRoundedPercentages(counts: number[]): number[] {
   const total = counts.reduce((sum, val) => sum + val, 0);
   if (total <= 0) return counts.map(() => 0);
@@ -131,8 +88,8 @@ export function RuangTafsir({
   }, [poll]);
 
   const baseCounts = useMemo(
-    () => getInitialPollCounts(slug, activePoll.options.length),
-    [slug, activePoll.options.length]
+    () => activePoll.options.map(() => 0),
+    [activePoll.options]
   );
 
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -347,7 +304,8 @@ export function RuangTafsir({
               Jajak Pendapat Pembaca &middot; 1-Klik
             </span>
             <span className="text-[11px] font-bold tabular-nums text-[#1C193F]/70 dark:text-[#CBD5E1]">
-              {totalVotes} suara {selectedOption !== null ? "tercatat" : "· Pilih 1 opsi"}
+              {totalVotes} suara tercatat
+              {selectedOption === null ? " · Pilih 1 opsi" : ""}
             </span>
           </div>
 
@@ -375,7 +333,7 @@ export function RuangTafsir({
                       : "border-[#1C193F]/20 bg-white hover:border-[#1C193F] hover:bg-[#F9B825]/10 dark:border-white/20 dark:bg-[#1A173C] dark:hover:border-[#F9B825] dark:hover:bg-[#24204F]"
                   }`}
                 >
-                  {/* Animated Percentage Bar (always populated from realistic seed votes) */}
+                  {/* Animated Percentage Bar (pure real reader votes, starts at 0%) */}
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -383,7 +341,7 @@ export function RuangTafsir({
                         ? "bg-[#F9B825]/45 dark:bg-[#F9B825]/32"
                         : hasVoted
                           ? "bg-[#1C193F]/10 dark:bg-white/10"
-                          : "bg-[#F9B825]/22 dark:bg-[#F9B825]/14"
+                          : "bg-transparent"
                     }`}
                     style={{ width: `${pct}%` }}
                   />

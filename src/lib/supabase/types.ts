@@ -38,9 +38,21 @@ export type DbArticleRow = {
   editorial_quote?: string | null;
   poll_question?: string | null;
   poll_options?: string[] | null;
+  coverage_location?: string | null;
   archive_id?: string | null;
   is_headline: boolean;
   status: ArticleStatus;
+  created_at: string;
+};
+
+export type PitchStatus = "baru" | "sedang_diriset" | "selesai";
+
+export type DbEditorialPitchRow = {
+  id: string;
+  sender_name: string;
+  location: string;
+  story_brief: string;
+  status: PitchStatus;
   created_at: string;
 };
 
@@ -90,6 +102,7 @@ export type Database = {
           editorial_quote?: string | null;
           poll_question?: string | null;
           poll_options?: string[] | null;
+          coverage_location?: string | null;
           archive_id?: string | null;
           is_headline?: boolean;
           status?: ArticleStatus;
@@ -105,6 +118,19 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      editorial_pitches: {
+        Row: DbEditorialPitchRow;
+        Insert: {
+          id?: string;
+          sender_name: string;
+          location: string;
+          story_brief: string;
+          status?: PitchStatus;
+          created_at?: string;
+        };
+        Update: Partial<DbEditorialPitchRow>;
+        Relationships: [];
       };
       comments: {
         Row: DbCommentRow;

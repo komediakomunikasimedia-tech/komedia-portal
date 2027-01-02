@@ -1,55 +1,34 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, ExternalLink, MapPin, PenLine } from "lucide-react";
-import { RESEARCHER_WA_NUMBER } from "@/lib/categories";
+import { CheckCircle2, Lock, MapPin, PenLine, Send } from "lucide-react";
+import { BANDUNG_LOCATIONS } from "@/lib/bandung-locations";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import type { PitchStatus } from "@/lib/supabase/types";
 import { RevealOnScroll } from "./MotionPrimitives";
-import { WhatsAppIcon } from "./SocialIcons";
 
-interface PitchRecord {
+export interface LocalPitchRecord {
   id: string;
-  senderName: string;
+  sender_name: string;
   location: string;
-  storyBrief: string;
-  waUrl: string;
-  createdAt: string;
+  story_brief: string;
+  status: PitchStatus;
+  created_at: string;
 }
 
-function buildResearcherWhatsAppUrl({
-  senderName,
-  location,
-  storyBrief,
-}: {
-  senderName: string;
-  location: string;
-  storyBrief: string;
-}): string {
-  const message = [
-    "Halo Kak Karmila (Tim Researcher KOMEDIA), ada usulan topik liputan dari Lensa Warga:",
-    "",
-    `*Nama:* ${senderName}`,
-    `*Lokasi Bandung:* ${location}`,
-    `*Usulan Topik/Cerita:* ${storyBrief}`,
-  ].join("\n");
+export const PITCH_LOCAL_STORAGE_KEY = "komedia-lensa-warga-pitches-v2";
 
-  return `https://wa.me/${RESEARCHER_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+function formatShortDate(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(new Date(iso));
+  } catch {
+    return iso;
+  }
 }
-
-const STORAGE_KEY = "komedia-lensa-warga-pitches";
-
-const BANDUNG_LOCATION_SUGGESTIONS = [
-  "Tahura Ir. H. Djuanda",
-  "Dago / Dipatiukur",
-  "Sungai Cikapundung",
-  "Braga / Asia Afrika",
-  "Buahbatu",
-  "Cihampelas",
-  "Antapani",
-  "Gedebage",
-  "Lembang",
-  "Cimahi",
-];
 
 export function LensaWargaBox() {
   const [senderName, setSenderName] = useState("");
@@ -57,14 +36,17 @@ export function LensaWargaBox() {
   const [storyBrief, setStoryBrief] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [lastSubmitted, setLastSubmitted] = useState<PitchRecord | null>(null);
+  const [lastSubmitted, setLastSubmitted] = useState<{
+    record: LocalPitchRecord;
+    storedIn: "supabase" | "local";
+  } | null>(null);
   const [savedCount, setSavedCount] = useState(0);
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(PITCH_LOCAL_STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as PitchRecord[];
+        const parsed = JSON.parse(raw) as LocalPitchRecord[];
         if (Array.isArray(parsed)) setSavedCount(parsed.length);
       }
     } catch {
@@ -85,7 +67,7 @@ export function LensaWargaBox() {
 
     if (cleanBrief.length < 15) {
       setError(
-        "Ceritakan sedikit lebih detail (minimal 15 karakter) agar redaksi mudah menindaklanjuti."
+        "Ceritakan sedikit lebih detail (minimal 15 karakter) agar tim riset mudah menindaklanjuti."
       );
       return;
     }
@@ -93,63 +75,61 @@ export function LensaWargaBox() {
     setError("");
     setSubmitting(true);
 
-    const waUrl = buildResearcherWhatsAppUrl({
-      senderName: cleanName,
+    const record: LocalPitchRecord = {
+      id: `local-${Date.now()}`,
+      sender_name: cleanName,
       location: cleanLocation,
-      storyBrief: cleanBrief,
-    });
-
-    // Buka WhatsApp segera saat aksi klik pengguna agar tidak terblokir popup blocker
-    window.open(waUrl, "_blank", "noopener,noreferrer");
-
-    const record: PitchRecord = {
-      id: `pitch-${Date.now()}`,
-      senderName: cleanName,
-      location: cleanLocation,
-      storyBrief: cleanBrief,
-      waUrl,
-      createdAt: new Intl.DateTimeFormat("id-ID", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      }).format(new Date()),
+      story_brief: cleanBrief,
+      status: "baru",
+      created_at: new Date().toISOString(),
     };
 
-    // Simpan ke Supabase hanya bila tabel story_pitches telah diaktifkan via env
-    // agar tidak menimbulkan error 404 pada console browser.
-    const supabasePitchEnabled =
-      process.env.NEXT_PUBLIC_ENABLE_SUPABASE_PITCHES === "true";
+    let storedIn: "supabase" | "local" = "local";
 
-    if (supabasePitchEnabled) {
+    const supabase = getSupabaseClient();
+    if (supabase) {
       try {
-        const supabase = getSupabaseClient();
-        if (supabase) {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          await (supabase as any).from("story_pitches").insert({
+        // Penting: jangan memanggil .select() karena kebijakan RLS publik hanya mengizinkan INSERT (privasi pengirim).
+        const { error: insertErr } = await supabase
+          .from("editorial_pitches")
+          .insert({
             sender_name: cleanName,
             location: cleanLocation,
             story_brief: cleanBrief,
           });
+
+        if (!insertErr) {
+          storedIn = "supabase";
         }
       } catch {
-        // Fallback aman ke konfirmasi lokal tanpa mengganggu pengguna
+        storedIn = "local";
       }
     }
 
-    try {
-      const existingRaw = window.localStorage.getItem(STORAGE_KEY);
-      const existing: PitchRecord[] = existingRaw ? JSON.parse(existingRaw) : [];
-      const updated = [record, ...(Array.isArray(existing) ? existing : [])].slice(
-        0,
-        20
-      );
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      setSavedCount(updated.length);
-    } catch {
+    // Jika Supabase belum memiliki tabel editorial_pitches atau offline, simpan fallback lokal yang aman.
+    if (storedIn === "local") {
+      try {
+        const existingRaw = window.localStorage.getItem(PITCH_LOCAL_STORAGE_KEY);
+        const existing: LocalPitchRecord[] = existingRaw
+          ? JSON.parse(existingRaw)
+          : [];
+        const updated = [
+          record,
+          ...(Array.isArray(existing) ? existing : []),
+        ].slice(0, 30);
+        window.localStorage.setItem(
+          PITCH_LOCAL_STORAGE_KEY,
+          JSON.stringify(updated)
+        );
+        setSavedCount(updated.length);
+      } catch {
+        setSavedCount((c) => c + 1);
+      }
+    } else {
       setSavedCount((c) => c + 1);
     }
 
-    setLastSubmitted(record);
+    setLastSubmitted({ record, storedIn });
     setSenderName("");
     setLocation("");
     setStoryBrief("");
@@ -182,7 +162,7 @@ export function LensaWargaBox() {
               <p className="mt-4 text-sm leading-[1.7] text-white/80 sm:text-[15px]">
                 Dari taman lingkungan yang berubah fungsi, sosok inspiratif di
                 ujung gang, hingga persoalan ruang publik di sekitarmu—kirimkan
-                usulan liputan singkat ke meja redaksi{" "}
+                usulan liputan singkat langsung ke kotak masuk privat meja riset{" "}
                 <strong className="font-extrabold text-[#F9B825]">
                   KOMEDIA
                 </strong>
@@ -190,18 +170,25 @@ export function LensaWargaBox() {
               </p>
             </div>
 
-            <div className="mt-7 border-t border-white/15 pt-5">
+            <div className="mt-7 space-y-2.5 border-t border-white/15 pt-5">
               <div className="flex flex-wrap items-center gap-3 text-xs text-white/75">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-[#F9B825]">
                   <MapPin className="h-3.5 w-3.5" />
                   Cakupan Bandung Raya
                 </span>
                 <span className="text-white/30">&middot;</span>
-                <span>Boleh nama lengkap atau inisial</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Lock className="h-3.5 w-3.5 text-[#5EEAD4]" />
+                  Kotak masuk privat redaksi
+                </span>
               </div>
+              <p className="text-[11.5px] leading-relaxed text-white/60">
+                Identitas pengirim dijaga kerahasiaannya. Hanya tim redaksi
+                terverifikasi yang dapat membaca usulan masuk.
+              </p>
               {savedCount > 0 && (
-                <p className="mt-2 font-serif text-xs italic text-white/65">
-                  Kamu sudah mencatat {savedCount} usulan topik dari perangkat
+                <p className="font-serif text-xs italic text-white/65">
+                  Kamu telah mengirim {savedCount} usulan topik dari perangkat
                   ini.
                 </p>
               )}
@@ -219,33 +206,27 @@ export function LensaWargaBox() {
                   />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0F766E] dark:text-[#5EEAD4]">
-                      Siap Dikirim via WhatsApp
+                      {lastSubmitted.storedIn === "supabase"
+                        ? "Terkirim ke Kotak Masuk Redaksi"
+                        : "Usulan Tercatat (Penyimpanan Lokal)"}
                     </p>
                     <h3 className="mt-1 font-serif text-xl font-bold text-[#1C193F] dark:text-white">
-                      Terima kasih, {lastSubmitted.senderName}!
+                      Terima kasih, {lastSubmitted.record.sender_name}!
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#1C193F]/80 dark:text-white/80">
-                      Format pesan usulan dari kawasan{" "}
-                      <strong>{lastSubmitted.location}</strong> sudah dibuka di
-                      tab WhatsApp Kak Karmila (Tim Researcher KOMEDIA).
+                      Usulan liputanmu dari kawasan{" "}
+                      <strong>{lastSubmitted.record.location}</strong> (
+                      {formatShortDate(lastSubmitted.record.created_at)}) telah{" "}
+                      {lastSubmitted.storedIn === "supabase"
+                        ? "masuk secara privat ke meja riset KOMEDIA untuk ditinjau tanpa membagikan kontak pribadimu."
+                        : "dicatat dengan aman di perangkat ini sebagai fallback sementara hingga tabel Supabase diaktifkan."}
                     </p>
 
                     <blockquote className="mt-4 border-l-[3px] border-[#F9B825] bg-white/80 px-4 py-3 font-serif text-sm italic leading-relaxed text-[#1C193F] dark:bg-[#12102B] dark:text-white/90">
-                      &ldquo;{lastSubmitted.storyBrief}&rdquo;
+                      &ldquo;{lastSubmitted.record.story_brief}&rdquo;
                     </blockquote>
 
                     <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                      <a
-                        href={lastSubmitted.waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="tactile-btn inline-flex items-center gap-2 rounded-[2px] border-2 border-[#1C193F] bg-[#1C193F] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.08em] text-white shadow-[3px_3px_0px_#25D366] hover:bg-[#12102B] dark:border-[#25D366] dark:bg-[#12102B] dark:shadow-none"
-                      >
-                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                        <span>Buka Ulang WhatsApp</span>
-                        <ExternalLink className="h-3.5 w-3.5 opacity-80" />
-                      </a>
-
                       <button
                         type="button"
                         onClick={() => setLastSubmitted(null)}
@@ -261,7 +242,7 @@ export function LensaWargaBox() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="border-b-2 border-[#1C193F]/15 pb-3 dark:border-white/10">
                   <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B00] dark:text-[#F9B825]">
-                    Formulir Redaksi Ringkas
+                    Formulir Redaksi Privat
                   </p>
                   <p className="mt-0.5 font-serif text-lg font-bold text-[#1C193F] dark:text-white">
                     Usulkan Topik Liputan (Lensa Warga)
@@ -298,15 +279,15 @@ export function LensaWargaBox() {
                       id="pitch-location"
                       type="text"
                       list="bandung-locations"
-                      maxLength={100}
+                      maxLength={120}
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      placeholder="Contoh: Dago Pakar, Braga, Buahbatu"
+                      placeholder="Contoh: Dago Pakar, Braga, Lembang"
                       className="w-full rounded-[2px] border-2 border-[#1C193F]/25 bg-white px-3.5 py-2.5 text-sm text-[#1C193F] placeholder:text-slate-400 transition focus:border-[#1C193F] focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:placeholder:text-[#CBD5E1]/70 dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
                     />
                     <datalist id="bandung-locations">
-                      {BANDUNG_LOCATION_SUGGESTIONS.map((loc) => (
-                        <option key={loc} value={loc} />
+                      {BANDUNG_LOCATIONS.map((loc) => (
+                        <option key={loc.id} value={loc.label} />
                       ))}
                     </datalist>
                   </div>
@@ -321,13 +302,13 @@ export function LensaWargaBox() {
                       Cerita / Isu Singkat *
                     </label>
                     <span className="text-[11px] font-semibold tabular-nums text-[#1C193F]/50 dark:text-white/50">
-                      {storyBrief.length}/500
+                      {storyBrief.length}/1000
                     </span>
                   </div>
                   <textarea
                     id="pitch-brief"
                     rows={3}
-                    maxLength={500}
+                    maxLength={1000}
                     value={storyBrief}
                     onChange={(e) => setStoryBrief(e.target.value)}
                     placeholder="Ceritakan secara singkat peristiwa, tempat, atau keresahan warga yang menurutmu layak diliput KOMEDIA..."
@@ -342,19 +323,21 @@ export function LensaWargaBox() {
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <p className="text-[11.5px] text-[#1C193F]/65 dark:text-white/65">
-                    Terhubung langsung ke WhatsApp Researcher KOMEDIA (Kak Karmila).
+                  <p className="inline-flex items-center gap-1.5 text-[11.5px] text-[#1C193F]/65 dark:text-white/65">
+                    <Lock className="h-3.5 w-3.5 shrink-0 text-[#0F766E] dark:text-[#5EEAD4]" />
+                    <span>
+                      Tersimpan privat di kotak masuk redaksi (tanpa nomor
+                      pribadi).
+                    </span>
                   </p>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="tactile-btn inline-flex items-center gap-2.5 rounded-[2px] border-2 border-[#1C193F] bg-[#FFFDF5] px-4 py-2.5 text-xs font-extrabold uppercase tracking-[0.06em] text-[#1C193F] shadow-[4px_4px_0px_#1C193F] hover:bg-[#1C193F] hover:text-white disabled:opacity-60 dark:border-[#25D366] dark:bg-[#12102B] dark:text-white dark:shadow-[4px_4px_0px_rgba(37,211,102,0.3)] dark:hover:bg-[#25D366]/15"
+                    className="tactile-btn inline-flex items-center gap-2 rounded-[2px] border-2 border-[#1C193F] bg-[#1C193F] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.08em] text-[#F9B825] shadow-[4px_4px_0px_#F9B825] hover:bg-[#F9B825] hover:text-[#1C193F] disabled:opacity-60 dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F] dark:shadow-[4px_4px_0px_rgba(249,184,37,0.3)] dark:hover:bg-white"
                   >
-                    <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                    <Send className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
                     <span>
-                      {submitting
-                        ? "Membuka WhatsApp..."
-                        : "Kirim ke WhatsApp Researcher"}
+                      {submitting ? "Mengirim..." : "Kirim Usulan ke Redaksi"}
                     </span>
                   </button>
                 </div>

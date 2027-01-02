@@ -15,6 +15,7 @@ import {
   normalizeCategorySlug,
   type CategorySlug,
 } from "@/lib/categories";
+import { BANDUNG_LOCATIONS } from "@/lib/bandung-locations";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type {
   ArticleStatus,
@@ -100,6 +101,9 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
   );
   const [archiveId, setArchiveId] = useState<string>(
     initialData?.archive_id ?? ""
+  );
+  const [coverageLocation, setCoverageLocation] = useState<string>(
+    initialData?.coverage_location ?? ""
   );
   const [archiveOptions, setArchiveOptions] = useState<
     Pick<DbCoverageArchiveRow, "id" | "title" | "slug" | "coverage_date">[]
@@ -267,6 +271,8 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       initialData !== undefined && "editorial_quote" in initialData;
     const hasExistingArchiveColumn =
       initialData !== undefined && "archive_id" in initialData;
+    const hasExistingLocationColumn =
+      initialData !== undefined && "coverage_location" in initialData;
 
     const payload: {
       title: string;
@@ -283,6 +289,7 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       editorial_quote?: string | null;
       poll_question?: string | null;
       poll_options?: string[] | null;
+      coverage_location?: string | null;
       archive_id?: string | null;
       status: ArticleStatus;
       is_headline: boolean;
@@ -321,6 +328,10 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
       payload.archive_id = archiveId.trim() || null;
     }
 
+    if (coverageLocation.trim().length > 0 || hasExistingLocationColumn) {
+      payload.coverage_location = coverageLocation.trim() || null;
+    }
+
     try {
       const formatSaveError = (err: { code?: string; message: string }) => {
         if (err.code === "23505") {
@@ -341,10 +352,27 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
         return err.message;
       };
 
+      const isMissingLocationCol = (err: {
+        code?: string;
+        message: string;
+      }) =>
+        err.message.toLowerCase().includes("coverage_location") ||
+        (err.code === "PGRST204" &&
+          err.message.toLowerCase().includes("coverage_location"));
+
       if (mode === "create") {
-        const { error: insertErr } = await supabase
+        let { error: insertErr } = await supabase
           .from("articles")
           .insert(payload);
+
+        if (insertErr && isMissingLocationCol(insertErr)) {
+          const fallbackPayload = { ...payload };
+          delete fallbackPayload.coverage_location;
+          const retry = await supabase
+            .from("articles")
+            .insert(fallbackPayload);
+          insertErr = retry.error;
+        }
 
         if (insertErr) {
           setError(`Gagal menyimpan berita: ${formatSaveError(insertErr)}`);
@@ -352,10 +380,20 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
           return;
         }
       } else if (initialData) {
-        const { error: updateErr } = await supabase
+        let { error: updateErr } = await supabase
           .from("articles")
           .update(payload)
           .eq("id", initialData.id);
+
+        if (updateErr && isMissingLocationCol(updateErr)) {
+          const fallbackPayload = { ...payload };
+          delete fallbackPayload.coverage_location;
+          const retry = await supabase
+            .from("articles")
+            .update(fallbackPayload)
+            .eq("id", initialData.id);
+          updateErr = retry.error;
+        }
 
         if (updateErr) {
           setError(`Gagal memperbarui berita: ${formatSaveError(updateErr)}`);
@@ -727,6 +765,37 @@ export function ArticleForm({ mode, initialData }: ArticleFormProps) {
                 </p>
               </div>
             </label>
+
+            <div>
+              <label
+                htmlFor="field-coverage-location"
+                className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/75"
+              >
+                Lokasi Liputan Bandung{" "}
+                <span className="font-normal normal-case text-slate-400">
+                  (pin peta otomatis)
+                </span>
+              </label>
+              <select
+                id="field-coverage-location"
+                value={coverageLocation}
+                onChange={(e) => setCoverageLocation(e.target.value)}
+                className="w-full rounded-sm border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-[#1C193F] focus:border-[#1C193F] focus:bg-white focus:outline-none dark:border-[#F9B825]/35 dark:bg-[#12102B] dark:text-[#F8FAFC] dark:focus:border-[#F9B825] dark:focus:bg-[#1E1B4B]"
+              >
+                <option value="">
+                  — Deteksi otomatis dari judul/isi artikel —
+                </option>
+                {BANDUNG_LOCATIONS.map((loc) => (
+                  <option key={loc.id} value={loc.id}>
+                    {loc.label} ({loc.area.split("·")[0].trim()})
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-white/55">
+                Menampilkan pin lokasi artikel ini secara otomatis di peta{" "}
+                <strong>Jejak Liputan Bandung</strong>.
+              </p>
+            </div>
 
             <div>
               <label

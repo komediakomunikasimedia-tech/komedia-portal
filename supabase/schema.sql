@@ -47,6 +47,7 @@ create table if not exists public.articles (
   editorial_quote text,
   poll_question text,
   poll_options jsonb,
+  coverage_location text,
   archive_id uuid references public.coverage_archives(id) on delete set null,
   is_headline boolean not null default false,
   status text not null default 'draft' check (
@@ -71,15 +72,30 @@ create table if not exists public.comments (
 
 create index if not exists idx_comments_article_created on public.comments (article_id, created_at desc);
 
+-- 4b. Tabel: editorial_pitches (Kotak Masuk Privat Lensa Warga)
+create table if not exists public.editorial_pitches (
+  id uuid primary key default gen_random_uuid(),
+  sender_name text not null check (char_length(trim(sender_name)) between 1 and 80),
+  location text not null check (char_length(trim(location)) between 1 and 120),
+  story_brief text not null check (char_length(trim(story_brief)) between 10 and 1000),
+  status text not null default 'baru' check (status in ('baru', 'sedang_diriset', 'selesai')),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_editorial_pitches_status_created on public.editorial_pitches (status, created_at desc);
+
 -- ============================================================
 -- 5. Hak Akses Dasar (GRANT) & Aktifkan Row Level Security (RLS)
 -- ============================================================
 grant select on public.coverage_archives to anon, authenticated;
 grant insert, update, delete on public.coverage_archives to authenticated;
+grant insert on public.editorial_pitches to anon, authenticated;
+grant select, update, delete on public.editorial_pitches to authenticated;
 
 alter table public.coverage_archives enable row level security;
 alter table public.articles enable row level security;
 alter table public.comments enable row level security;
+alter table public.editorial_pitches enable row level security;
 
 -- Bersihkan policy lama jika skrip dijalankan ulang
 drop policy if exists "Publik baca arsip liputan" on public.coverage_archives;
@@ -200,6 +216,43 @@ create policy "Admin hapus komentar Ruang Tafsir"
   to authenticated
   using (true);
 
+drop policy if exists "Publik kirim usulan editorial_pitches" on public.editorial_pitches;
+drop policy if exists "Admin baca usulan editorial_pitches" on public.editorial_pitches;
+drop policy if exists "Admin ubah status editorial_pitches" on public.editorial_pitches;
+drop policy if exists "Admin hapus editorial_pitches" on public.editorial_pitches;
+
+-- Policy tabel editorial_pitches (Kotak Masuk Privat Lensa Warga):
+-- A. Publik hanya boleh INSERT mengirim usulan (tanpa bisa membaca usulan orang lain)
+create policy "Publik kirim usulan editorial_pitches"
+  on public.editorial_pitches
+  for insert
+  to anon, authenticated
+  with check (
+    char_length(trim(sender_name)) > 0
+    and char_length(trim(location)) > 0
+    and char_length(trim(story_brief)) >= 10
+  );
+
+-- B. Hanya admin yang login (authenticated) boleh SELECT / UPDATE / DELETE
+create policy "Admin baca usulan editorial_pitches"
+  on public.editorial_pitches
+  for select
+  to authenticated
+  using (true);
+
+create policy "Admin ubah status editorial_pitches"
+  on public.editorial_pitches
+  for update
+  to authenticated
+  using (true)
+  with check (true);
+
+create policy "Admin hapus editorial_pitches"
+  on public.editorial_pitches
+  for delete
+  to authenticated
+  using (true);
+
 -- ============================================================
 -- 6. Storage Bucket: media-portal + RLS Policy
 -- ============================================================
@@ -248,28 +301,13 @@ create policy "Admin hapus file media-portal"
 --   add column if not exists editorial_quote text,
 --   add column if not exists poll_question text,
 --   add column if not exists poll_options jsonb,
+--   add column if not exists coverage_location text,
 --   add column if not exists archive_id uuid references public.coverage_archives(id) on delete set null;
 --
 -- SELESAI! Verifikasi cepat (opsional):
 -- select * from public.coverage_archives limit 5;
 -- select * from public.articles limit 5;
 -- select * from public.comments limit 5;
+-- select * from public.editorial_pitches limit 5;
 -- select * from storage.buckets where id = 'media-portal';
---
--- Opsional: Tabel Lensa Warga (Usulan Topik Liputan dari Pembaca)
--- Setelah menjalankan SQL di bawah ini, set env Vercel/lokal:
--- NEXT_PUBLIC_ENABLE_SUPABASE_PITCHES=true
---
--- create table if not exists public.story_pitches (
---   id uuid primary key default gen_random_uuid(),
---   sender_name text not null check (char_length(trim(sender_name)) between 1 and 80),
---   location text not null check (char_length(trim(location)) between 1 and 100),
---   story_brief text not null check (char_length(trim(story_brief)) between 10 and 500),
---   created_at timestamptz not null default now()
--- );
--- alter table public.story_pitches enable row level security;
--- create policy "Publik kirim usulan Lensa Warga"
---   on public.story_pitches for insert to anon, authenticated with check (true);
--- create policy "Admin baca usulan Lensa Warga"
---   on public.story_pitches for select to authenticated using (true);
 -- ============================================================

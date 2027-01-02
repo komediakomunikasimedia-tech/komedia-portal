@@ -3,18 +3,48 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  Check,
   ExternalLink,
   FilePlus2,
+  Inbox,
   Loader2,
   Pencil,
   RefreshCw,
   Search,
+  Share2,
   Trash2,
 } from "lucide-react";
 import { ArchiveManager } from "@/components/admin/ArchiveManager";
+import { PitchesManager } from "@/components/admin/PitchesManager";
 import { getCategoryMeta } from "@/lib/categories";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type { DbArticleRow } from "@/lib/supabase/types";
+
+function buildReleaseCopyText(article: DbArticleRow): string {
+  const cat = getCategoryMeta(article.category);
+  const origin =
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+      ? window.location.origin
+      : "https://komedia-portal.vercel.app";
+  const url = `${origin}/berita/${article.slug}`;
+  const cleanSummary = article.summary.trim().replace(/\s+/g, " ");
+
+  return [
+    `LIPUTAN BARU KOMEDIA!`,
+    ``,
+    `${article.title}`,
+    `Rubrik: ${cat.name}`,
+    ``,
+    cleanSummary,
+    ``,
+    `Baca selengkapnya:`,
+    url,
+    ``,
+    `#KOMEDIA #StoriesBeyondTheSurface #JurnalismeBandung`,
+  ].join("\n");
+}
 
 function formatShortDate(iso: string): string {
   try {
@@ -29,8 +59,12 @@ function formatShortDate(iso: string): string {
 }
 
 export default function AdminDashboardPage() {
-  const [activeTab, setActiveTab] = useState<"articles" | "archives">("articles");
+  const [activeTab, setActiveTab] = useState<
+    "articles" | "pitches" | "archives"
+  >("articles");
   const [articles, setArticles] = useState<DbArticleRow[]>([]);
+  const [newPitchCount, setNewPitchCount] = useState<number>(0);
+  const [copiedArticleId, setCopiedArticleId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [statusFilter, setStatusFilter] = useState<
@@ -65,6 +99,24 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     void loadArticles();
   }, [loadArticles]);
+
+  const handleCopyReleaseInfo = async (item: DbArticleRow) => {
+    const text = buildReleaseCopyText(item);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopiedArticleId(item.id);
+    window.setTimeout(() => {
+      setCopiedArticleId((prev) => (prev === item.id ? null : prev));
+    }, 2200);
+  };
 
   const handleDelete = async (id: string) => {
     const supabase = getSupabaseClient();
@@ -124,7 +176,9 @@ export default function AdminDashboardPage() {
           <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#1C193F] dark:text-white sm:text-3xl">
             {activeTab === "articles"
               ? "Daftar Berita KOMEDIA"
-              : "Arsip Dokumentasi Foto Liputan"}
+              : activeTab === "pitches"
+                ? "Usulan Lensa Warga (Kotak Masuk Privat)"
+                : "Arsip Dokumentasi Foto Liputan"}
           </h1>
         </div>
 
@@ -174,6 +228,25 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           role="tab"
+          aria-selected={activeTab === "pitches"}
+          onClick={() => setActiveTab("pitches")}
+          className={`inline-flex items-center gap-2 rounded-sm border-2 px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${
+            activeTab === "pitches"
+              ? "border-[#1C193F] bg-[#1C193F] text-[#F9B825] dark:border-[#F9B825] dark:bg-[#F9B825] dark:text-[#1C193F]"
+              : "border-slate-300 bg-white text-[#1C193F] hover:border-[#1C193F] dark:border-white/15 dark:bg-[#161333] dark:text-white/80"
+          }`}
+        >
+          <Inbox className="h-3.5 w-3.5" />
+          Usulan Lensa Warga
+          {newPitchCount > 0 && (
+            <span className="rounded-full bg-[#F9B825] px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-[#1C193F]">
+              {newPitchCount}
+            </span>
+          )}
+        </button>
+        <button
+          type="button"
+          role="tab"
           aria-selected={activeTab === "archives"}
           onClick={() => setActiveTab("archives")}
           className={`rounded-sm border-2 px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${
@@ -188,6 +261,8 @@ export default function AdminDashboardPage() {
 
       {activeTab === "archives" ? (
         <ArchiveManager />
+      ) : activeTab === "pitches" ? (
+        <PitchesManager onNewCountChange={setNewPitchCount} />
       ) : (
         <>
 
@@ -408,6 +483,28 @@ export default function AdminDashboardPage() {
                           </div>
                         ) : (
                           <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => void handleCopyReleaseInfo(item)}
+                              title="Salin info rilis artikel baru untuk WhatsApp/Instagram"
+                              className={`inline-flex h-8 items-center gap-1 rounded-sm border px-2.5 text-xs font-bold transition ${
+                                copiedArticleId === item.id
+                                  ? "border-[#0F766E] bg-[#0F766E]/15 text-[#0F766E] dark:text-[#5EEAD4]"
+                                  : "border-[#F9B825]/60 bg-[#F9B825]/15 text-[#9A6B00] hover:bg-[#F9B825] hover:text-[#1C193F] dark:text-[#F9B825]"
+                              }`}
+                            >
+                              {copiedArticleId === item.id ? (
+                                <>
+                                  <Check className="h-3.5 w-3.5" />
+                                  Tersalin!
+                                </>
+                              ) : (
+                                <>
+                                  <Share2 className="h-3.5 w-3.5" />
+                                  Salin Info Rilis
+                                </>
+                              )}
+                            </button>
                             {item.status === "published" && (
                               <Link
                                 href={`/berita/${item.slug}`}

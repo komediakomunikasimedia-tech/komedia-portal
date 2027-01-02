@@ -114,13 +114,6 @@ export interface SocialLink {
   hoverClass: string;
 }
 
-export const RESEARCHER_WA_DEFAULT = "628814573614";
-export const RESEARCHER_WA_NUMBER =
-  (process.env.NEXT_PUBLIC_RESEARCHER_WA ?? RESEARCHER_WA_DEFAULT).replace(
-    /\D/g,
-    ""
-  ) || RESEARCHER_WA_DEFAULT;
-
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: "instagram",
