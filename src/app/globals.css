@@ -833,11 +833,64 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
+.komedia-leaflet-pin.label-top .komedia-leaflet-label {
+  top: auto;
+  bottom: 28px;
+}
+
 .komedia-leaflet-pin.is-active .komedia-leaflet-label {
   background-color: #F9B825;
   border-color: #1C193F;
   color: #1C193F;
   font-weight: 800;
+}
+
+/* Admin mini-map coordinate picker pin */
+.komedia-admin-minimap {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+.komedia-admin-minimap .leaflet-control-zoom a {
+  background-color: #1C193F !important;
+  color: #F9B825 !important;
+  font-weight: 800 !important;
+}
+
+.komedia-admin-minimap .leaflet-control-zoom a:hover {
+  background-color: #F9B825 !important;
+  color: #1C193F !important;
+}
+
+.komedia-admin-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 24px;
+  height: 34px;
+  cursor: grab;
+}
+
+.komedia-admin-pin:active {
+  cursor: grabbing;
+}
+
+.komedia-admin-pin-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #F9B825;
+  border: 3px solid #1C193F;
+  box-shadow: 0 3px 10px rgba(28, 25, 63, 0.45);
+}
+
+.komedia-admin-pin-stem {
+  width: 3px;
+  height: 12px;
+  margin-top: -1px;
+  background-color: #1C193F;
+  border-radius: 0 0 2px 2px;
 }
 
 /* Full prefers-reduced-motion accessibility compliance */

@@ -54,7 +54,7 @@ export default function BandungLeafletMap({
       center: BANDUNG_CENTER,
       zoom: DEFAULT_ZOOM,
       minZoom: 10,
-      maxZoom: 16,
+      maxZoom: 18,
       zoomControl: false,
       scrollWheelZoom: false,
       attributionControl: true,
@@ -108,10 +108,20 @@ export default function BandungLeafletMap({
       const isActive = location.id === activeId;
       const safeLabel = location.shortLabel.replace(/[<>]/g, "");
 
+      // Hindari tumpang tindih label untuk titik berdekatan (mis. Kopi Tahura vs Tahura Djuanda)
+      const hasNearbySouth = spots.some(
+        (other) =>
+          other.location.id !== location.id &&
+          Math.abs(other.location.lat - location.lat) < 0.008 &&
+          Math.abs(other.location.lng - location.lng) < 0.01 &&
+          other.location.lat < location.lat
+      );
+      const labelPosClass = hasNearbySouth ? "label-top" : "label-bottom";
+
       const icon = L.divIcon({
         className: "komedia-leaflet-marker-wrap",
         html: `
-          <div class="komedia-leaflet-pin ${isActive ? "is-active" : ""}" role="button" aria-label="${safeLabel}">
+          <div class="komedia-leaflet-pin ${isActive ? "is-active" : ""} ${labelPosClass}" role="button" aria-label="${safeLabel}">
             ${isActive ? '<span class="komedia-leaflet-pulse"></span>' : ""}
             <span class="komedia-leaflet-dot">
               ${articleCount > 1 ? `<span class="komedia-leaflet-count">${articleCount}</span>` : ""}
@@ -125,8 +135,8 @@ export default function BandungLeafletMap({
 
       const marker = L.marker([location.lat, location.lng], {
         icon,
-        zIndexOffset: isActive ? 500 : 100,
-        title: `${location.label} (${articleCount} artikel)`,
+        zIndexOffset: isActive ? 1000 : 100,
+        title: `${location.label} (${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}) · ${articleCount} artikel`,
       });
 
       marker.on("click", () => {
@@ -144,11 +154,23 @@ export default function BandungLeafletMap({
     const target = spots.find((s) => s.location.id === activeId);
     if (!target) return;
 
+    const hasNearbyNeighbor = spots.some(
+      (s) =>
+        s.location.id !== target.location.id &&
+        Math.abs(s.location.lat - target.location.lat) < 0.01 &&
+        Math.abs(s.location.lng - target.location.lng) < 0.01
+    );
+    const minTargetZoom = hasNearbyNeighbor ? 15 : 13;
     const currentZoom = map.getZoom();
-    map.flyTo([target.location.lat, target.location.lng], Math.max(currentZoom, 12), {
-      duration: 0.7,
-      easeLinearity: 0.25,
-    });
+
+    map.flyTo(
+      [target.location.lat, target.location.lng],
+      Math.max(currentZoom, minTargetZoom),
+      {
+        duration: 0.7,
+        easeLinearity: 0.25,
+      }
+    );
   }, [activeId, spots]);
 
   return (

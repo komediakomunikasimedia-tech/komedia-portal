@@ -183,7 +183,10 @@ export function BandungCoverageMap({ articles }: { articles: Article[] }) {
           <div className="relative flex flex-col overflow-hidden rounded-[2px] border border-[#F9B825]/45 bg-[#12102B] shadow-[6px_6px_0px_rgba(249,184,37,0.25)] lg:col-span-7">
             <div className="flex items-center justify-between border-b border-[#F9B825]/25 bg-[#14122E] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#F9B825]/90 sm:px-5">
               <span>Cekungan Bandung &middot; OpenStreetMap Dark</span>
-              <span className="font-mono text-[10px] font-semibold tracking-[0.06em] text-white/60">
+              <span
+                className="font-mono text-[10px] font-semibold tracking-[0.06em] text-white/75"
+                title={`Koordinat presisi: ${activeGroup.location.lat.toFixed(4)}, ${activeGroup.location.lng.toFixed(4)}`}
+              >
                 {activeGroup.location.coordsText}
               </span>
             </div>
